@@ -14,6 +14,15 @@ The most common interaction with GAMS is via creating a custom platform to be us
 
 # Creating Custom Platforms
 
+To create your own custom robotics, simulation or software agent platform, you need to extend the [Base_Platform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Base_Platform.h) class. The Base_Platform class provides an interface that must be implemented by the platform as well as useful variables for keeping track of common state information in the knowledge base.
+
+All abstract methods must be implemented but may be left empty for null operations. For instance, robotics platforms are unlikely to implement any useful actions in the _takeoff _or _land _methods. Once you have implemented all of the methods in your derived class, you are now ready to create an instance of the class and pass it to the GAMS controller for usage with any supported algorithm.
+
 # Creating Custom Algorithms
 
+To create your own custom algorithm for simulations or real-world robotics, you need to extend the [Base_Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Base_Algorithm.h) class. The Base_Algorithm class provides an interface that must be implemented by the algorithm as well as useful variables for keeping track of common algorithm state in the knowledge base.
+
+Unlike Base_Platform which has many functions, algorithms derived from Base_Algorithm only require the implementation of the appropriate MAPE-K methods, namely _analyze_, _plan _and _execute_.
+
 # Debugging Your Work
+
