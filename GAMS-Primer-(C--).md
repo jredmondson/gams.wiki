@@ -36,6 +36,13 @@ GAMS provides several features for debugging custom platforms and algorithms. Th
 In the following code block, a custom platform called Custom_Platform is paired with the Debug_Algorithm (initialized in this case with the named platform "debug").
 
 ```
+// include relevant GAMS headers
+#include "gams/controllers/Base_Controller.h"
+
+// create shortcuts to MADARA classes and namespaces
+namespace engine = Madara::Knowledge_Engine;
+namespace controllers = gams::controllers;
+
 // perform main logic of program
 int main (int argc, char ** argv)
 {
@@ -63,3 +70,53 @@ int main (int argc, char ** argv)
   return 0;
 }
 ```
+
+***
+# Connecting Agents Together
+
+Connecting agents together in GAMS is done via networking knowledge bases together. To network knowledge bases, developers must pass in a transport settings class into the knowledge base before creating the GAMS controller. We extend the earlier example to simply connect the agent to any other MADARA-enabled agents via IP multicast at 239.255.0.1 and port 4150.
+
+
+```
+// include relevant GAMS headers
+#include "gams/controllers/Base_Controller.h"
+
+// create shortcuts to MADARA classes and namespaces
+namespace engine = Madara::Knowledge_Engine;
+namespace transport = Madara::Transport;
+namespace controllers = gams::controllers;
+
+// perform main logic of program
+int main (int argc, char ** argv)
+{
+  // Define network transport settings for multicast
+  transport::QoS_Transport_Settings settings;
+  settings.hosts.push_back ("239.255.0.1:4150");
+  settings.type = Madara::Transport::MULTICAST;
+
+  // create knowledge base and a control loop
+  engine::Knowledge_Base knowledge ("", settings);
+  controllers::Base loop (knowledge);
+
+  /**
+   * initialize variables for platforms and algorithms.
+   * We give our agent id 0 and indicate that up to 4 agents
+   * are participating.
+   **/
+  loop.init_vars (0, 4);
+  
+  // initialize the platform and algorithm
+  loop.init_algorithm ("debug");
+  loop.init_platform (new Custom_Platform ());
+
+  // run the MAPE-K loop at 1hz for 50s
+  loop.run_hz (1.0, 50.0);
+
+  // print all knowledge values
+  knowledge.print ();
+
+  return 0;
+}
+```
+
+A more realistic test would use command line arguments to set the id and processes (what we pass into init_vars). We leave that as an exercise to the reader.
