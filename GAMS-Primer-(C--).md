@@ -1,9 +1,11 @@
+***
 # Introduction
 
 The Group Autonomy for Mobile Systems (GAMS) project is intended to provide portable algorithms and platforms for AI research into robotic, simulation and software agents. GAMS is provided as middleware for C++ and Java developers to build solutions on top of and is meant to facilitate portable interactions between heterogeneous agents in the most challenging real-world environments (including frequently disconnected environments).
 
 Collaboration amongst agents is facilitated via the [MADARA project](https://sourceforge.net/projects/madara/), which provides portable threading, networking, and knowledge and reasoning services for C++, Java, and Python (we hope to support Python via MADARA once the C++ and Java libraries are solid). MADARA supports Intel and ARM architectures as well as operating systems like Windows, Linux, Android, Mac, etc. For networking, it provides several stock transports like UDP unicast, broadcast and multicast as well as two vendor implementations of the OMG DDS standard (namely [PrismTech's](http://www.prismtech.com/dds-community) and [RTTI's](http://www.rti.com/products/dds/) implementations).
 
+***
 # Agent Model
 
 The execution of agent logic in the GAMS middleware is based on the IBM MAPE-K loop construct. In MAPE-K, an agent's internal logic is broken down into a Monitor, Analyze, Plan and Execute phase (MAPE), guided by and while interacting with a knowledge base (K). Any information a developer feels is necessary for the agent's logic is typically stored in this knowledge base in whatever form is appropriate--e.g., strings, doubles, integers, binary files, images, etc. This information is used by the agent or other agents who have been informed of knowledge to help with responding to the environment, planning future steps, avoiding danger areas, etc.
@@ -12,18 +14,21 @@ The execution of agent logic in the GAMS middleware is based on the IBM MAPE-K l
 
 The most common interaction with GAMS is via creating a custom platform to be used by stock GAMS algorithms like area coverage, force protection, and formation movement. Another intended interaction is the creation of custom GAMS algorithms that may work with stock GAMS platforms like VREP simulation quadcopters and other types of simulated and real robotics systems.
 
+***
 # Creating Custom Platforms
 
 To create your own custom robotics, simulation or software agent platform, you need to extend the [Base_Platform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Base_Platform.h) class. The Base_Platform class provides an interface that must be implemented by the platform as well as useful variables for keeping track of common state information in the knowledge base.
 
 All abstract methods must be implemented but may be left empty for null operations. For instance, robotics platforms are unlikely to implement any useful actions in the _takeoff _or _land _methods. Once you have implemented all of the methods in your derived class, you are now ready to create an instance of the class and pass it to the GAMS controller for usage with any supported algorithm.
 
+***
 # Creating Custom Algorithms
 
 To create your own custom algorithm for simulations or real-world robotics, you need to extend the [Base_Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Base_Algorithm.h) class. The Base_Algorithm class provides an interface that must be implemented by the algorithm as well as useful variables for keeping track of common algorithm state in the knowledge base.
 
 Unlike Base_Platform which has many functions, algorithms derived from Base_Algorithm only require the implementation of the appropriate MAPE-K methods, namely _analyze_, _plan _and _execute_.
 
+***
 # Debugging Your Work
 
 GAMS provides several features for debugging custom platforms and algorithms. The most straight-forward debugging features are [Debug_Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Debug_Algorithm.h) and [Debug_Platform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Debug_Platform.h). These implementations of Base_Algorithm and Base_Platform print the execution trace of the MAPE-K operations. The printouts include the ids of the agents along with the number of algorithm executes called up to the point of the printout.
