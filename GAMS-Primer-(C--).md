@@ -28,7 +28,10 @@ Unlike Base_Platform which has many functions, algorithms derived from Base_Algo
 
 GAMS provides several features for debugging custom platforms and algorithms. The most straight-forward debugging features are [Debug_Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Debug_Algorithm.h) and [Debug_Platform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Debug_Platform.h). These implementations of Base_Algorithm and Base_Platform print the execution trace of the MAPE-K operations. The printouts include the ids of the agents along with the number of algorithm executes called up to the point of the printout.
 
-`// perform main logic of program
+In the following code block, a custom platform called Custom_Platform is paired with the Debug_Algorithm (initialized in this case with the named platform "debug").
+
+```
+// perform main logic of program
 int main (int argc, char ** argv)
 {
   // create knowledge base and a control loop
@@ -46,11 +49,12 @@ int main (int argc, char ** argv)
   loop.init_algorithm ("debug");
   loop.init_platform (new Custom_Platform ());
 
-  // run a mape loop at 1hz for 50s
+  // run the MAPE-K loop at 1hz for 50s
   loop.run_hz (1.0, 50.0);
 
   // print all knowledge values
   knowledge.print ();
 
   return 0;
-}`
+}
+```
