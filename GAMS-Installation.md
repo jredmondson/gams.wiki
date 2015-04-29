@@ -54,6 +54,7 @@ $ACE_ROOT/bin/mwc.pl -type gnuace ace.mwc
 make -j $CORES
 
 #MADARA
+cd $PROJECTS_HOME
 
 git clone git://git.code.sf.net/p/madara/code madara
 cd $MADARA_ROOT
@@ -61,6 +62,7 @@ $ACE_ROOT/bin/mwc.pl -type gnuace -features MADARA.mwc
 make tests=0 -j $CORES
 
 #GAMS
+cd $PROJECTS_HOME
 
 git clone https://github.com/jredmondson/gams.git gams
 cd $GAMS_ROOT
