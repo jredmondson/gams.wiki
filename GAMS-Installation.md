@@ -178,7 +178,7 @@ Click the "Environment Variables" button, and then set your environment variable
 
 And this is what the resulting Environment Variables dialog might look like:
 
-![Example Environment Variables setup](http://i.imgur.com/fXDJVpP.png)
+![Example Environment Variables setup](http://i.imgur.com/574VCbg.png)
 
 **IMPORTANT**: the ACE_ROOT, MADARA_ROOT, and GAMS_ROOT should point to locations that have "lib" directories inside of them. If you do not see a "lib" directory inside of %ACE_ROOT%, %MADARA_ROOT%, or %GAMS_ROOT%, adjust your environment variables to the locations that do have that directory inside of them.
 
