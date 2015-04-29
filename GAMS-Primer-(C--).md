@@ -26,7 +26,7 @@ All abstract methods must be implemented but may be left empty for null operatio
 
 To create your own custom algorithm for simulations or real-world robotics, you need to extend the [Base_Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Base_Algorithm.h) class. The Base_Algorithm class provides an interface that must be implemented by the algorithm as well as useful variables for keeping track of common algorithm state in the knowledge base.
 
-Unlike Base_Platform which has many functions, algorithms derived from Base_Algorithm only require the implementation of the appropriate MAPE-K methods, namely _analyze_, _plan _and _execute_.
+Unlike Base_Platform which has many functions, algorithms derived from Base_Algorithm only require the implementation of the appropriate MAPE-K methods, namely _analyze_, _plan_ and _execute_.
 
 ***
 # Debugging Your Work
