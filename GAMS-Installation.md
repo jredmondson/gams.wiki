@@ -23,7 +23,7 @@ Also, we use $CORES to signify the number of threads you would like to build wit
 
 ## Instructions
 
-```
+```bash
 export CORES=4
 export PROJECTS_HOME=$HOME/projects
 
@@ -62,7 +62,7 @@ make tests=0 -j $CORES
 
 #GAMS
 
-git clonehttps://github.com/jredmondson/gams.git gams
+git clone https://github.com/jredmondson/gams.git gams
 cd $GAMS_ROOT
 $ACE_ROOT/bin/mwc.pl -type gnuace -features java=1,vrep=0 MADARA.mwc
 make tests=1 -j $CORES
@@ -90,7 +90,7 @@ Also, we use $CORES to signify the number of threads you would like to build wit
 
 ## Instructions
 
-```
+```bash
 export CORES=4
 export PROJECTS_HOME=$HOME/projects
 
@@ -129,7 +129,7 @@ make java=1 tests=1 -j $CORES
 
 #GAMS
 
-git clonehttps://github.com/jredmondson/gams.git gams
+git clone https://github.com/jredmondson/gams.git gams
 cd $GAMS_ROOT
 $ACE_ROOT/bin/mwc.pl -type gnuace -features java=1,vrep=0 MADARA.mwc
 make java=1 tests=1 -j $CORES
@@ -138,4 +138,90 @@ make java=1 tests=1 -j $CORES
 
 ***
 
-# Windows 
+# Windows with Java, No VREP
+
+## Prequisites
+
+* Perl ([ActiveState](https://www.perl.org/get.html#win32))
+* SVN ([TortoiseSVN](http://tortoisesvn.net/downloads.html))
+* Git ([TortoiseGit](http://download.tortoisegit.org/tgit/))
+* Oracle JDK ([preferably 1.8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html))
+
+## Notes
+
+We will use %PROJECTS_DIR% to note a root directory for installing ACE, MADARA, and GAMS softwares into. This is for simplifying the explanation, and you can change the %PROJECTS_DIR% pointer to anywhere you like. In fact, you can download each wherever you want, as long as you update ACE_ROOT, MADARA_ROOT, and GAMS_ROOT environment variables appropriately.
+
+Please check your Java installation and update the export JAVA_HOME to the location of your Sun/Oracle JDK. Do not use OpenJDK, especially with Android.
+
+## Download ACE, MADARA, GAMS
+
+Create three directories inside of %PROJECTS_DIR%: ace, madara, and gams. Right click on each of them and use TortoiseSVN and TortoiseGit to checkout or clone the appropriate repos to the target directories.
+
+* ACE: TortoiseSVN Checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE
+* MADARA: TortoiseGit Clone git://git.code.sf.net/p/madara/code (note that TortoiseGit will try to create a code directory by default. You can force it to not create the code directory by deleting that directory from the TortoiseGit window that comes up when you clone).
+* GAMS: TortoiseGit Clone https://github.com/jredmondson/gams.git (note that TortoiseGit will try to create a gams directory by default. You can force it to not create the gams directory by deleting that directory from the TortoiseGit window that comes up when you clone).
+
+## Set Environment Variables
+
+You're going to want to set a few environment variables in order to refer to ACE, MADARA, and GAMS in your installation. Most of them are required for your installation and programs to function correctly.
+
+On Windows, to change environment variables, you need to do the following. First, click your Start Menu, right click on "Computer", and then right click "Properties". This is shown in the image below.
+
+![Click Properties from your Computer](http://i.imgur.com/fXDJVpP.png)
+
+Click the "Environment Variables" button, and then set your environment variables in the User section. You can set them in the System section if you want other users to be able to develop GAMS applications. Here are the variables you need to setup.
+
+* ACE_ROOT needs to be set to inside the ACE_wrappers directory where you downloaded ACE to (e.g., %PROJECTS_DIR%\ace\ACE_wrappers)
+* MADARA_ROOT needs to be set to the directory MADARA is downloaded to (e.g., %PROJECTS_DIR%\madara)
+* GAMS_ROOT needs to be set to the directory GAMS is downloaded to (e.g., %PROJECTS_DIR%\gams)
+* PATH will need to have %ACE_ROOT%\lib;%ACE_ROOT%\bin;%MADARA_ROOT%\lib;%GAMS_ROOT%\lib added to it either in User or System
+
+And this is what the resulting Environment Variables dialog might look like:
+
+![Example Environment Variables setup](http://i.imgur.com/fXDJVpP.png)
+
+**IMPORTANT**: the ACE_ROOT, MADARA_ROOT, and GAMS_ROOT should point to locations that have "lib" directories inside of them. If you do not see a "lib" directory inside of %ACE_ROOT%, %MADARA_ROOT%, or %GAMS_ROOT%, adjust your environment variables to the locations that do have that directory inside of them.
+
+```bash
+export CORES=4
+export PROJECTS_HOME=$HOME/projects
+
+mkdir $PROJECTS_HOME
+
+export ACE_ROOT=$PROJECTS_HOME/ace/ACE_wrappers
+export MADARA_ROOT=$PROJECTS_HOME/madara
+export GAMS_ROOT=$PROJECTS_HOME/gams
+export LD_LIBRARY_PATH=$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib:$LD_LIBRARY_PATH
+
+#JAVA_HOME will change depending on your system, make sure to set the correct value.
+#This should point to where the include directory is located in your JDK installation
+
+export JAVA_HOME=/opt/java/64/jdk1.6.0_45
+
+#Make the ace, madara, and gams directories in $PROJECTS_HOME
+cd $PROJECTS_HOME
+
+#ACE
+
+svn co svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE ace
+cd $ACE_ROOT/ace
+echo "#include \"ace/config-win32.h\"" > config.h
+cd $ACE_ROOT/ace
+$ACE_ROOT/bin/mwc.pl -type gnuace ace.mwc
+make -j $CORES
+
+#MADARA
+
+git clone git://git.code.sf.net/p/madara/code madara
+cd $MADARA_ROOT
+$ACE_ROOT/bin/mwc.pl -type gnuace -features java=1 MADARA.mwc
+make java=1 tests=1 -j $CORES
+
+#GAMS
+
+git clone https://github.com/jredmondson/gams.git gams
+cd $GAMS_ROOT
+$ACE_ROOT/bin/mwc.pl -type gnuace -features java=1,vrep=0 MADARA.mwc
+make java=1 tests=1 -j $CORES
+
+```
