@@ -182,46 +182,27 @@ And this is what the resulting Environment Variables dialog might look like:
 
 **IMPORTANT**: the ACE_ROOT, MADARA_ROOT, and GAMS_ROOT should point to locations that have "lib" directories inside of them. If you do not see a "lib" directory inside of %ACE_ROOT%, %MADARA_ROOT%, or %GAMS_ROOT%, adjust your environment variables to the locations that do have that directory inside of them.
 
+
+## Generate Visual Studio Projects
+
+Open a terminal window by clicking your Start button and typing "cmd". This should bring up a terminal. Once inside the terminal, do the following. Keep in mind that vc12 is for Visual Studio 2012, vc10 is for Visual Studio 2010, etc.
+
 ```bash
-export CORES=4
-export PROJECTS_HOME=$HOME/projects
 
-mkdir $PROJECTS_HOME
-
-export ACE_ROOT=$PROJECTS_HOME/ace/ACE_wrappers
-export MADARA_ROOT=$PROJECTS_HOME/madara
-export GAMS_ROOT=$PROJECTS_HOME/gams
-export LD_LIBRARY_PATH=$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib:$LD_LIBRARY_PATH
-
-#JAVA_HOME will change depending on your system, make sure to set the correct value.
-#This should point to where the include directory is located in your JDK installation
-
-export JAVA_HOME=/opt/java/64/jdk1.6.0_45
-
-#Make the ace, madara, and gams directories in $PROJECTS_HOME
-cd $PROJECTS_HOME
-
-#ACE
-
-svn co svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE ace
-cd $ACE_ROOT/ace
+cd %ACE_ROOT%\ace
 echo "#include \"ace/config-win32.h\"" > config.h
-cd $ACE_ROOT/ace
-$ACE_ROOT/bin/mwc.pl -type gnuace ace.mwc
-make -j $CORES
+%ACE_ROOT%\bin\mwc.pl -type vc12 ace.mwc
 
-#MADARA
+cd %MADARA_ROOT%
+%ACE_ROOT%\bin\mwc.pl -type vc12 -features java=1 MADARA.mwc
 
-git clone git://git.code.sf.net/p/madara/code madara
-cd $MADARA_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace -features java=1 MADARA.mwc
-make java=1 tests=1 -j $CORES
-
-#GAMS
-
-git clone https://github.com/jredmondson/gams.git gams
-cd $GAMS_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace -features java=1,vrep=0 MADARA.mwc
-make java=1 tests=1 -j $CORES
-
+cd %GAMS_ROOT%
+%ACE_ROOT%\bin\mwc.pl -type vc12 -features java=1,vrep=0 MADARA.mwc
 ```
+
+## Open the Visual Studio solutions and compile them
+
+Compile the Visual Studio solutions in the following order:
+1. %ACE_ROOT%\ace\ace.sln
+2. %MADARA_ROOT%\MADARA.sln
+3. %GAMS_ROOT%\gams.sln
