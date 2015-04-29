@@ -124,6 +124,7 @@ make -j $CORES
 
 #MADARA
 
+cd $PROJECTS_HOME
 git clone git://git.code.sf.net/p/madara/code madara
 cd $MADARA_ROOT
 $ACE_ROOT/bin/mwc.pl -type gnuace -features java=1 MADARA.mwc
@@ -131,6 +132,7 @@ make java=1 tests=1 -j $CORES
 
 #GAMS
 
+cd $PROJECTS_HOME
 git clone https://github.com/jredmondson/gams.git gams
 cd $GAMS_ROOT
 $ACE_ROOT/bin/mwc.pl -type gnuace -features java=1,vrep=0 MADARA.mwc
