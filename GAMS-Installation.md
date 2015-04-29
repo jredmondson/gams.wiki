@@ -203,6 +203,7 @@ cd %GAMS_ROOT%
 ## Open the Visual Studio solutions and compile them
 
 Compile the Visual Studio solutions in the following order:
+
 1. %ACE_ROOT%\ace\ace.sln
-2. %MADARA_ROOT%\MADARA.sln
-3. %GAMS_ROOT%\gams.sln
+1. %MADARA_ROOT%\MADARA.sln
+1. %GAMS_ROOT%\gams.sln
