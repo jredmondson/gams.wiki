@@ -3,6 +3,8 @@
 We do not currently have an automated build system for GAMS packaging, but we do try to make the build process as seamless and easy as possible. The current method for installing GAMS on your system is via build systems. To find out about the installation process for your operating system and build system, please see the sections below.
 
 
+***
+
 # Linux with No VREP
 
 ## Prequisites
@@ -66,7 +68,7 @@ make tests=1 -j $CORES
 
 ```
 
-
+***
 
 # Linux with Java, No VREP
 
@@ -131,5 +133,7 @@ $ACE_ROOT/bin/mwc.pl -type gnuace -features java=1,vrep=0 MADARA.mwc
 make java=1 tests=1 -j $CORES
 
 ```
+
+***
 
 # Windows 
