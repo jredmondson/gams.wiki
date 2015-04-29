@@ -61,7 +61,7 @@ cd $PROJECTS_HOME
 
 git clone https://github.com/jredmondson/gams.git gams
 cd $GAMS_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace -features java=0,vrep=0 MADARA.mwc
+$ACE_ROOT/bin/mwc.pl -type gnuace -features java=0,vrep=0 gams.mwc
 make tests=1 -j $CORES
 
 ```
@@ -130,7 +130,7 @@ make java=1 tests=1 -j $CORES
 cd $PROJECTS_HOME
 git clone https://github.com/jredmondson/gams.git gams
 cd $GAMS_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace -features java=1,vrep=0 MADARA.mwc
+$ACE_ROOT/bin/mwc.pl -type gnuace -features java=1,vrep=0 gams.mwc
 make java=1 tests=1 -j $CORES
 
 ```
