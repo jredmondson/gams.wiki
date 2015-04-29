@@ -70,6 +70,9 @@ int main (int argc, char ** argv)
   return 0;
 }
 ```
+Another debugging feature is shown in the above code snippet. ``knowledge.print()`` prints all knowledge in the knowledge base. You can use this throughout your algorithm or platform classes to check to see what modifications are happening.
+
+If you are looking for printing features for knowledge coming and out of agents, you can use Knowledge filters on receive, send, or rebroadcast. The MADARA guide series presents examples of how to see what is being sent and received in the [Aggregate Record Filters section](http://sourceforge.net/p/madara/wiki/InteractingWithTheTransport/#4b-aggregate-record-filters)
 
 ***
 # Connecting Agents Together
