@@ -1,10 +1,10 @@
-# Introduction
+## Introduction
 
 GAMS provides an extensible algorithms infrastructure for encoding distributed artificial intelligence. The expressiveness of the algorithm infrastructure is limited only by a developer's imagination and the functionality of the platforms that the developer has access to. In this wiki, we take a look at how to extend the [Base_Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Base_Algorithm.h) class, the features that GAMS provides to algorithm developers, and the interactions between algorithms and platforms.
 
 ***
 
-# Methods
+## Methods
 
 The GAMS controller directly calls three algorithm methods during normal execution: analyze, plan, and execute, in that order. Developers will need to provide implementations of each of these methods, and the intentions of these methods are the following:
 
@@ -12,11 +12,15 @@ The GAMS controller directly calls three algorithm methods during normal executi
 2. _plan_: Plans the next step or a sequence of next steps. Most algorithms provided by GAMS only plan one movement at a time. However, more extensive plans are certainly possible, and we do provide some examples of this, e.g., [Snake Area Coverage](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/area_coverage/Snake_Area_Coverage.cpp)--so named because the pathing looks serpentine.
 3. _execute_: Executes the next planned action.
 
-# Method implementations: Blocking vs. Non-Blocking
+***
+
+## Method implementations: Blocking vs. Non-Blocking
 
 All methods should be non-blocking to allow for platform.sense (), platform.analyze (), and algorithm.analyze () to be called frequently and for updates to the knowledge base to be sent out to other agents or human overseers. If you must use blocking calls, the best way to support them is to create a polling class/infrastructure that launches a thread for the blocking operation and provides a polling mechanism for checking if the blocking operation has completed. 
 
-# Provided Variables and Platform Handle
+***
+
+## Provided Variables and Platform Handle
 
 GAMS provides pre-configured variables based on the invocation of [init_vars](https://github.com/jredmondson/gams/blob/master/src/gams/controllers/Base_Controller.h#L232) on the [Base_Controller](https://github.com/jredmondson/gams/blob/master/src/gams/controllers/Base_Controller). The init_vars function provides the id of the agent along with the estimated number of processes, and this information is used to populate a set of variables in the knowledge base for usage in algorithms and platforms.
 
