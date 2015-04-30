@@ -31,7 +31,7 @@ Unlike Base_Platform which has many functions, algorithms derived from Base_Algo
 ***
 # Debugging Your Work
 
-GAMS provides several features for debugging custom platforms and algorithms. The most straight-forward debugging features are [DebugAlgorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Debug_Algorithm.h) and [DebugPlatform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Debug_Platform.h). These implementations of Base_Algorithm and Base_Platform print the execution trace of the MAPE-K operations. The printouts include the ids of the agents along with the number of algorithm executes called up to the point of the printout.
+GAMS provides several features for debugging custom platforms and algorithms. The most straight-forward debugging features are [DebugAlgorithm](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/algorithms/DebugAlgorithm.java) and [DebugPlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/platforms/DebugPlatform.java). These implementations of Base_Algorithm and Base_Platform print the execution trace of the MAPE-K operations. The printouts include the ids of the agents along with the number of algorithm executes called up to the point of the printout.
 
 In the following code block, a custom platform called Custom_Platform is paired with the Debug_Algorithm (initialized in this case with the named platform "debug").
 
@@ -84,7 +84,6 @@ If you are looking for printing features for knowledge coming in and out of agen
 # Connecting Agents Together
 
 Connecting agents together in GAMS is done via networking knowledge bases together. To network knowledge bases, developers must pass in a transport settings class into the knowledge base before creating the GAMS controller. We extend the earlier example to simply connect the agent to any other MADARA-enabled agents via IP multicast at 239.255.0.1 and port 4150.
-
 
 ```
 java
