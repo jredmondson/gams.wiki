@@ -11,5 +11,5 @@ Guides: [[GAMS Primer for C++|GAMS-Primer-(C)]] | [[GAMS Primer for Java|GAMS-Pr
 
 ## Learning More
 
-Area Coverage: [[Formation ISR|Formation ISR]]
-Variables: [[Regions|Regions]]
+Area Coverage: [[Formation ISR|Formation ISR]]  
+Variables: [[Regions|Regions]]  
