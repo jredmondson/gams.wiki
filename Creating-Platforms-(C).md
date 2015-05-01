@@ -1,5 +1,7 @@
 C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | **Creating Platforms**   
 
+***
+
 ## Introduction
 
 GAMS provides an extensible platforms infrastructure for encoding robotics platforms, simulated agents, or software agents. The platforms interface is reasonably expressive, though the more extensible aspects are centered around movement rather than grabbing with arms, kicking, etc. In this wiki, we take a look at how to extend the [Base_Platform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Base_Platform.h) class and the features that GAMS provides to platform developers.
@@ -45,3 +47,7 @@ The key variables you should know about are the following:
 * ``self_``: the [Self](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Self.h) class is a self-referencing variable based on the id of the agent. ``self_->device`` is a container for all variables that begin with ``device.{.id}`` in the knowledge base (where ``.id`` is the id passed in through init_vars). ``self_->id`` is an Integer container that directly maps to ``.id`` in the knowledge base.
 * ``status_``: [Platform](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Platform.h) status is a set of flags that may be useful for algorithms, especially ones implemented as finite state machines. There are flags here that may be enabled to let other agents know you are deadlocked, waiting, ok, etc.
 * ``sensors_``: [Sensor](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Sensor.h) is a facade for representing sensor readings, typically over a geographic area. Sensors can be configured with ranges to aid with discretization of search spaces, for instance.
+
+***
+
+C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | **Creating Platforms**   
