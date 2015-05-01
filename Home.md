@@ -13,4 +13,4 @@ Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating
 ## Learning More
 
 Area Coverage: [[Formation ISR|Formation ISR]]  
-Variables: [[Regions|Regions]]  
+Variables: [[Device|Device-Variables]] | [[Regions|Regions]]  
