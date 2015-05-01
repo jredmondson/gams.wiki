@@ -80,3 +80,15 @@ region.0.3[1]=-79.940398"
 ```
 
 The above assumes region.0 has been set. See [[Regions|Regions]] wiki for more information on defining regions.
+
+***
+
+## Status Variables
+
+1. Battery life is stored in `device.{.id}.battery` as an integer  
+2. Location is stored in `device.{.id}.location` as an array of 3 doubles [x, y, z]  
+3. Home location (where to return to if instructed to return home) is stored in `device.{.id}.home` as an array of 3 doubles [x, y, z]  
+4. The source of the current movement is stored in `device.{.id}.source` as an array of 3 doubles [x, y, z]  
+5. The destination of the current movement is stored in `device.{.id}.dest` as an array of 3 doubles [x, y, z]  
+6. A mobility flag for the agent is stored in `device.{.id}.mobile`. If non-zero, the agent is capable of moving. If zero, the agent is incapable of moving.  
+7. A business flag for the agent is stored in `device.{.id}.busy`. If non-zero, the agent is busy and not accepting new commands.  
