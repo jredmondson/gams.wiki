@@ -1,4 +1,4 @@
-Welcome to the gams wiki!
+**Welcome to the gams wiki!**
 
 ***
 
