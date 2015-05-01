@@ -1,3 +1,5 @@
+Java Guides: **GAMS Primer** | [[Creating Algorithms|Creating-Algorithms-(Java)]] | [[Creating Platforms|Creating-Platforms-(Java)]] 
+
 ***
 # Introduction
 
@@ -137,3 +139,7 @@ public class TestDebuggerLoop
 ```
 
 A more realistic test would use command line arguments to set the id and processes (what we pass into initVars). We leave that as an exercise to the reader.
+
+***
+
+Java Guides: **GAMS Primer** | [[Creating Algorithms|Creating-Algorithms-(Java)]] | [[Creating Platforms|Creating-Platforms-(Java)]] 
