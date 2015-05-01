@@ -32,3 +32,7 @@ The key variables you should know about are the following:
 * ``platform_``: The [Base_Platform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Base_Platform.h) ``platform_`` is a pointer to the current platform (the sensors and actuators facade for controlling the platform). During the _execute_ method for an area coverage algorithm, for instance, ``platform_->move (Position location)`` might be called to order the agent to move to a new location. Anything implemented in a platform can be accessed via this handle
 * ``status_``: [Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Algorithm.h) status is a set of flags that may be useful for algorithms, especially ones implemented as finite state machines. There are flags here that may be enabled to let other agents know you are deadlocked, waiting, ok, etc.
 * ``sensors_``: [Sensor](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Sensor.h) is a facade for representing sensor readings, typically over a geographic area. Sensors can be configured with ranges to aid with discretization of search spaces, for instance.
+
+***
+
+C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(C)]]   
