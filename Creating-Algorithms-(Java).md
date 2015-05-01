@@ -1,3 +1,7 @@
+Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(Java)]] 
+
+***
+
 ## Introduction
 
 GAMS provides an extensible algorithms infrastructure for encoding distributed artificial intelligence. The expressiveness of the algorithm infrastructure is limited only by a developer's imagination and the functionality of the platforms that the developer has access to. In this wiki, we take a look at how to extend the [BaseAlgorithm](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/algorithms/BaseAlgorithm.java) class, the features that GAMS provides to algorithm developers, and the interactions between algorithms and platforms.
@@ -30,3 +34,7 @@ The key variables you should know about are the following:
 * ``platform``: The [Base_Platform](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/platforms/BasePlatform.java) ``platform`` is a reference to the current platform (the sensors and actuators facade for controlling the platform). During the _execute_ method for an area coverage algorithm, for instance, ``platform.move (Position location)`` might be called to order the agent to move to a new location. Anything implemented in a platform can be accessed via this handle
 * ``status``: [Algorithm](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/variables/Algorithm.java) status is a set of flags that may be useful for algorithms, especially ones implemented as finite state machines. There are flags here that may be enabled to let other agents know you are deadlocked, waiting, ok, etc.
 * ``sensors``: [Sensor](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/variables/Sensor.java) is a facade for representing sensor readings, typically over a geographic area. Sensors can be configured with ranges to aid with discretization of search spaces, for instance.
+
+***
+
+Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(Java)]] 
