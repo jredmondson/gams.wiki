@@ -38,7 +38,7 @@ For instance, if you already have a ``move`` function for your robotic platform 
 
 ***
 
-## Provided Variables and Platform Handle
+## Provided Variables
 
 GAMS provides pre-configured variables based on the invocation of [initVars](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/controllers/BaseController.java#L146) on the [BaseController](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/controllers/BaseController.java). The init_vars function provides the id of the agent along with the estimated number of processes, and this information is used to populate a set of variables in the knowledge base for usage in algorithms and platforms.
 
