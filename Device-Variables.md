@@ -46,6 +46,7 @@ int main (int argc, char ** argv)
 
   // send a command for random area coverage to device 1
   knowledge.evaluate (
+
     // the algorithm command is specified via .command
     "device.1.command='cover';"
 
@@ -54,7 +55,21 @@ int main (int argc, char ** argv)
 
     // coverage requires a type of coverage and the region to cover
     "device.1.command.0='urac';"
-    "device.1.command.1="region.0"
+    "device.1.command.1='region.0';"
+
+    // define region.0
+"
+region.0.type=0;            // type 0 is a polygon, currently the only defined type
+region.0.size=4;            // four vertices define this polygon
+region.0.0[0]=40.443237;    // latitude of point 0
+region.0.0[1]=-79.940570;   // longitude of point 0
+region.0.1[0]=40.443387;
+region.0.1[1]=-79.940270;
+region.0.2[0]=40.443187;
+region.0.2[1]=-79.940098;
+region.0.3[0]=40.443077;
+region.0.3[1]=-79.940398"
+
   );
 
   // sleep for 1s
