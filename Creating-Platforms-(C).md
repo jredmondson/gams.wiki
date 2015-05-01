@@ -1,3 +1,5 @@
+C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | **Creating Platforms**   
+
 ## Introduction
 
 GAMS provides an extensible platforms infrastructure for encoding robotics platforms, simulated agents, or software agents. The platforms interface is reasonably expressive, though the more extensible aspects are centered around movement rather than grabbing with arms, kicking, etc. In this wiki, we take a look at how to extend the [Base_Platform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Base_Platform.h) class and the features that GAMS provides to platform developers.
