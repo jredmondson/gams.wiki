@@ -75,7 +75,7 @@ make tests=1 -j $CORES
 * Perl
 * SVN
 * Git
-* Oracle or Sun JDK, preferably 1.6 or 1.8
+* [Oracle JDK](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html), preferably 1.8
 
 ## Notes
 
@@ -97,11 +97,11 @@ export ACE_ROOT=$PROJECTS_HOME/ace/ACE_wrappers
 export MADARA_ROOT=$PROJECTS_HOME/madara
 export GAMS_ROOT=$PROJECTS_HOME/gams
 export LD_LIBRARY_PATH=$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib:$LD_LIBRARY_PATH
+export PATH=$ACE_ROOT/bin:$MADARA_ROOT/bin:$PATH
 
 #JAVA_HOME will change depending on your system, make sure to set the correct value.
 #This should point to where the include directory is located in your JDK installation
-
-export JAVA_HOME=/opt/java/64/jdk1.6.0_45
+export JAVA_HOME=/usr/lib/jvm/java-8-oracle/include
 
 #Make the ace, madara, and gams directories in $PROJECTS_HOME
 cd $PROJECTS_HOME
