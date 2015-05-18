@@ -2,17 +2,26 @@
 
 We do not currently have an automated build system for GAMS packaging, but we do try to make the build process as seamless and easy as possible. The current method for installing GAMS on your system is via build systems. To find out about the installation process for your operating system and build system, please see the sections below.
 
-## Notes
-
-To simplify, we will assume you want GAMS, MADARA and ACE installed inside of a projects directory in your $HOME directory. We call this location PROJECTS_HOME, but you can install them anywhere you want. None of these projects have interdependencies that rely on relative position in a directory structure (in other words, put these wherever you want, as long as the ACE_ROOT, MADARA_ROOT, and GAMS_ROOT environment variables are updated to where the installations are.
-
-The following can be copied and pasted if you want to install everything inside of your $HOME/projects directory. Please check your Java installation and update the export JAVA_HOME to the location of your Sun/Oracle JDK. Do not use OpenJDK, especially with Android.
-
-Also, we use $CORES to signify the number of threads you would like to build with. **For fastest build, set $CORES to the number of cores or hyperthreads available on your machine**.
-
 ***
 
 # Contents
+
+[Linux](#linux)
+
+[Windows](#windows-with-java-without-v-rep)
+
+***
+
+# Linux
+
+Several environment variables must be set and are used throughout these instructions. MADARA_ROOT and GAMS_ROOT must be set to the root of their respective repositories. ACE_ROOT must be set to the ACE_wrappers subdirectory of the ACE repository. The CORES environment variable is optional and is used for running multiple build jobs and should be set to the number of logical cores available. 
+
+`$LD_LIBRARY_PATH` must include `$ACE_ROOT/lib`, `$MADARA_ROOT/lib`, and `$GAMS_ROOT/lib`:
+```
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib
+```
+
+Each of the repositories are in either Subversion or Git. These can be installed through your favorite package manager (e.g., `apt-get install subversion git-core`). 
 
 [Linux without V-REP](#linux-without-v-rep)
 
@@ -20,152 +29,141 @@ Also, we use $CORES to signify the number of threads you would like to build wit
 
 [Linux with Java, without V-REP](#linux-with-java-without-v-rep)
 
-[Windows with Java, without V-REP](#windows-with-java-without-v-rep)
+---
 
-***
+## Linux without V-REP
 
-# Linux without V-REP
+Download ACE, MADARA, and GAMS using subversion and git
+```
+svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE ace
+git clone git://git.code.sf.net/p/madara/code madara
+git clone https://github.com/jredmondson/gams.git gams
+```
 
-## Prequisites
-
-* Perl
-* SVN
-* Git
-
-## Notes
-
-To simplify, we will assume you want GAMS, MADARA and ACE installed inside of a projects directory in your $HOME directory. We call this location PROJECTS_HOME, but you can install them anywhere you want. None of these projects have interdependencies that rely on relative position in a directory structure (in other words, put these wherever you want, as long as ACE_ROOT, MADARA_ROOT, and GAMS_ROOT are updated to where the installations are.
-
-The following can be copied and pasted if you want to install everything inside of your $HOME/projects directory. Please check your Java installation and update the export JAVA_HOME to the location of your Sun/Oracle JDK. Do not use OpenJDK, especially with Android.
-
-Also, we use $CORES to signify the number of threads you would like to build with. **For fastest build, set $CORES to the number of cores or hyperthreads available on your machine**.
-
-## Instructions
-
-```bash
-export CORES=4
-export PROJECTS_HOME=$HOME/projects
-
-mkdir $PROJECTS_HOME
-
-export ACE_ROOT=$PROJECTS_HOME/ace/ACE_wrappers
-export MADARA_ROOT=$PROJECTS_HOME/madara
-export GAMS_ROOT=$PROJECTS_HOME/gams
-export LD_LIBRARY_PATH=$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib:$LD_LIBRARY_PATH
-
-#Make the ace, madara, and gams directories in $PROJECTS_HOME
-cd $PROJECTS_HOME
-
-#ACE
-
-svn co svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE ace
+Set platform specific information for ACE
+```
 cd $ACE_ROOT/ace
 echo "#include \"ace/config-linux.h\"" > config.h
 cd $ACE_ROOT/include/makeinclude
 echo "include \$(ACE_ROOT)/include/makeinclude/platform_linux.GNU" > platform_macros.GNU
-cd $ACE_ROOT/ace
+```
+
+Navigate to $ACE_ROOT and compile ACE
+```
+cd $ACE_ROOT
 $ACE_ROOT/bin/mwc.pl -type gnuace ace.mwc
 make -j $CORES
+```
 
-#MADARA
-cd $PROJECTS_HOME
-
-git clone git://git.code.sf.net/p/madara/code madara
+Compile MADARA:
+```
 cd $MADARA_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace -features tests=0 MADARA.mwc
+$ACE_ROOT/bin/mwc.pl -type gnuace MADARA.mwc
 make tests=0 -j $CORES
-
-#GAMS
-cd $PROJECTS_HOME
-
-git clone https://github.com/jredmondson/gams.git gams
-cd $GAMS_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace -features java=0,vrep=0 gams.mwc
-make tests=1 -j $CORES
-
 ```
-***
 
-# Linux with V-REP
+Compile GAMS:
+```
+cd $GAMS_ROOT
+ACE_ROOT/bin/mwc.pl -type gnuace gams.mwc
+make -j $CORES
+```
 
-  1. Follow the instructions for Linux without V-REP up to the GAMS instructions. 
-  2. V-REP can be downloaded from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html)
-  3. Install V-REP anywhere and set $VREP_ROOT to the install directory
-  4. Clone the GAMS repository from https://github.com/jredmondson/gams.git (`git clone https://github.com/jredmondson/gams.git gams`)
-  5. Navigate to $GAMS_ROOT in a terminal
-  6. Run MWC with the vrep feature activated (`$ACE_ROOT/bin/mwc.pl -type gnuace -features vrep=1 gams.mwc`)
-  7. Compile GAMS (`make tests=1 vrep=1 -j $CORES`)
-
-When running multiple build jobs and compiling with V-REP, a missing file error can occur with the extApi.c file for V-REP. Rerun step 7, leaving off `-j $CORES`. 
+This process (excluding the downloading) is scripted in `$GAMS_ROOT/scripts/linux/build_linux.sh`. 
 
 ***
 
-# Linux with Java, without V-REP
+## Linux with V-REP
 
-## Prequisites
+Download ACE, MADARA, and GAMS using subversion and git. Download V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html). VREP_ROOT must be set to the directory with `vrep.sh`. 
+```
+svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE ace
+git clone git://git.code.sf.net/p/madara/code madara
+git clone https://github.com/jredmondson/gams.git gams
+```
 
-* Perl
-* SVN
-* Git
-* [Oracle JDK](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html), preferably 1.8
-
-## Notes
-
-To simplify, we will assume you want GAMS, MADARA and ACE installed inside of a projects directory in your $HOME directory. We call this location PROJECTS_HOME, but you can install them anywhere you want. None of these projects have interdependencies that rely on relative position in a directory structure (in other words, put these wherever you want, as long as ACE_ROOT, MADARA_ROOT, and GAMS_ROOT are updated to where the installations are.
-
-The following can be copied and pasted if you want to install everything inside of your $HOME/projects directory. Please check your Java installation and update the export JAVA_HOME to the location of your Sun/Oracle JDK. Do not use OpenJDK, especially with Android.
-
-Also, we use $CORES to signify the number of threads you would like to build with. **For fastest build, set $CORES to the number of cores or hyperthreads available on your machine**.
-
-## Instructions
-
-```bash
-export CORES=4
-export PROJECTS_HOME=$HOME/projects
-
-mkdir $PROJECTS_HOME
-
-export ACE_ROOT=$PROJECTS_HOME/ace/ACE_wrappers
-export MADARA_ROOT=$PROJECTS_HOME/madara
-export GAMS_ROOT=$PROJECTS_HOME/gams
-export LD_LIBRARY_PATH=$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib:$LD_LIBRARY_PATH
-export PATH=$ACE_ROOT/bin:$MADARA_ROOT/bin:$PATH
-
-#JAVA_HOME will change depending on your system, make sure to set the correct value.
-#This should point to where the include directory is located in your JDK installation
-export JAVA_HOME=/usr/lib/jvm/java-8-oracle/include
-
-#Make the ace, madara, and gams directories in $PROJECTS_HOME
-cd $PROJECTS_HOME
-
-#ACE
-
-svn co svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE ace
+Set platform specific information for ACE
+```
 cd $ACE_ROOT/ace
 echo "#include \"ace/config-linux.h\"" > config.h
 cd $ACE_ROOT/include/makeinclude
 echo "include \$(ACE_ROOT)/include/makeinclude/platform_linux.GNU" > platform_macros.GNU
-cd $ACE_ROOT/ace
+```
+
+Compile ACE
+```
+cd $ACE_ROOT
 $ACE_ROOT/bin/mwc.pl -type gnuace ace.mwc
 make -j $CORES
-
-#MADARA
-
-cd $PROJECTS_HOME
-git clone git://git.code.sf.net/p/madara/code madara
-cd $MADARA_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace -features java=1 MADARA.mwc
-make java=1 tests=1 -j $CORES
-
-#GAMS
-
-cd $PROJECTS_HOME
-git clone https://github.com/jredmondson/gams.git gams
-cd $GAMS_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace -features java=1,vrep=0 gams.mwc
-make java=1 tests=1 -j $CORES
-
 ```
+
+Compile MADARA:
+```
+cd $MADARA_ROOT
+$ACE_ROOT/bin/mwc.pl -type gnuace MADARA.mwc
+make tests=0 -j $CORES
+```
+
+Compile GAMS:
+```
+cd $GAMS_ROOT
+ACE_ROOT/bin/mwc.pl -type gnuace gams.mwc
+make vrep=1 -j $CORES
+```
+
+When running multiple build jobs and compiling with V-REP, a missing file error sometimes occurs with the `extApi.c` file for V-REP. To fix this, run the GAMS compilation with a single thread:
+```
+make vrep=1
+```
+
+This process (excluding the downloading and possible rebuilding) is scripted in `$GAMS_ROOT/scripts/linux/build_linux.sh` by running it with the `vrep` argument:
+```
+$GAMS_ROOT/scripts/linux/build_linux.sh vrep
+```
+
+***
+
+## Linux with Java, without V-REP
+
+The [Oracle JDK](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html) is required, preferably 1.8. JAVA_HOME must be set to JDK install directory
+
+Download ACE, MADARA, and GAMS using subversion and git. Download V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html).
+```
+svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE ace
+git clone git://git.code.sf.net/p/madara/code madara
+git clone https://github.com/jredmondson/gams.git gams
+```
+
+Set platform specific information for ACE
+```
+cd $ACE_ROOT/ace
+echo "#include \"ace/config-linux.h\"" > config.h
+cd $ACE_ROOT/include/makeinclude
+echo "include \$(ACE_ROOT)/include/makeinclude/platform_linux.GNU" > platform_macros.GNU
+```
+
+Navigate to $ACE_ROOT and compile ACE
+```
+cd $ACE_ROOT
+$ACE_ROOT/bin/mwc.pl -type gnuace ace.mwc
+make -j $CORES
+```
+
+Compile MADARA:
+```
+cd $MADARA_ROOT
+$ACE_ROOT/bin/mwc.pl -type gnuace MADARA.mwc
+make tests=0 -j $CORES
+```
+
+Compile GAMS:
+```
+cd $GAMS_ROOT
+ACE_ROOT/bin/mwc.pl -type gnuace gams.mwc
+make java=1 -j $CORES
+```
+
+This process (excluding the downloading) is scripted in `$GAMS_ROOT/scripts/linux/build_linux_java.sh`.
 
 ***
 
