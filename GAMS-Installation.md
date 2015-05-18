@@ -12,7 +12,19 @@ Also, we use $CORES to signify the number of threads you would like to build wit
 
 ***
 
-# Linux with No VREP
+# Contents
+
+[Linux without V-REP](#linux-without-v-rep)
+
+[Linux with V-REP](#linux-with-v-rep)
+
+[Linux with Java, without V-REP](#linux-with-java-without-v-rep)
+
+[Windows with Java, without V-REP](#windows-with-java-without-v-rep)
+
+***
+
+# Linux without V-REP
 
 ## Prequisites
 
@@ -74,7 +86,7 @@ make tests=1 -j $CORES
 ```
 ***
 
-# Linux with VREP
+# Linux with V-REP
 
   1. Follow the instructions for Linux without V-REP up to the GAMS instructions. 
   2. V-REP can be downloaded from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html)
@@ -88,7 +100,7 @@ When running multiple build jobs and compiling with V-REP, a missing file error 
 
 ***
 
-# Linux with Java, No VREP
+# Linux with Java, without V-REP
 
 ## Prequisites
 
@@ -157,7 +169,7 @@ make java=1 tests=1 -j $CORES
 
 ***
 
-# Windows with Java, No VREP
+# Windows with Java, without V-REP
 
 ## Prequisites
 
