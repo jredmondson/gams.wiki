@@ -79,12 +79,12 @@ make tests=1 -j $CORES
   1. Follow the instructions for Linux without V-REP up to the GAMS instructions. 
   2. V-REP can be downloaded from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html)
   3. Install V-REP anywhere and set $VREP_ROOT to the install directory
-  4. Clone the GAMS repository from https://github.com/jredmondson/gams.git (git clone https://github.com/jredmondson/gams.git gams)
+  4. Clone the GAMS repository from https://github.com/jredmondson/gams.git (`git clone https://github.com/jredmondson/gams.git gams`)
   5. Navigate to $GAMS_ROOT in a terminal
-  6. Run MWC with the vrep feature activated ($ACE_ROOT/bin/mwc.pl -type gnuace -features vrep=1 gams.mwc)
-  7. Compile GAMS (make tests=1 vrep=1 -j $CORES)
+  6. Run MWC with the vrep feature activated (`$ACE_ROOT/bin/mwc.pl -type gnuace -features vrep=1 gams.mwc`)
+  7. Compile GAMS (`make tests=1 vrep=1 -j $CORES`)
 
-When running multiple build jobs and compiling with V-REP, a missing file error can occur with the extApi.c file for V-REP. Rerun step 7, leaving off "-j $CORES". 
+When running multiple build jobs and compiling with V-REP, a missing file error can occur with the extApi.c file for V-REP. Rerun step 7, leaving off `-j $CORES`. 
 
 ***
 
