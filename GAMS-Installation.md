@@ -204,7 +204,7 @@ cd $ACE_ROOT/include/makeinclude
 echo "include \$(ACE_ROOT)/include/makeinclude/platform_macosx_<os>.GNU" > platform_macros.GNU
 ```
 
-Compile ACE. When running `make`, there will be many warning about deprecation in `semaphore.h`. This is expected. 
+Compile ACE. When running `make`, there will be many warnings about deprecation in `semaphore.h`; this is expected. 
 ```
 cd $ACE_ROOT
 $ACE_ROOT/bin/mwc.pl -type make ACE.mwc
