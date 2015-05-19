@@ -21,7 +21,7 @@ The most common interaction with GAMS is via creating a custom platform to be us
 
 To create your own custom robotics, simulation or software agent platform, you need to extend the [BasePlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/platforms/BasePlatform.java) class. The Base_Platform class provides an interface that must be implemented by the platform as well as useful variables for keeping track of common state information in the knowledge base.
 
-All abstract methods must be implemented but may be left empty for null operations. For instance, robotics platforms are unlikely to implement any useful actions in the _takeoff _or _land _methods. Once you have implemented all of the methods in your derived class, you are now ready to create an instance of the class and pass it to the GAMS controller for usage with any supported algorithm.
+All abstract methods must be implemented but may be left empty for null operations. For instance, robotics platforms are unlikely to implement any useful actions in the `takeoff` or `land` methods. Once you have implemented all of the methods in your derived class, you are now ready to create an instance of the class and pass it to the GAMS controller for usage with any supported algorithm.
 
 ***
 # Creating Custom Algorithms
