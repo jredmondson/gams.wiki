@@ -53,7 +53,7 @@ Our `area_coverage::Perimeter_Patrol` class will have an agent move along the pe
 specified polygon. This is basically a series of waypoints that will be repeated _ad infinitum_. We 
 can represent this in pseudocode as:
 
-`
+```
 waypoints[n] = vertices of polygon
 move_to_position (waypoints[0])
 move_to_position (waypoints[1])
@@ -64,17 +64,17 @@ move_to_position (waypoints[n-1])
 move_to_position (waypoints[0])
 move_to_position (waypoints[1])
 ...
-`
+```
 
 The next step is to convert this code to the loop based architecture. 
 
-`
+```
 waypoints[n] = vertices of polygon
 i = 0
 while (1):
   move_to_position (waypoints[i])
   i = (i + 1) % n
-`
+```
 
 ## Initialization
 
