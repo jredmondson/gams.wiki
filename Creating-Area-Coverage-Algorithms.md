@@ -1,6 +1,13 @@
+# Prerequisites
+
+[[Creating Algorithms (C)|Creating-Algorithms-(C)]] or [[Creating Algorithms (Java)|Creating-Algorithms-(Java)]]
+
+***
+
 # Introduction
 
-Area Coverage algorithms in GAMS are special algortihms that are defined by a platform moving to 
+This tutorial will cover defining custom area coverage algorithm in the C++ version of GAMS. Area 
+Coverage algorithms in GAMS are special algortihms that are defined by a platform moving to 
 specific locations. The [gams::algorithms::Area_Coverage::Base_Area_Coverage](../blob/master/src/gams/algorithms/area_coverage/Base_Area_Coverage.h) 
 class is derived from [gams::algorithms::Base](../blob/master/src/gams/algorithms/Base_Algorithm.h) (henceforth 
 referred to as `area_coverage::Base` and `algorithms::Base`, respectively). `algorithms::Base` 
@@ -276,8 +283,8 @@ located here.
 
 # See Also
 
-For more information on algorithms, see [[Creating Algorithms|Creating-Algorithms]]. For other 
-planned path area coverage algorithms, see [Snake_Area_Coverage.cpp](../blob/master/src/gams/algorithms/area_coverage/Snake_Area_Coverage.cpp).
+For other planned path area coverage algorithms, see 
+[Snake_Area_Coverage.cpp](../blob/master/src/gams/algorithms/area_coverage/Snake_Area_Coverage.cpp). 
 For virtual sensor based coverages, see 
 [Local_Pheremone_Area_Coverage.cpp](../blob/master/src/gams/algorithms/area_coverage/Local_Pheremone_Area_Coverage.cpp) 
 or [Min_Time_Area_Coverage.cpp](../blob/master/src/gams/algorithms/area_coverage/Min_Time_Area_Coverage.cpp). 
