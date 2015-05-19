@@ -8,6 +8,8 @@ We do not currently have an automated build system for GAMS packaging, but we do
 
 [Linux](#linux)
 
+[Mac OS X](#mac-os-x)
+
 [Windows](#windows-with-java-without-v-rep)
 
 ***
@@ -16,7 +18,7 @@ We do not currently have an automated build system for GAMS packaging, but we do
 
 Several environment variables must be set and are used throughout these instructions. MADARA_ROOT and GAMS_ROOT must be set to the root of their respective repositories. ACE_ROOT must be set to the ACE_wrappers subdirectory of the ACE repository. The CORES environment variable is optional and is used for running multiple build jobs and should be set to the number of logical cores available. 
 
-`$LD_LIBRARY_PATH` must include `$ACE_ROOT/lib`, `$MADARA_ROOT/lib`, and `$GAMS_ROOT/lib`:
+`$LD_LIBRARY_PATH` must include `$ACE_ROOT/lib`, `$MADARA_ROOT/lib`, and `$GAMS_ROOT/lib`. Set this in a login file (e.g., `.profile`) to have it automatically set:
 ```
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib
 ```
@@ -51,7 +53,7 @@ echo "include \$(ACE_ROOT)/include/makeinclude/platform_linux.GNU" > platform_ma
 Navigate to $ACE_ROOT and compile ACE
 ```
 cd $ACE_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace ace.mwc
+$ACE_ROOT/bin/mwc.pl -type gnuace ACE.mwc
 make -j $CORES
 ```
 
@@ -93,7 +95,7 @@ echo "include \$(ACE_ROOT)/include/makeinclude/platform_linux.GNU" > platform_ma
 Compile ACE
 ```
 cd $ACE_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace ace.mwc
+$ACE_ROOT/bin/mwc.pl -type gnuace ACE.mwc
 make -j $CORES
 ```
 
@@ -145,7 +147,7 @@ echo "include \$(ACE_ROOT)/include/makeinclude/platform_linux.GNU" > platform_ma
 Navigate to $ACE_ROOT and compile ACE
 ```
 cd $ACE_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace ace.mwc
+$ACE_ROOT/bin/mwc.pl -type gnuace ACE.mwc
 make -j $CORES
 ```
 
@@ -165,6 +167,73 @@ make java=1 -j $CORES
 
 This process (excluding the downloading) is scripted in `$GAMS_ROOT/scripts/linux/build_linux_java.sh`.
 
+***
+
+# Mac OS X
+
+These instructions have been tested with Mac OS X 10.10.3, but should work for some recent versions as well. 
+
+Several environment variables must be set and are used throughout these instructions. MADARA_ROOT and GAMS_ROOT must be set to the root of their respective repositories. ACE_ROOT must be set to the ACE_wrappers subdirectory of the ACE repository. The CORES environment variable is optional and is used for running multiple build jobs and should be set to the number of logical cores available. 
+
+`$DYLD_LIBRARY_PATH` must include `$ACE_ROOT/lib`, `$MADARA_ROOT/lib`, and `$GAMS_ROOT/lib`. Set this in a login file (e.g., `.profile`) to have it automatically set:
+```
+export DYLD_LIBRARY_PATH=$LD_LIBRARY_PATH:$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib
+```
+
+Each of the repositories are in either Subversion or Git. The command line tools for Mac OS X can be installed through XCode. They can also be installed without XCode by downloading them from the [Apple Developer Portal](https://developer.apple.com/downloads/index.action). This requires setting up a free account. 
+
+## Prerequisites
+
+* Subversion
+* Git
+
+## Instructions
+
+Download ACE, MADARA, and GAMS using subversion and git. Download V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html). VREP_ROOT must be set to the directory with `vrep.sh`. 
+```
+svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE ace
+git clone git://git.code.sf.net/p/madara/code madara
+git clone https://github.com/jredmondson/gams.git gams
+```
+
+Set platform specific information for ACE. Replace `<os>` with your specific OS (e.g., `config-macosx-yosemite.h` and `platform_macosx_yosemite.GNU`). 
+```
+cd $ACE_ROOT/ace
+echo "#include \"ace/config-macosx-<os>.h\"" > config.h
+cd $ACE_ROOT/include/makeinclude
+echo "include \$(ACE_ROOT)/include/makeinclude/platform_macosx_<os>.GNU" > platform_macros.GNU
+```
+
+Compile ACE. When running `make`, there will be many warning about deprecation in `semaphore.h`. This is expected. 
+```
+cd $ACE_ROOT
+$ACE_ROOT/bin/mwc.pl -type make ACE.mwc
+make -j $CORES
+```
+
+Compile MADARA. Expect deprecated warnings again. 
+```
+cd $MADARA_ROOT
+$ACE_ROOT/bin/mwc.pl -type make MADARA.mwc
+make tests=0 -j $CORES
+```
+
+Compile GAMS with V-REP support. Expect deprecated warnings again. 
+```
+cd $GAMS_ROOT
+$ACE_ROOT/bin/mwc.pl -type make gams.mwc
+make vrep=1 -j $CORES
+```
+
+When running multiple build jobs and compiling with V-REP, a missing file error sometimes occurs with the `extApi.c` file for V-REP. To fix this, run the GAMS compilation with a single thread:
+```
+make vrep=1
+```
+
+This process (excluding the downloading and possible rebuilding) is scripted in `$GAMS_ROOT/scripts/mac/build_mac_yosemite.sh` by running it with the `vrep` argument:
+```
+$GAMS_ROOT/scripts/mac/build_mac_yosemite.sh vrep
+```
 ***
 
 # Windows with Java, without V-REP
