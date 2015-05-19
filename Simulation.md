@@ -1,6 +1,6 @@
 # Prerequisites
 
-GAMS must be compiled with V-REP support
+GAMS must be [[compiled|GAMS-Installation]] with V-REP support.
 
 ***
 
