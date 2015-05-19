@@ -31,7 +31,10 @@ forward slash denotes comments as in C or Java.
 region.0.0[0]=40.443237;    // latitude of point 0
 region.0.0[1]=-79.940570;   // longitude of point 0
 ```
-MADARA keys can also map to arrays. In this example, a vertex of the `region.0` entity is defined.
+MADARA keys can also map to arrays. In this example, a vertex of the `region.0` entity is defined. 
+
+MADARA variables can be either local or global. A key that start with a period marks a variable as 
+local (e.g., `.id`).
 
 ***
 
