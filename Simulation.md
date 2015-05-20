@@ -43,9 +43,9 @@ portIndex3_syncSimTrigger 	= true
 This can be continued for as many agents as required for the simulation. 
 
 Simulations also require that V-REP be running before any GAMS code is executed. 
-On Linux, launch V-REP using `vrep.sh` provided by Coppelia Robotics. On Windows, V-REP is launched 
-automatically by the simulation script. On Mac, this can be done by launching `vrep.app`. On Linux 
-and Windows, Ensure that the ports listed in `remoteApiConnections.txt` are listed as starting in 
+On Linux, launch V-REP by executing `vrep.sh` (in $VREP_ROOT) from a terminal. On Windows and Mac, 
+launch V-REP as you would any other application. On Linux 
+and Windows, the ports listed in `remoteApiConnections.txt` should be marked as starting in 
 the script output:
 
 ```
