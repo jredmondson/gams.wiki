@@ -1,5 +1,6 @@
 C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(C)]]    
 
+***
 ## Introduction
 
 GAMS provides an extensible algorithms infrastructure for encoding distributed artificial intelligence. The expressiveness of the algorithm infrastructure is limited only by a developer's imagination and the functionality of the platforms that the developer has access to. In this wiki, we take a look at how to extend the [Base_Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Base_Algorithm.h) class, the features that GAMS provides to algorithm developers, and the interactions between algorithms and platforms.
