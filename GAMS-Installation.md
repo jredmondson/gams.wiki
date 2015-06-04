@@ -77,7 +77,7 @@ This process (excluding the downloading) is scripted in `$GAMS_ROOT/scripts/linu
 
 ## Linux with V-REP
 
-Download ACE, MADARA, and GAMS using subversion and git. Download V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html). VREP_ROOT must be set to the directory with `vrep.sh`. 
+Download ACE, MADARA, and GAMS using subversion and git. Download the PRO EDU version of V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html). VREP_ROOT must be set to the directory with `vrep.sh`. 
 ```
 svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE ace
 git clone git://git.code.sf.net/p/madara/code madara
@@ -189,7 +189,7 @@ Each of the repositories are in either Subversion or Git. The command line tools
 
 ## Instructions
 
-Download ACE, MADARA, and GAMS using subversion and git. Download V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html). VREP_ROOT must be set to the directory with `vrep.sh`. 
+Download ACE, MADARA, and GAMS using subversion and git. Download the PRO EDU version of V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html). VREP_ROOT must be set to the directory with `vrep.sh`. 
 ```
 svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE ace
 git clone git://git.code.sf.net/p/madara/code madara
