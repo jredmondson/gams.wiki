@@ -129,40 +129,64 @@ $GAMS_ROOT/scripts/linux/build_linux.sh vrep
 
 The [Oracle JDK](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html) is required, preferably 1.8. JAVA_HOME must be set to JDK install directory
 
-Download ACE, MADARA, and GAMS using subversion and git. Download V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html).
-```
-svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE ace
-git clone git://git.code.sf.net/p/madara/code madara
-git clone https://github.com/jredmondson/gams.git gams
-```
+Download ACE, MADARA, and GAMS using subversion and git.
 
-Set platform specific information for ACE
-```
+You should use the Oracle JDK for version 8. For Ubuntu, here are the instructions:
+http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html
+
+Copy and paste the following into a terminal. You can move the export statements into your .bashrc file and type ". ~/.bashrc" to reload the file, if you like. This assumes 4 cores. If you have less or more than this, you can change the CORES variable accordingly. All it's basically doing is causing make to create $CORES jobs to run the build process in parallel (which will be faster on multiple cores). Also, this will install everything in the $HOME directory. If you would like to install somewhere else, change all instances of $HOME to a variable that represents your target directory. Be careful to specify the correct location of your Java Development Kit (JDK) installation. After installation of the Madara library, you must add $MADARA_ROOT/port/java/lib/MadaraJNI.jar to your java project's build path
+
+```bash
+############### ENVIRONMENT VARIABLES. FEEL FREE TO COPY THIS TO YOUR .BASHRC FILE ########################
+# We're installing ACE, MADARA, and GAMS to your $HOME directory in a subdir called projects
+# Feel free to change PROJECTS_ROOT to point wherever you want these installed
+export PROJECTS_ROOT=$HOME/projects
+export ACE_ROOT=$PROJECTS_ROOT/ace/ACE_wrappers
+export MADARA_ROOT=$PROJECTS_ROOT/madara
+export GAMS_ROOT=$PROJECTS_ROOT/gams
+
+# JAVA_HOME will change depending on your system, make sure to set the correct value.
+# If you used the copy and paste instructions above, the Oracle VM and JDK should be installed to the following
+export JAVA_HOME=/usr/lib/jvm/java-8-oracle
+
+export LD_LIBRARY_PATH=$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib:$LD_LIBRARY_PATH
+export PATH=$ACE_ROOT/bin:$MADARA_ROOT/bin:$GAMS_ROOT/bin:$PATH
+################ END ENVIRONMENT VARIABLES. If you have included these in .bashrc, make sure you re-source the
+################ .bashrc by either logging out and back in or using "source .bashrc" or ". .bashrc"
+################################################################################################
+
+
+# Make the ace and madara directories in $HOME
+mkdir -p $PROJECTS_ROOT
+cd $PROJECTS_ROOT
+
+#ACE
+
+svn co svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE ace
 cd $ACE_ROOT/ace
 echo "#include \"ace/config-linux.h\"" > config.h
 cd $ACE_ROOT/include/makeinclude
 echo "include \$(ACE_ROOT)/include/makeinclude/platform_linux.GNU" > platform_macros.GNU
-```
+cd $ACE_ROOT/ace
+$ACE_ROOT/bin/mwc.pl -type gnuace ace.mwc
+make
 
-Navigate to $ACE_ROOT and compile ACE
-```
-cd $ACE_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace ACE.mwc
-make -j $CORES
-```
+#MADARA
 
-Compile MADARA:
-```
+cd $PROJECTS_ROOT
+git clone git://git.code.sf.net/p/madara/code madara
 cd $MADARA_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace MADARA.mwc
-make tests=0 -j $CORES
-```
+$ACE_ROOT/bin/mwc.pl -type gnuace -features java=1 MADARA.mwc
+make java=1 tests=1
 
-Compile GAMS:
-```
+#GAMS
+cd $PROJECTS_ROOT
+git clone https://github.com/jredmondson/gams.git gams
 cd $GAMS_ROOT
-ACE_ROOT/bin/mwc.pl -type gnuace gams.mwc
-make java=1 -j $CORES
+$ACE_ROOT/bin/mwc.pl -type gnuace -features java=1 gams.mwc
+make java=1 tests=1
+
+
 ```
 
 This process (excluding the downloading) is scripted in `$GAMS_ROOT/scripts/linux/build_linux_java.sh`.
