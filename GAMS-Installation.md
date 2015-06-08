@@ -131,9 +131,6 @@ The [Oracle JDK](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-
 
 Download ACE, MADARA, and GAMS using subversion and git.
 
-You should use the Oracle JDK for version 8. For Ubuntu, here are the instructions:
-http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html
-
 Copy and paste the following into a terminal. You can move the export statements into your .bashrc file and type ". ~/.bashrc" to reload the file, if you like. This assumes 4 cores. If you have less or more than this, you can change the CORES variable accordingly. All it's basically doing is causing make to create $CORES jobs to run the build process in parallel (which will be faster on multiple cores). Also, this will install everything in the $HOME directory. If you would like to install somewhere else, change all instances of $HOME to a variable that represents your target directory. Be careful to specify the correct location of your Java Development Kit (JDK) installation. After installation of the Madara library, you must add $MADARA_ROOT/port/java/lib/MadaraJNI.jar to your java project's build path
 
 ```bash
