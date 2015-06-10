@@ -180,7 +180,7 @@ make java=1 tests=1
 cd $PROJECTS_ROOT
 git clone https://github.com/jredmondson/gams.git gams
 cd $GAMS_ROOT
-$ACE_ROOT/bin/mwc.pl -type gnuace -features java=1 gams.mwc
+$ACE_ROOT/bin/mwc.pl -type gnuace -features java=1,vrep=0 gams.mwc
 make java=1 tests=1
 
 
