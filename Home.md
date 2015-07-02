@@ -6,7 +6,7 @@
 
 Installation: [[GAMS Installation|GAMS Installation]]  
 C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]]    
-Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating-Algorithms-(Java)]] | [[Creating Platforms|Creating-Platforms-(Java)]] 
+Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating-Algorithms-(Java)]] | [[Creating Platforms|Creating-Platforms-(Java)]]    
 Library Documentation: [[Main Site|http://jredmondson.github.io/gams]] | [[C++|http://jredmondson.github.io/gams/docs/cpp/]] | [[Java|http://jredmondson.github.io/gams/docs/java/]]
 
 ***
