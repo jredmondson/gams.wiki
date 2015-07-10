@@ -16,46 +16,56 @@ We do not currently have an automated build system for GAMS packaging, but we do
 
 # Linux
 
-These instructions have been tested with XUbuntu 14.04, but should work for all Debian-based Linux variants and most others.
+These instructions have been tested with XUbuntu 14.04, but should work for all Debian-based Linux variants and most others. Commands that should be entered into a terminal are split out. 
 
-The ACE, MADARA, and GAMS code bases must be acquired. Each of the repositories are in either Subversion or Git. These can be installed through your favorite package manager (e.g., `apt-get install subversion git-core`). Download the repositories:
-
+The necessary compilers and build tools can be found in the `build-essential` package:
 ```
-svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE $HOME/ace
-git clone git://git.code.sf.net/p/madara/code $HOME/madara
-git clone https://github.com/jredmondson/gams.git $HOME/gams
+sudo apt-get install build-essential
 ```
 
-Several environment variables must be set and are used throughout these instructions. MADARA_ROOT and GAMS_ROOT must be set to the root of their respective repositories. ACE_ROOT must be set to the ACE_wrappers subdirectory of the ACE repository. The CORES environment variable is optional and is used for running multiple build jobs and should be set to the number of logical cores available. Set these (and other environment variables) in a login file (e.g., `.bashrc`) to have them automatically set:
+The ACE, MADARA, and GAMS code bases must be acquired. Each of the repositories are in either Subversion or Git. These can be installed through your package manager. On Ubuntu this would be apt. Get the necessary packages by running this command:
+```
+sudo apt-get install subversion git-core
+```
+Enter your password when prompted and confirm the install. 
 
+Several environment variables need to be set. `$HOME` is the users home directory. The `$PROJECT_HOME` environment variable is optional and will be used throughout these instructions as the common download directory for each of the repositories. `$ACE_ROOT`, `$MADARA_ROOT`, and `$GAMS_ROOT` are the repositories. `$CORES` is optional and used to parallelize the build jobs. `$LD_LIBRARY_PATH` must include `$ACE_ROOT/lib`, `$MADARA_ROOT/lib`, and `$GAMS_ROOT/lib`. Editing `$PATH` allows running the compiled binaries without specifying the full path to the binary. Run these commands to add these line to your `.bashrc` file and have the environment variables set every time you login. Log out and log back in or run `source ~/.bashrc` to have these changes applied.
 ```
-export CORES=4    # set this to the desired number of logical cores
-export MADARA_ROOT=$HOME/madara
-export GAMS_ROOT=$HOME/gams
-export ACE_ROOT=$HOME/ace/ACE_wrappers
-```
-
-Download the PRO EDU version of V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html). `VREP_ROOT` is required for compiling VREP simulation support, update for your VREP version. Add this to your `.bashrc` file.
-```
-export VREP_ROOT=$HOME/bin/V-REP_PRO_EDU_V3_2_0_rev6_64_Linux
-```
-
-The [Oracle JDK](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html) is required, preferably 1.8. JAVA_HOME must be set to JDK install directory. Java and Android builds require `JAVA_HOME`, update for your setup. Add this to your `.bashrc` file.
-```
-export JAVA_HOME=/usr/java/jdk1.7/bin
+echo "export PROJECT_HOME=\$HOME/projects" >> ~/.bashrc
+echo "export ACE_ROOT=\$PROJECT_HOME/ace/ACE_wrappers" >> ~/.bashrc
+echo "export MADARA_ROOT=\$PROJECT_HOME/madara" >> ~/.bashrc
+echo "export GAMS_ROOT=\$PROJECT_HOME/gams" >> ~/.bashrc
+echo "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:\$ACE_ROOT/lib:\$MADARA_ROOT/lib:\$GAMS_ROOT/lib" >> ~/.bashrc
+echo "export PATH=\$ACE_ROOT/bin:\$MADARA_ROOT/bin:\$GAMS_ROOT/bin:\$PATH" >> ~/.bashrc
+echo "export CORES=4" >> ~/.bashrc
 ```
 
-Android builds require a cross compiler, update for your desired compiler. Add this to your `.bashrc` file.
+Download the repositories using subversion and git. 
 ```
-export LOCAL_CROSS_PREFIX=arm-linux-androideabi-
-```
-
-`$LD_LIBRARY_PATH` must include `$ACE_ROOT/lib`, `$MADARA_ROOT/lib`, and `$GAMS_ROOT/lib`. Add this to your `.bashrc` file.
-```
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib
+svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE $PROJECT_HOME/ace
+git clone git://git.code.sf.net/p/madara/code $PROJECT_HOME/madara
+git clone https://github.com/jredmondson/gams $PROJECT_HOME/gams
 ```
 
-Here is an example `.bashrc` file addendum
+Download the PRO EDU version of V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html). `VREP_ROOT` is required for compiling VREP simulation support. Adjust the path for your own VREP. Run the following command to add this line to your `.bashrc` file and have the change applied. 
+```
+echo "export VREP_ROOT=\$HOME/bin/V-REP_PRO_EDU_V3_2_0_rev6_64_Linux" >> ~/.bashrc
+```
+
+The [Oracle JDK](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html) is required for Java support, preferably 1.8. JAVA_HOME must be set to JDK install directory. Java and Android builds require `JAVA_HOME`. Adjust the path for your setup. Run the following command to add this to your `.bashrc` file. 
+```
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get install oracle-java8-installer
+echo "export JAVA_HOME=/usr/lib/jvm/java-8-oracle" >> ~/.bashrc
+```
+
+Android builds require a cross compiler. Adjust for your desired compiler. Run the following command to add this to your `.bashrc` file.
+```
+echo "export LOCAL_CROSS_PREFIX=arm-linux-androideabi-" >> ~/.bashrc
+```
+
+After following these instructions, the following values should be in your `.bashrc` file, an example is shown below:
 ```bash
 ############### ENVIRONMENT VARIABLES. FEEL FREE TO COPY THIS TO YOUR .BASHRC FILE ########################
 # We are installing ACE, MADARA, and GAMS to your $HOME directory in a subdir called projects
@@ -64,21 +74,25 @@ export PROJECTS_ROOT=$HOME/projects
 export ACE_ROOT=$PROJECTS_ROOT/ace/ACE_wrappers
 export MADARA_ROOT=$PROJECTS_ROOT/madara
 export GAMS_ROOT=$PROJECTS_ROOT/gams
+export VREP_ROOT=$HOME/bin/V-REP_PRO_EDU_V3_2_0_rev6_64_Linux
+export LD_LIBRARY_PATH=$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib:$LD_LIBRARY_PATH
+export PATH=$ACE_ROOT/bin:$MADARA_ROOT/bin:$GAMS_ROOT/bin:$PATH
 
 # JAVA_HOME will change depending on your system, make sure to set the correct value.
 # If you used the copy and paste instructions above, the Oracle VM and JDK should be installed to the following
 export JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
-export LD_LIBRARY_PATH=$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib:$LD_LIBRARY_PATH
-export PATH=$ACE_ROOT/bin:$MADARA_ROOT/bin:$GAMS_ROOT/bin:$PATH
+# Cross compiler for Android
+export LOCAL_CROSS_PREFIX=$HOME/bin/android_arm_tools/arm-linux-androideabi-
+
 ################ END ENVIRONMENT VARIABLES. If you have included these in .bashrc, make sure you re-source the
-################ .bashrc by either logging out and back in or using "source .bashrc" or ". .bashrc"
+################ .bashrc by either logging out and back in or using "source ~/.bashrc" or ". ~/.bashrc"
 ################################################################################################
 ```
 
-The build scripts are located in `$GAMS_ROOT/scripts/linux`. Each of the files `build_*.sh` files calls `base_build.sh` with the arguments expected. `build_c++.sh` builds the C++ version of GAMS with V-REP support. `build_java.sh` builds the Java and C++ version of the GAMS. The C++ version is required due to extensive use of JNI in the Java JAR. `build_android.sh` builds the Java and C++ version of GAMS using a cross-compiler. 
+The build scripts are located in `$GAMS_ROOT/scripts/linux`. Each of the files `build_*.sh` files calls `base_build.sh` with the expected arguments already filled in. `build_c++.sh` builds the C++ version of GAMS with V-REP support. `build_java.sh` builds the Java and C++ version of the GAMS. The C++ version is required due to extensive use of JNI in the Java JAR. `build_android.sh` builds the Java and C++ version of GAMS using a cross-compiler. 
 
-`base_build.sh` can be called directly to compile GAMS. The available options are `tests`, `vrep`, `ros`, `java`, and `android`. The `tests` option compiles the test executables. The `vrep` option adds support for VREP. The `ros` option adds the ROS platforms to the library. The `java` option additionally compiles the JAR for using GAMS in Java. The `android` option uses a cross-compiler to compile GAMS for Android. 
+`base_build.sh` can be called directly to compile GAMS. The available options are `tests`, `vrep`, `ros`, `java`, and `android`. The `tests` option compiles the test executables. The `vrep` option adds support for VREP. The `ros` option adds the ROS platforms to the library. The `java` option additionally compiles the JAR for using GAMS in Java. The `android` option uses the cross-compiler specified in `$LOCAL_CROSS_PREFIX` to compile GAMS for Android. 
 
 ***
 
