@@ -38,6 +38,10 @@ echo "export GAMS_ROOT=\$PROJECT_HOME/gams" >> ~/.bashrc
 echo "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:\$ACE_ROOT/lib:\$MADARA_ROOT/lib:\$GAMS_ROOT/lib" >> ~/.bashrc
 echo "export PATH=\$ACE_ROOT/bin:\$MADARA_ROOT/bin:\$GAMS_ROOT/bin:\$PATH" >> ~/.bashrc
 echo "export CORES=4" >> ~/.bashrc
+
+# ANDROID ONLY
+echo "export LOCAL_CROSS_PREFIX=\$HOME/bin/arm_tools/bin/android-linux-armeabi-" >> ~/.bashrc
+echo "export SYSROOT=\$HOME/bin/arm_tools/sysroot" >> ~/.bashrc
 ```
 
 Download the repositories using subversion and git. 
