@@ -18,17 +18,6 @@ We do not currently have an automated build system for GAMS packaging, but we do
 
 These instructions have been tested with XUbuntu 14.04, but should work for all Debian-based Linux variants and most others. Commands that should be entered into a terminal are split out. We assume that the apt package manager is being used. 
 
-The necessary compilers and build tools can be found in the `build-essential` package:
-```
-sudo apt-get install build-essential
-```
-
-The ACE, MADARA, and GAMS code bases must be acquired. Each of the repositories are in either Subversion or Git. Get the necessary packages by running this command:
-```
-sudo apt-get install subversion git-core
-```
-Enter your password when prompted and confirm the install. 
-
 Several environment variables need to be set. `$HOME` is the users home directory. The `$PROJECT_HOME` environment variable is optional and will be used throughout these instructions as the common download directory for each of the repositories. `$ACE_ROOT`, `$MADARA_ROOT`, and `$GAMS_ROOT` are the repositories. `$CORES` is optional and used to parallelize the build jobs. `$LD_LIBRARY_PATH` must include `$ACE_ROOT/lib`, `$MADARA_ROOT/lib`, and `$GAMS_ROOT/lib`. Editing `$PATH` allows running the compiled binaries without specifying the full path to the binary. Run these commands to add these line to your `.bashrc` file and have the environment variables set every time you login. Log out and log back in or run `source ~/.bashrc` to have these changes applied.
 ```
 echo "export PROJECT_HOME=\$HOME/projects" >> ~/.bashrc
@@ -64,6 +53,12 @@ Building for Android also requires Java 7:
 ```
 sudo apt-get install oracle-java7-set-default
 ```
+
+The necessary compilers and build tools can be found in the `build-essential` package. Subversion and Git are also required:
+```
+sudo apt-get install build-essential subversion git-core
+```
+Enter your password when prompted and confirm the install. 
 
 Download the repositories using subversion and git. 
 ```
