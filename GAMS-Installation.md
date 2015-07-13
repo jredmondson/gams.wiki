@@ -16,14 +16,14 @@ We do not currently have an automated build system for GAMS packaging, but we do
 
 # Linux
 
-These instructions have been tested with XUbuntu 14.04, but should work for all Debian-based Linux variants and most others. Commands that should be entered into a terminal are split out. 
+These instructions have been tested with XUbuntu 14.04, but should work for all Debian-based Linux variants and most others. Commands that should be entered into a terminal are split out. We assume that the apt package manager is being used. 
 
 The necessary compilers and build tools can be found in the `build-essential` package:
 ```
 sudo apt-get install build-essential
 ```
 
-The ACE, MADARA, and GAMS code bases must be acquired. Each of the repositories are in either Subversion or Git. These can be installed through your package manager. On Ubuntu this would be apt. Get the necessary packages by running this command:
+The ACE, MADARA, and GAMS code bases must be acquired. Each of the repositories are in either Subversion or Git. Get the necessary packages by running this command:
 ```
 sudo apt-get install subversion git-core
 ```
@@ -38,17 +38,6 @@ echo "export GAMS_ROOT=\$PROJECT_HOME/gams" >> ~/.bashrc
 echo "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:\$ACE_ROOT/lib:\$MADARA_ROOT/lib:\$GAMS_ROOT/lib" >> ~/.bashrc
 echo "export PATH=\$ACE_ROOT/bin:\$MADARA_ROOT/bin:\$GAMS_ROOT/bin:\$PATH" >> ~/.bashrc
 echo "export CORES=4" >> ~/.bashrc
-
-# ANDROID ONLY
-echo "export LOCAL_CROSS_PREFIX=\$HOME/bin/arm_tools/bin/android-linux-armeabi-" >> ~/.bashrc
-echo "export SYSROOT=\$HOME/bin/arm_tools/sysroot" >> ~/.bashrc
-```
-
-Download the repositories using subversion and git. 
-```
-svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE $PROJECT_HOME/ace
-git clone git://git.code.sf.net/p/madara/code $PROJECT_HOME/madara
-git clone https://github.com/jredmondson/gams $PROJECT_HOME/gams
 ```
 
 Download the PRO EDU version of V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html). `VREP_ROOT` is required for compiling VREP simulation support. Adjust the path for your own VREP. Run the following command to add this line to your `.bashrc` file and have the change applied. 
@@ -56,17 +45,31 @@ Download the PRO EDU version of V-REP from [Coppelia Robotics](http://www.coppel
 echo "export VREP_ROOT=\$HOME/bin/V-REP_PRO_EDU_V3_2_0_rev6_64_Linux" >> ~/.bashrc
 ```
 
-The [Oracle JDK](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html) is required for Java support, preferably 1.8. JAVA_HOME must be set to JDK install directory. Java and Android builds require `JAVA_HOME`. Adjust the path for your setup. Run the following command to add this to your `.bashrc` file. 
+The [Oracle JDK](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html) is required for Java support, preferably Java 8. JAVA_HOME must be set to JDK install directory. Java and Android builds require `JAVA_HOME`. Adjust the path for your setup. Run the following command to add this to your `.bashrc` file. 
 ```
 sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
-sudo apt-get install oracle-java8-installer
+sudo apt-get install oracle-java8-set-default
 echo "export JAVA_HOME=/usr/lib/jvm/java-8-oracle" >> ~/.bashrc
 ```
 
-Android builds require a cross compiler. Adjust for your desired compiler. Run the following command to add this to your `.bashrc` file.
+When building for Android, additional environment variables are required:
 ```
-echo "export LOCAL_CROSS_PREFIX=arm-linux-androideabi-" >> ~/.bashrc
+echo "export NDK=\$HOME/bin/arm_tools" >> ~/.bashrc
+echo "export LOCAL_CROSS_PREFIX=\$NDK/bin/android-linux-armeabi-" >> ~/.bashrc
+echo "export SYSROOT=\$NDK/sysroot" >> ~/.bashrc
+```
+
+Building for Android also requires Java 7:
+```
+sudo apt-get install oracle-java7-set-default
+```
+
+Download the repositories using subversion and git. 
+```
+svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE $PROJECT_HOME/ace
+git clone git://git.code.sf.net/p/madara/code $PROJECT_HOME/madara
+git clone https://github.com/jredmondson/gams $PROJECT_HOME/gams
 ```
 
 After following these instructions, the following values should be in your `.bashrc` file, an example is shown below:
@@ -84,11 +87,12 @@ export PATH=$ACE_ROOT/bin:$MADARA_ROOT/bin:$GAMS_ROOT/bin:$PATH
 
 # JAVA_HOME will change depending on your system, make sure to set the correct value.
 # If you used the copy and paste instructions above, the Oracle VM and JDK should be installed to the following
-export JAVA_HOME=/usr/lib/jvm/java-8-oracle
+export JAVA_HOME=/usr/lib/jvm/java-7-oracle
 
 # Cross compiler for Android
-export LOCAL_CROSS_PREFIX=$HOME/bin/android_arm_tools/arm-linux-androideabi-
-
+export NDK=$HOME/bin/arm_tools
+export LOCAL_CROSS_PREFIX=$NDK/bin/android-linux-armeabi-
+export SYSROOT=$NDK/sysroot
 ################ END ENVIRONMENT VARIABLES. If you have included these in .bashrc, make sure you re-source the
 ################ .bashrc by either logging out and back in or using "source ~/.bashrc" or ". ~/.bashrc"
 ################################################################################################
