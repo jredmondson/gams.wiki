@@ -7,97 +7,97 @@ available and methods of interaction with the controllers.
 
 # Arguments
 
-## -A | --algorithm <type>
+### -A | --algorithm <type>
 
 This argument selects the algorithm for the controller to run. When used multiple times, the last 
 argument will be used. Default is the Debugging Algorithm. 
 
-## -a | --accent <type>
+### -a | --accent <type>
 
 This argument selects an accent algorithm for the controller to run. When used multiple times, each 
 selected accent algorithms will be used. Default is no accents.
 
-## -b | --broadcast <ip:port>
+### -b | --broadcast <ip:port>
 
 The broadcast argument selects a broadcast transport for knowledge base initialization. When used 
 multiple times, each IP:Port pair will be used. 
 
-## -d | --domain <domain>
+### -d | --domain <domain>
 
 The domain option is used as a filter for the knowledge base. Only messages from knowledges bases 
 in the same domain are accepted. Default is to accept messages from all knowledge bases. 
 
-## -e | --rebroadcasts <num>
+### -e | --rebroadcasts <num>
 
 In disconnected environments, it is possible to eventually reach an agent through rebroadcasting 
 messages. This argument specifies the number of hops for a message to rebroadcast. Default is to 
 not rebroadcast. When used multiple times, the last selection is used. 
 
-## -f | --logfile <file>
+### -f | --logfile <file>
 
 All debugging and logging information will be redirecting to a file. Multiple uses will add 
 aditional files for logging. Default is to log to standard error.
 
-## -i | --id <id>
+### -i | --id <id>
 
 The id specifies the agent by a non-negative integer and is used for platform variables and sending 
 commands to the agent. Default is 0.
 
-## --madara-level <level>
+### --madara-level <level>
 
 The log level for the MADARA logger. Values should be positive integers. Multiple uses will 
 overwrite the previous value. Default is 0.
 
-## --gams-level <level>
+### --gams-level <level>
 
 Same as --madara-level but for GAMS logging
 
-## -L | --loop-time <time>
+### -L | --loop-time <time>
 
 Duration to execute the GAMS loop. Multiple uses will overwrite the previous value. Default is 50 
 seconds. 
 
-## -m | --multicast <ip:port>
+### -m | --multicast <ip:port>
 
 Similar to --broadcast, but use a multicast transport. 
 
-## -M | --madara-file <file> <file> ...
+### -M | --madara-file <file> <file> ...
 
 List file(s) (space delimited) with MADARA variables to be read into the knowledge base before 
 executing the GAMS loop. Multiple uses will add to the list of files to be read. 
 
-## -n | --num_agents <number>
+### -n | --num_agents <number>
 
 The number of agents in the swarm. Multiple uses will overwrite the previous value. 
 
-## -o | --host <hostname>
+### -o | --host <hostname>
 
 The hostname of this process. Defaults to localhost. Multiple uses will overwrite the previous 
 value. 
 
-## -p | --platform <type>
+### -p | --platform <type>
 
 Platform to initialize for loop. Must be a valid value for the Platform Factory. Multiple uses will 
 overwrite the previous value. 
 
-## -P | --period <period>
+### -P | --period <period>
 
 Time, in seconds, between control loop executions. Defaults to 1. Multiple uses will overwrite the 
 previous value. 
 
-## -q | --queue-length <length>
+### -q | --queue-length <length>
 
 Length of transport queue in bytes.
 
-## -r | --reduced
+### -r | --reduced
 
 Use the reduced message header for the MADARA knowledge base. 
 
-## -t | --target <path>
+### -t | --target <path>
 
 File system location to save received files in MADARA. Not yet implemented. 
 
-## -u | --udp <ip:port>
+### -u | --udp <ip:port>
 
 Similar to --multicast and --broadcast, but use a UDP transport ip to send to. First <ip:port> is 
 used as the ip address and port for the agent to listen on. Multiple uses will add to the IP:port 
