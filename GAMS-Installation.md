@@ -93,7 +93,7 @@ export SYSROOT=$NDK/sysroot
 ################################################################################################
 ```
 
-The build scripts are located in `$GAMS_ROOT/scripts/linux`. Each of the files `build_*.sh` files calls `base_build.sh` with the expected arguments already filled in. `build_c++.sh` builds the C++ version of GAMS with V-REP support. `build_java.sh` builds the Java and C++ version of the GAMS. The C++ version is required due to extensive use of JNI in the Java JAR. `build_android.sh` builds the Java and C++ version of GAMS using a cross-compiler. 
+The build scripts are located in `$GAMS_ROOT/scripts/linux`. Each of the files `build_*.sh` files calls `base_build.sh` with the expected arguments already filled in. `build_c++.sh` builds the C++ version of GAMS with V-REP support. `build_java.sh` builds the Java and C++ version of the GAMS. The C++ version is required due to extensive use of JNI in the Java JAR. `build_android.sh` builds the Java and C++ version of GAMS using a cross-compiler. The C++, Java, and Android build can take the same arguments as `base_build.sh` (explained in the next paragraph) and will be passed directly to it. 
 
 `base_build.sh` can be called directly to compile GAMS. The available options are `tests`, `vrep`, `ros`, `java`, and `android`. The `tests` option compiles the test executables. The `vrep` option adds support for VREP. The `ros` option adds the ROS platforms to the library. The `java` option additionally compiles the JAR for using GAMS in Java. The `android` option uses the cross-compiler specified in `$LOCAL_CROSS_PREFIX` to compile GAMS for Android. 
 
@@ -103,44 +103,43 @@ The build scripts are located in `$GAMS_ROOT/scripts/linux`. Each of the files `
 
 These instructions have been tested with Mac OS X Yosemite, but should work for versions since Mac OS X Lion.
 
-The ACE, MADARA, and GAMS code bases must be acquired. Each of the repositories are in either Subversion or Git. Subversion and Git are part of the XCode command line tools package and can be downloaded through XCode or on the command line with `xcode-select --install`. Download the repositories:
-
+Several environment variables need to be set. `$HOME` is the users home directory. The `$PROJECT_HOME` environment variable is optional and will be used throughout these instructions as the common download directory for each of the repositories. `$ACE_ROOT`, `$MADARA_ROOT`, and `$GAMS_ROOT` are the repositories. `$CORES` is optional and used to parallelize the build jobs. `$LD_LIBRARY_PATH` must include `$ACE_ROOT/lib`, `$MADARA_ROOT/lib`, and `$GAMS_ROOT/lib`. Editing `$PATH` allows running the compiled binaries without specifying the full path to the binary. Run these commands to add these line to your `.bashrc` file and have the environment variables set every time you login. 
 ```
-svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE $HOME/ace
-git clone git://git.code.sf.net/p/madara/code $HOME/madara
-git clone https://github.com/jredmondson/gams.git $HOME/gams
-```
-
-Several environment variables must be set and are used throughout these instructions. MADARA_ROOT and GAMS_ROOT must be set to the root of their respective repositories. ACE_ROOT must be set to the ACE_wrappers subdirectory of the ACE repository. The CORES environment variable is optional and is used for running multiple build jobs and should be set to the number of logical cores available. Set these (and other environment variables) in a login file (e.g., `.profile`) to have them automatically set:
-
-```
-export CORES=4    # set this to the desired number of logical cores
-export MADARA_ROOT=$HOME/madara
-export GAMS_ROOT=$HOME/gams
-export ACE_ROOT=$HOME/ace/ACE_wrappers
+echo "export PROJECT_HOME=\$HOME/projects" >> ~/.profile
+echo "export ACE_ROOT=\$PROJECT_HOME/ace/ACE_wrappers" >> ~/.profile
+echo "export MADARA_ROOT=\$PROJECT_HOME/madara" >> ~/.profile
+echo "export GAMS_ROOT=\$PROJECT_HOME/gams" >> ~/.profile
+echo "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:\$ACE_ROOT/lib:\$MADARA_ROOT/lib:\$GAMS_ROOT/lib" >> ~/.profile
+echo "export PATH=\$ACE_ROOT/bin:\$MADARA_ROOT/bin:\$GAMS_ROOT/bin:\$PATH" >> ~/.profile
+echo "export CORES=4" >> ~/.profile
 ```
 
-Download the PRO EDU version of V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html). `VREP_ROOT` is required for compiling VREP simulation support, update for your VREP version. Add this to your `.profile` file.
+Download the PRO EDU version of V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html). `VREP_ROOT` is required for compiling VREP simulation support. Adjust the path for your own VREP. Run the following command to add this line to your `.profile` file and have the change applied. 
 ```
-export VREP_ROOT=$HOME/V-REP_PRO_EDU_V3_2_1_Mac
-```
-
-The [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) is required, preferably 1.8. JAVA_HOME must be set to JDK install directory. Java and Android builds require `JAVA_HOME`, update for your setup. Add this to your `.profile` file.
-```
-export JAVA_HOME=`/usr/libexec/java_home`
+echo "export VREP_ROOT=\$HOME/V-REP_PRO_EDU_V3_2_1_Mac" >> ~/.profile
 ```
 
-Android builds require a cross compiler, update for your desired compiler. Add this to your `.profile` file.
+The [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) is required, preferably 1.8. Follow the instructions from Oracle to install Java. 
+
+JAVA_HOME must be set to JDK install directory. Java and Android builds require `JAVA_HOME`, update for your setup. Add this to your `.profile` file with the following command. 
 ```
-export LOCAL_CROSS_PREFIX=arm-linux-androideabi-
+echo "export JAVA_HOME=`/usr/libexec/java_home`" >> ~/.profile
+```
+Log out and log back in or run `source ~/.profile` to have all environment variable changes applied.
+
+The ACE, MADARA, and GAMS code bases must be acquired. Each of the repositories are in either Subversion or Git. Subversion and Git are part of the XCode command line tools package and can be downloaded through XCode or through Terminal:
+```
+xcode-select --install
 ```
 
-`$DYLD_LIBRARY_PATH` must include `$ACE_ROOT/lib`, `$MADARA_ROOT/lib`, and `$GAMS_ROOT/lib`. Add this to your `.profile` file.
+Download the repositories:
 ```
-export DYLD_LIBRARY_PATH=$LD_LIBRARY_PATH:$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib
+svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE $PROJECT_HOME/ace
+git clone git://git.code.sf.net/p/madara/code $PROJECT_HOME/madara
+git clone https://github.com/jredmondson/gams $PROJECT_HOME/gams
 ```
 
-Here is an example `.profile` file addendum. Make special note of the HOME variable.
+After following these instructions, the following values should be in your `.profile` file, an example is shown below:
 ```bash
 ############### ENVIRONMENT VARIABLES. FEEL FREE TO COPY THIS TO YOUR .BASHRC FILE ########################
 # We are installing ACE, MADARA, and GAMS to your $HOME directory in a subdir called projects
@@ -161,9 +160,9 @@ export PATH=$ACE_ROOT/bin:$MADARA_ROOT/bin:$GAMS_ROOT/bin:$PATH
 ################################################################################################
 ```
 
-The build scripts are located in `$GAMS_ROOT/scripts/mac`. Each of the files `build_*.sh` files calls `base_build.sh` with the arguments expected. `build_c++.sh` builds the C++ version of GAMS with V-REP support. `build_java.sh` builds the Java and C++ version of the GAMS. The C++ version is required due to extensive use of JNI in the Java JAR. `build_android.sh` builds the Java and C++ version of GAMS using a cross-compiler. Each of the `build_*.sh` scripts can take one argument, the Mac version to build ("lion", "mountainlion", "mavericks", or "yosemite"). If the version is missing, then the script attempts to auto-detect it. 
+The build scripts are located in `$GAMS_ROOT/scripts/mac`. Each of the files `build_*.sh` files calls `base_build.sh` with the arguments expected. `build_c++.sh` builds the C++ version of GAMS with V-REP support. `build_java.sh` builds the Java and C++ version of the GAMS. The C++ version is required due to extensive use of JNI in the Java JAR. `build_android.sh` builds the Java and C++ version of GAMS using a cross-compiler. Each of the `build_*.sh` scripts can take arguments to add to the ones required for C++ or Java. One of the arguments can be the version of Mac to compile for ("lion", "mountainlion", "mavericks", or "yosemite"). If the version is missing, then the script attempts to auto-detect it. The other arguments are identical to the ones available in `base_build.sh` and are explained in the next paragraph. 
 
-`base_build.sh` can be called directly to compile GAMS. The available options are <mac_version>, `tests`, `vrep`, `java`, and `android`. The `tests` option compiles the test executables. The `vrep` option adds support for VREP. The `java` option additionally compiles the JAR for using GAMS in Java. The `android` option uses a cross-compiler to compile GAMS for Android. <mac_version> is the version of Mac to compile for which to compile GAMS ("lion", "mountainlion", "mavericks", or "yosemite"). If it is not included, then the script attempts to auto-detect it. These scripts have only been tested with OS X Yosemite. 
+`base_build.sh` can be called directly to compile GAMS. The available options are <mac_version>, `tests`, `vrep`, `java`, and `android`. The `tests` option compiles the test executables. The `vrep` option adds support for VREP. The `java` option additionally compiles the JAR for using GAMS in Java. The `android` option uses a cross-compiler to compile GAMS for Android. <mac_version> is the version of Mac to compile for which to compile GAMS ("lion", "mountainlion", "mavericks", or "yosemite"). If it is not included, then the script attempts to auto-detect it. These scripts have only been tested with OS X Yosemite, but should work for versions as old as OS X Lion. 
 
 ***
 
