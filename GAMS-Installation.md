@@ -61,7 +61,10 @@ terminal in the directory with the binary:
 1. Make the binary executable: `chmod +x android-ndk-r10e-linux-x86_64.bin`
 2. Execute the binary: `./android-ndk-r10e-linux-x86_64.bin`
 3. Navigate to the created folder: `cd android-ndk-r10e-linux-x86_64`
-4. Create a standalone compiler: `./build/tools/make-standalone-toolchain.sh --toolchain=arm-linux-androideabi-4.9 --arch=arm --platform=android-14 --install-dir=../android_arm_tools`
+4. Create a standalone compiler: 
+```
+./build/tools/make-standalone-toolchain.sh --toolchain=arm-linux-androideabi-4.9 --arch=arm --platform=android-14 --install-dir=../android_arm_tools
+```
 The `../android_arm_tools` folder will have the toolchain. The NDK environment variable is 
 assumed to be the standalone toolchain directory. The LOCAL_CROSS_PREFIX and SYSROOT environment 
 variables must be set. 
