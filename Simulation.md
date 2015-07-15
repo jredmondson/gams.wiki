@@ -12,21 +12,16 @@ ground-based robots using Lua scripts, remote API calls, and ROS nodes. Of those
 options only the remote API is used. Each implemented area coverage algorithm has an associated 
 simulation script included in the repository in the [scripts/simulation](https://github.com/jredmondson/gams/tree/master/scripts/simulation) 
 directory along with MADARA variable initialization files. A simulation manager called 
-[dynamic_simulation](https://github.com/jredmondson/gams/tree/master/scripts/simulation/dynamic_simulation.cpp) was written to support 
+[dynamic_simulation](https://github.com/jredmondson/gams/tree/master/src/simulation/dynamic_simulation.cpp) was written to support 
 creating simulation environments on demand. The GAMS executable, called `gams_controller`, is also 
 used for simulations.
 
 ***
 
 # Setup
-
-The V-REP remote API reads the remoteApiConnections.txt file for the ports to listen on. A script has been created to edit this file. Run the $GAMS_ROOT/scripts/simulation/remoteApiConnnectsionGen.pl script with two arguments. The first argument is the first port for V-REP to listen on and the second argument is the number of ports to open. One port is needed for the simulation controller (`dynamic_simulation`) and an additional port is needed for each agent that will be simulated. All of the simulation scripts are designed to start at 19905 and at most require 11 ports (i.e., running `remoteApiConnectionsGen.pl 19905 11` is suitable for all current simulations).
-
-In `$VREP_ROOT`, modify the `remoteApiConnections.txt` file to listen on ports for remote API calls. 
-On Linux and Windows machines, this file is located in the root of the unzipped folder. On Mac 
-machines, this file is in `vrep.app/Contents/MacOS`. For `n` agents, `n+1` ports are needed; one 
-for each simulated agent needs one and one for `dynamic_simulation` to manage the simulation. For 
-a two agent example, the file contents after the comments should look like the following:
+The `remoteApiConnections.txt` file in `$VREP_ROOT` must be modified to tell the VREP remote API which ports to listen on. On Linux and Windows machines, this file is located in the root of the unzipped folder. On Mac machines, this file is in vrep.app/Contents/MacOS. A script has been created to modify this file. Run the script [remoteApiConnnectsionGen.pl](https://github.com/jredmondson/gams/blob/master/scripts/simulation/remoteApiConnectionsGen.pl) with two arguments. The first argument is the first port for V-REP to listen on and the second argument is the number of ports to open. One port is needed for the simulation controller (`dynamic_simulation`) and an additional port is needed for each agent that will be simulated, i.e. for `n` agents, `n+1` ports are needed. All of the simulation scripts are designed to start at 19905 and at most require 11 ports (i.e., running `remoteApiConnectionsGen.pl 19905 11` is suitable for all current simulations).
+ 
+For a two agent example, the file contents should look like the following (`remoteApiConnectionsGen.pl 19905 3'):
 
 ```
 portIndex1_port 		= 19905
@@ -56,7 +51,7 @@ Starting a remote API server on port 19906
 Starting a remote API server on port 19907
 ```
 
-When the simulation start, set the simulation to run in real-time in the v-rep window (the clock 
+When the simulation starts, set the simulation to run in real-time in the v-rep window (the clock 
 button next to the tortoise and hare). 
 
 The script also requires that the terminal commands be set for launching each `gams_controller` 
@@ -77,19 +72,19 @@ The Uniform Random Edge Coverage simulation simulates three quadrotor UAVs execu
 polygon. To launch it, run the [urec_simulation.pl](https://github.com/jredmondson/gams/tree/master/scripts/simulation/urec/urec_simulation.pl) 
 script. This script does two things:
   1. Launches an instance of `gams_controller` for each simulated agent
-  2. Launches `dynamic_simulation` to produce the simulation environment in v-rep
+  2. Launches `dynamic_simulation` to produce the simulation environment in V-REP
 
-During initializtion, objects will be added to the V-REP environment. `dynamic_simulation` places 
-floor tiles to provide a bigger area for the simulation and each `gams_controller` instance is 
-creating the representative quadrotor. When `dynamic_simulation` is done creating the environment, 
+During initialization, objects will be added to the V-REP environment. `dynamic_simulation` places 
+floor tiles to provide a bigger area for the simulation and each `gams_controller` instance 
+creates its representative quadrotor. When `dynamic_simulation` is done creating the environment, 
 it starts the simulation and signals each `gams_controller` to begin executing. 
 
-`dynamic_simulation` listens to the updated mADARA variables to collect information about the 
+`dynamic_simulation` listens to the updated MADARA variables to collect information about the 
 simulation such as how long it takes to completely cover the area. The `gams_controller` also 
 prints its knowledge base every 15 iterations of the MAPE loop. The quadrotors will move about the 
-simulation environment in V-REP controlled by `gams_controller`. 
+simulation environment in V-REP controlled by their respective `gams_controller`. 
 
-To quit the simulation, stop the simulation in v-rep, kill each `gams_controller` instance and kill 
+To quit the simulation, stop the simulation in V-REP, kill each `gams_controller` instance and kill 
 `dynamic_simulation`. All objects added in the V-REP environment by the simulation must be removed 
 before the next simulation is started. 
 
@@ -181,10 +176,10 @@ combination of agents and algorithms can be created.
 ## Changing the Simulation Environment
 
 Simulation environments are defined in the [scripts/simulation/areas](https://github.com/jredmondson/gams/tree/master/scripts/simulation/areas) 
-folder. Using the CMU athletic area as an example:
+folder. Using the CMU athletics area as an example:
 
 ```
-// cmu athletic area
+// cmu athletics area
 .vrep_sw_position="40.442832,-79.940941";
 .vrep_ne_position="40.443501,-79.939573";
 
