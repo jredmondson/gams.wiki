@@ -21,8 +21,8 @@ The GAMS controller directly calls two platform method during normal execution (
 1. _get_sensor_: Override-able method for getting sensor information  
 1. _get_sensor_names_: Override-able method for retrieving all sensors on the platform  
 1. _land_: Lands the platform. Can be left stubbed for vehicles that cannot take off  
-1. _move_ Moves the platform to a position in a x, y, z coordinate system (can be GPS)
-1. _pause_move_ Pauses an ongoing movement
+1. _move_: Moves the platform to a position in a x, y, z coordinate system (can be GPS)
+1. _pause_move_: Pauses an ongoing movement
 1. _sense_: Polls the platform's sensors and records any useful information
 1. _set_move_speed_: Sets the movement speed of the platform
 1. _stop_move_: Cancels an ongoing movement
@@ -45,7 +45,7 @@ GAMS provides pre-configured variables based on the invocation of [init_vars](ht
 The key variables you should know about are the following:
 
 * ``self_``: the [Self](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Self.h) class is a self-referencing variable based on the id of the agent. ``self_->device`` is a container for all variables that begin with ``device.{.id}`` in the knowledge base (where ``.id`` is the id passed in through init_vars). ``self_->id`` is an Integer container that directly maps to ``.id`` in the knowledge base.
-* ``status_``: [Platform](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Platform.h) status is a set of flags that may be useful for algorithms, especially ones implemented as finite state machines. There are flags here that may be enabled to let other agents know you are deadlocked, waiting, ok, etc.
+* ``status_``: [Platform_Status](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Platform_Status.h) is a set of flags that may be useful for algorithms, especially ones implemented as finite state machines. There are flags here that may be enabled to let other agents know you are deadlocked, waiting, ok, etc.
 * ``sensors_``: [Sensor](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Sensor.h) is a facade for representing sensor readings, typically over a geographic area. Sensors can be configured with ranges to aid with discretization of search spaces, for instance.
 
 ***
