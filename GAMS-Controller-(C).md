@@ -1,7 +1,22 @@
 # Introduction
 
-The GAMS controller program initializes and runs the controller. This article covers the arguments 
-available and methods of interaction with the controllers. 
+Each agent in the swarm runs the GAMS controller program. This program initializes the knowledge 
+base, algorithm, and platform support and controls the MAPE-K loop. This article covers the 
+interaction methods and arguments for the controller.
+
+***
+
+# Interaction
+
+Developers interact with the controller through the knowledge base. Updates to the knowledge base 
+are read in the analyze phase of the MAPE-K loop. The controller can change the algorithm based on 
+new commands in the knowledge base. 
+
+## Changing the Algorithm
+
+The controller reads the `device.{.id}.command` knowledge base entry. If it is set, then the 
+current algorithm is deleted and a new one takes its place. Implemented algorithms are listed in 
+[[Algorithms|Algorithms]].
 
 ***
 
