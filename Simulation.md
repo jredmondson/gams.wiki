@@ -233,5 +233,5 @@ files.
 # Further Reading
 
 Search Areas are defined as a collection of regions and some area coverage algorithms only accept 
-search areas. For defining those, see the articles on [[MadaraVariables|Madara Variables]] and 
+search areas. For defining those, see the articles on [[MadaraVariables|Variables]] and 
 [[AreaCoverage|Area Coverage]]. 
