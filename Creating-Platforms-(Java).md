@@ -21,8 +21,8 @@ The GAMS controller directly calls two platform method during normal execution (
 1. _get_sensor_: Override-able method for getting sensor information  
 1. _get_sensor_names_: Override-able method for retrieving all sensors on the platform  
 1. _land_: Lands the platform. Can be left stubbed for vehicles that cannot take off  
-1. _move_ Moves the platform to a position in a x, y, z coordinate system (can be GPS)
-1. _pause_move_ Pauses an ongoing movement
+1. _move_: Moves the platform to a position in a x, y, z coordinate system (can be GPS)
+1. _pause_move_: Pauses an ongoing movement
 1. _sense_: Polls the platform's sensors and records any useful information
 1. _set_move_speed_: Sets the movement speed of the platform
 1. _stop_move_: Cancels an ongoing movement
