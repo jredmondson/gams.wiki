@@ -3,7 +3,7 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creati
 ***
 ## Introduction
 
-GAMS provides an extensible algorithms infrastructure for encoding distributed artificial intelligence. The expressiveness of the algorithm infrastructure is limited only by a developer's imagination and the functionality of the platforms that the developer has access to. In this wiki, we take a look at how to extend the [Base_Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Base_Algorithm.h) class, the features that GAMS provides to algorithm developers, and the interactions between algorithms and platforms.
+GAMS provides an extensible algorithms infrastructure for encoding distributed artificial intelligence. The expressiveness of the algorithm infrastructure is limited only by the functionality of the platforms that the developer has access to. In this wiki, we take a look at how to extend the [Base_Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Base_Algorithm.h) class, the features that GAMS provides to algorithm developers, and the interactions between algorithms and platforms.
 
 ***
 
@@ -33,6 +33,38 @@ The key variables you should know about are the following:
 * ``platform_``: The [Base_Platform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Base_Platform.h) ``platform_`` is a pointer to the current platform (the sensors and actuators facade for controlling the platform). During the _execute_ method for an area coverage algorithm, for instance, ``platform_->move (Position location)`` might be called to order the agent to move to a new location. Anything implemented in a platform can be accessed via this handle
 * ``status_``: [Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Algorithm.h) status is a set of flags that may be useful for algorithms, especially ones implemented as finite state machines. There are flags here that may be enabled to let other agents know you are deadlocked, waiting, ok, etc.
 * ``sensors_``: [Sensor](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Sensor.h) is a facade for representing sensor readings, typically over a geographic area. Sensors can be configured with ranges to aid with discretization of search spaces, for instance.
+
+***
+
+## Algorithm Factory
+
+A factory class must be added for each new algorithm. This class must inherit from 
+[Algorithm_Factory](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Algorithm_Factory.h#L71). 
+The only method that must be overwritten is 
+[create](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Algorithm_Factory.h#L71). 
+The create method shall check the arguments for reasonable values. If the arguments are valid, 
+then create shall construct the algorithm and return a pointer to it. The 
+[Land factory](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Land.cpp#L49) is 
+an example of a factory that does not require any argument checking. The 
+[Move factory](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Move.cpp#L60) is 
+an example of a factory that performs argument checking. 
+
+The new Algorithm Factory must be added to the Controller Algorithm Factory. There are two options 
+to add new Factory classes. The first option is to add the algorithm to the list of default options 
+in [initialize_default_mappings](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Controller_Algorithm_Factory.cpp#L119). 
+Resize the aliases variables to the number of commands selected for the new algorithm. Populate the 
+variable. Add the new algorithm with the new factory. 
+```
+aliases.resize (2); // resize to the number of commands that will be valid
+aliases[0] = "uniform random edge coverage"; // populate each field
+aliases[1] = "urec";
+
+add (aliases, new area_coverage::Uniform_Random_Edge_Coverage_Factory ()); // actually add these as options
+```
+Multiple additions of the same name will overwrite previous additions. 
+
+The other option is to use the [add function](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Controller_Algorithm_Factory.cpp#L99). 
+This allows other algorithms to be added later or subclassing the Controller_Algorithm_Factory. 
 
 ***
 
