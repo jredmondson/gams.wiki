@@ -45,7 +45,7 @@ GAMS provides pre-configured variables based on the invocation of [initVars](htt
 The key variables you should know about are the following:
 
 * ``self_``: the [Self](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/variables/Self.java) class is a self-referencing variable based on the id of the agent. ``self_->device`` is a container for all variables that begin with ``device.{.id}`` in the knowledge base (where ``.id`` is the id passed in through init_vars). ``self_->id`` is an Integer container that directly maps to ``.id`` in the knowledge base.
-* ``status_``: [PlatformStatus](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/variables/PlatformStatus.java) status is a set of flags that may be useful for algorithms, especially ones implemented as finite state machines. There are flags here that may be enabled to let other agents know you are deadlocked, waiting, ok, etc.
+* ``status_``: [PlatformStatus](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/variables/PlatformStatus.java) is a set of flags that may be useful for algorithms, especially ones implemented as finite state machines. There are flags here that may be enabled to let other agents know you are deadlocked, waiting, ok, etc.
 * ``sensors_``: [SensorMap](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/variables/SensorMap.java) is a map of sensor names to [Sensor](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Sensor.h) objects. Sensor objects are facades for representing sensor readings, typically over a geographic area. Sensors can be configured with ranges to aid with discretization of search spaces, for instance.
 
 ***
