@@ -10,9 +10,9 @@ This tutorial covers the V-REP simulations included with GAMS and design of cust
 V-REP is a 3-D simulator for robotics which provides support for controlling quadrotor UAVs and 
 ground-based robots using Lua scripts, remote API calls, and ROS nodes. Of those interaction 
 options only the remote API is used. Each implemented area coverage algorithm has an associated 
-simulation script included in the repository in the [scripts/simulation](../blobs/master/scripts/simulation) 
+simulation script included in the repository in the [scripts/simulation](https://github.com/jredmondson/gams/tree/master/scripts/simulation) 
 directory along with MADARA variable initialization files. A simulation manager called 
-[dynamic_simulation](../blobs/master/src/simulation/dynamic_simulation.cpp) was written to support 
+[dynamic_simulation](https://github.com/jredmondson/gams/tree/master/scripts/simulation/dynamic_simulation.cpp) was written to support 
 creating simulation environments on demand. The GAMS executable, called `gams_controller`, is also 
 used for simulations.
 
@@ -60,7 +60,7 @@ When the simulation start, set the simulation to run in real-time in the v-rep w
 button next to the tortoise and hare). 
 
 The script also requires that the terminal commands be set for launching each `gams_controller` 
-instance. In [simulation.pm](../blobs/master/scripts/simulation/simulation.pm), change 
+instance. In [simulation.pm](https://github.com/jredmondson/gams/tree/master/scripts/simulation/simulation.pm), change 
 `$term_prefix` and `$term_suffix` to what you want to use. If `$term_prefix` is not empty string, 
 then "`$term_prefix <cmd> $term_suffix`" is executed as a system command. If they are left as an 
 empty string, then OS specific launch conditions are used. On Linux, this is a new xterm instance 
@@ -74,7 +74,7 @@ instance is launched.
 
 The Uniform Random Edge Coverage simulation simulates three quadrotor UAVs executing the 
 [[Uniform Random Edge Coverage algorithm|Area-Coverage#Uniform-Random-Edge-Coverage]] over a convex 
-polygon. To launch it, run the [urec_simulation.pl](../blobs/master/scripts/simulation/urec/urec_simulation.pl) 
+polygon. To launch it, run the [urec_simulation.pl](https://github.com/jredmondson/gams/tree/master/scripts/simulation/urec/urec_simulation.pl) 
 script. This script does two things:
   1. Launches an instance of `gams_controller` for each simulated agent
   2. Launches `dynamic_simulation` to produce the simulation environment in v-rep
@@ -102,7 +102,7 @@ or modifying MADARA initialization files and updating the simulation launch scri
 
 ## Adding an Agent
 
-Using [madara_init_2.mf](../blobs/master/scripts/simulation/urec/madara_init_2.mf) as an example:
+Using [madara_init_2.mf](https://github.com/jredmondson/gams/tree/master/scripts/simulation/urec/madara_init_2.mf) as an example:
 
 ```
 .vrep_port=19908;
@@ -126,7 +126,7 @@ The next set of variables are the commands to be executed. See [[Area Coverage|A
 an explanation of these lines. 
 
 Using this as an example, a simulated fourth agent would be described with 
-[madara_init_3.mf](../blobs/master/scripts/simulation/urec/madara_init_3.mf):
+[madara_init_3.mf](https://github.com/jredmondson/gams/tree/master/scripts/simulation/urec/madara_init_3.mf):
 
 ```
 .vrep_port=19909;
@@ -143,7 +143,7 @@ device.3.command.1="region.0";
 Note that the port is changed, the initial location is changed to a new unique location, and the 
 device command variables are updated with the correct id. 
 
-The next file to change is [urec_simulation.pl](../blobs/master/scripts/simulation/urec/urec_simulation.pl):
+The next file to change is [urec_simulation.pl](https://github.com/jredmondson/gams/tree/master/scripts/simulation/urec/urec_simulation.pl):
 
 ```
 #!/usr/bin/perl
@@ -180,7 +180,7 @@ combination of agents and algorithms can be created.
 
 ## Changing the Simulation Environment
 
-Simulation environments are defined in the [scripts/simulation/areas](../blobs/master/scripts/simulation/areas) 
+Simulation environments are defined in the [scripts/simulation/areas](https://github.com/jredmondson/gams/tree/master/scripts/simulation/areas) 
 folder. Using the CMU athletic area as an example:
 
 ```
