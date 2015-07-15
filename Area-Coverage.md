@@ -17,7 +17,7 @@ device.1.command.1="region.0";
 Area coverage is initialized with the cover command (`device.1.command="cover"`). The specific 
 algorithm to execute is in argument 0 (`device.1.command.0="urac"`) and the area to be covered is 
 specified in argument 1 (`device.1.command.1="region.0"`). Either a region or a search area can be 
-used to specify the location to cover. If an algorithm uses a region but get a search area, then 
+used to specify the location to cover. If an algorithm uses a region but gets a search area, then 
 the convex hull of the search area will be used. If an algorithm uses a search area but gets a 
 region, then a single region search area will be used. 
 
@@ -76,7 +76,7 @@ executing any actions.
 | 0 | "snake" or "sac" |
 | 1 | region to cover |
 
-Parallel lines are travelled over the entire area. The longest edge is selected as the first 
+Parallel lines are traveled over the entire area. The longest edge is selected as the first 
 traversal points and then offset parallel lines are traversed until the area is covered (also known 
 as lawnmower pattern). This provides the fastest possible coverage as every step adds to the 
 covered area and no points are covered twice. 
