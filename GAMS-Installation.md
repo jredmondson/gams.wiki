@@ -42,18 +42,6 @@ sudo apt-get install oracle-java8-set-default
 echo "export JAVA_HOME=/usr/lib/jvm/java-8-oracle" >> ~/.bashrc
 ```
 
-When building for Android, additional environment variables are required:
-```
-echo "export NDK=\$HOME/bin/arm_tools" >> ~/.bashrc
-echo "export LOCAL_CROSS_PREFIX=\$NDK/bin/android-linux-armeabi-" >> ~/.bashrc
-echo "export SYSROOT=\$NDK/sysroot" >> ~/.bashrc
-```
-
-Building for Android also requires Java 7:
-```
-sudo apt-get install oracle-java7-set-default
-```
-
 The necessary compilers and build tools can be found in the `build-essential` package. Subversion and Git are also required:
 ```
 sudo apt-get install build-essential subversion git-core
@@ -65,6 +53,28 @@ Download the repositories using subversion and git.
 svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE $PROJECT_HOME/ace
 git clone git://git.code.sf.net/p/madara/code $PROJECT_HOME/madara
 git clone https://github.com/jredmondson/gams $PROJECT_HOME/gams
+```
+
+The Android build requires the [Android NDK](https://developer.android.com/ndk/downloads/index.html). 
+The Linux version is a self-extracting binary. After downloading the binary, do the following in a 
+terminal in the directory with the binary:
+1. Make the binary executable: `chmod +x android-ndk-r10e-linux-x86_64.bin`
+2. Execute the binary: `./android-ndk-r10e-linux-x86_64.bin`
+3. Navigate to the created folder: `cd android-ndk-r10e-linux-x86_64`
+4. Create a standalone compiler: `./build/tools/make-standalone-toolchain.sh --toolchain=arm-linux-androideabi-4.9 --arch=arm --platform=android-14 --install-dir=../android_arm_tools`
+The `../android_arm_tools` folder will have the toolchain. The NDK environment variable is 
+assumed to be the standalone toolchain directory. The LOCAL_CROSS_PREFIX and SYSROOT environment 
+variables must be set. 
+```
+echo "export NDK=\$HOME/bin/android_arm_tools" >> ~/.bashrc
+echo "export LOCAL_CROSS_PREFIX=\$NDK/bin/arm-linux-armeabi-" >> ~/.bashrc
+echo "export SYSROOT=\$NDK/sysroot" >> ~/.bashrc
+```
+This has been confirmed to work with ARM based Android devices. Other devices, such as x86-based, will need to modify 
+step 4 with the desired architecture. Android is only officially supported when using Java 7. Set Java 7 to be the 
+default JDK with this: 
+```
+sudo apt-get install oracle-java7-set-default
 ```
 
 After following these instructions, the following values should be in your `.bashrc` file, an example is shown below:
@@ -85,7 +95,7 @@ export PATH=$ACE_ROOT/bin:$MADARA_ROOT/bin:$GAMS_ROOT/bin:$PATH
 export JAVA_HOME=/usr/lib/jvm/java-7-oracle
 
 # Cross compiler for Android
-export NDK=$HOME/bin/arm_tools
+export NDK=$HOME/bin/android_arm_tools
 export LOCAL_CROSS_PREFIX=$NDK/bin/android-linux-armeabi-
 export SYSROOT=$NDK/sysroot
 ################ END ENVIRONMENT VARIABLES. If you have included these in .bashrc, make sure you re-source the
