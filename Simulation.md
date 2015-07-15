@@ -21,7 +21,7 @@ used for simulations.
 # Setup
 The `remoteApiConnections.txt` file in `$VREP_ROOT` must be modified to tell the VREP remote API which ports to listen on. On Linux and Windows machines, this file is located in the root of the unzipped folder. On Mac machines, this file is in vrep.app/Contents/MacOS. A script has been created to modify this file. Run the script [remoteApiConnnectsionGen.pl](https://github.com/jredmondson/gams/blob/master/scripts/simulation/remoteApiConnectionsGen.pl) with two arguments. The first argument is the first port for V-REP to listen on and the second argument is the number of ports to open. One port is needed for the simulation controller (`dynamic_simulation`) and an additional port is needed for each agent that will be simulated, i.e. for `n` agents, `n+1` ports are needed. All of the simulation scripts are designed to start at 19905 and at most require 11 ports (i.e., running `remoteApiConnectionsGen.pl 19905 11` is suitable for all current simulations).
  
-For a two agent example, the file contents should look like the following (`remoteApiConnectionsGen.pl 19905 3'):
+For a two agent example, the file contents should look like the following (`remoteApiConnectionsGen.pl 19905 3`):
 
 ```
 portIndex1_port 		= 19905
