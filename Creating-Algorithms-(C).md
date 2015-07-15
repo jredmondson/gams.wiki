@@ -41,7 +41,7 @@ The key variables you should know about are the following:
 A factory class must be added for each new algorithm. This class must inherit from 
 [Algorithm_Factory](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Algorithm_Factory.h#L71). 
 The only method that must be overwritten is 
-[create](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Algorithm_Factory.h#L71). 
+[create](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Algorithm_Factory.h#L94). 
 The create method shall check the arguments for reasonable values. If the arguments are valid, 
 then create shall construct the algorithm and return a pointer to it. The 
 [Land factory](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Land.cpp#L49) is 
