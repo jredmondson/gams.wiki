@@ -10,7 +10,7 @@ To aid platform and algorithm developers with device-specific knowledge tracking
 
 Algorithms in GAMS can be instantiated in one of two ways: 1) by directly initializing an algorithm in a program or 2) changing MADARA variables from a remote application over a network. The first option is the most likely for custom algorithms and platforms. However, the second option, via command variables on the device, is a very effective and versatile option for starting GAMS provided algorithms.
 
-There are two components two command variables: 1) the command and 2) the arguments to the command. In GAMS, this message to a device is done via variables in the Knowledge Base prefixed by `device.{.id}.command`. The command itself is `device.{.id}.command`. The number of arguments to this command is specified in `device.{.id}.command.size`, and the arguments to the command are specified in `device.{.id}.command.0` -> `device.{.id}.command.{device.{.id}.command.size-1}`.
+There are two components to command variables: 1) the command and 2) the arguments to the command. In GAMS, this message to a device is done via variables in the Knowledge Base prefixed by `device.{.id}.command`. The command itself is `device.{.id}.command`. The number of arguments to this command is specified in `device.{.id}.command.size`, and the arguments to the command are specified in `device.{.id}.command.0` -> `device.{.id}.command.{device.{.id}.command.size-1}`.
 
 
 **Example of Setting Command Variables via Command Line Using Multicast**
