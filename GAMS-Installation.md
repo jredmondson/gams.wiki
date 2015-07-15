@@ -61,7 +61,7 @@ terminal in the directory with the binary:
 
 1. Make the binary executable: `chmod +x android-ndk-r10e-linux-x86_64.bin`
 2. Execute the binary: `./android-ndk-r10e-linux-x86_64.bin`
-3. Navigate to the created folder: `cd android-ndk-r10e-linux-x86_64`
+3. Navigate to the created folder: `cd android-ndk-r10e`
 4. Create a standalone compiler: 
 ```
 ./build/tools/make-standalone-toolchain.sh --toolchain=arm-linux-androideabi-4.9 --arch=arm --platform=android-14 --install-dir=../android_arm_tools
@@ -72,7 +72,7 @@ assumed to be the standalone toolchain directory. The LOCAL_CROSS_PREFIX and SYS
 variables must be set. 
 ```
 echo "export NDK=\$HOME/bin/android_arm_tools" >> ~/.bashrc
-echo "export LOCAL_CROSS_PREFIX=\$NDK/bin/arm-linux-armeabi-" >> ~/.bashrc
+echo "export LOCAL_CROSS_PREFIX=\$NDK/bin/arm-linux-androideabi-" >> ~/.bashrc
 echo "export SYSROOT=\$NDK/sysroot" >> ~/.bashrc
 ```
 This has been confirmed to work with ARM based Android devices. Other devices, such as x86-based, will need to modify 
@@ -101,7 +101,7 @@ export JAVA_HOME=/usr/lib/jvm/java-7-oracle
 
 # Cross compiler for Android
 export NDK=$HOME/bin/android_arm_tools
-export LOCAL_CROSS_PREFIX=$NDK/bin/android-linux-armeabi-
+export LOCAL_CROSS_PREFIX=$NDK/bin/arm-linux-androideabi-
 export SYSROOT=$NDK/sysroot
 ################ END ENVIRONMENT VARIABLES. If you have included these in .bashrc, make sure you re-source the
 ################ .bashrc by either logging out and back in or using "source ~/.bashrc" or ". ~/.bashrc"
