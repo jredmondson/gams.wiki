@@ -53,7 +53,9 @@ The new Algorithm Factory must be added to the Controller Algorithm Factory. The
 to add new Factory classes. The first option is to add the algorithm to the list of default options 
 in [initialize_default_mappings](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Controller_Algorithm_Factory.cpp#L119). 
 Resize the aliases variables to the number of commands selected for the new algorithm. Populate the 
-variable. Add the new algorithm with the new factory. 
+variable. Add the new algorithm with the new factory. For example, here is how the Uniform Random 
+Edge Coverage algorithm is added 
+([Controller_Algorithm_Factory.cpp:209](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Controller_Algorithm_Factory.cpp#L209)):
 ```
 aliases.resize (2); // resize to the number of commands that will be valid
 aliases[0] = "uniform random edge coverage"; // populate each field
@@ -64,7 +66,7 @@ add (aliases, new area_coverage::Uniform_Random_Edge_Coverage_Factory ()); // ac
 Multiple additions of the same name will overwrite previous additions. 
 
 The other option is to use the [add function](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Controller_Algorithm_Factory.cpp#L99). 
-This allows other algorithms to be added later or subclassing the Controller_Algorithm_Factory. 
+This allows other algorithms to be added after the Controller_Algorithm_Factory has been created. 
 
 ***
 
