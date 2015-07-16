@@ -49,8 +49,8 @@ an example of a factory that does not require any argument checking. The
 [Move factory](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Move.cpp#L60) is 
 an example of a factory that performs argument checking. 
 
-The new Algorithm Factory must be added to the Controller Algorithm Factory. There are two options 
-to add new Factory classes. The first option is to add the algorithm to the list of default options 
+The new derived Algorithm_Factory class must be added to the Controller Algorithm Factory. There are two options 
+to add new Algorithm_Factory classes. The first option is to add the algorithm to the list of default options 
 in [initialize_default_mappings](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Controller_Algorithm_Factory.cpp#L119). 
 Resize the aliases variables to the number of commands selected for the new algorithm. Populate the 
 variable. Add the new algorithm with the new factory. For example, here is how the Uniform Random 

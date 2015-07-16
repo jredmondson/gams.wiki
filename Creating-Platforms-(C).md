@@ -23,7 +23,7 @@ The GAMS controller directly calls two platform method during normal execution (
 1. _land_: Lands the platform. Can be left stubbed for vehicles that cannot take off  
 1. _move_: Moves the platform to a position in a x, y, z coordinate system (can be GPS)
 1. _pause_move_: Pauses an ongoing movement
-1. _sense_: Polls the platform's sensors and records any useful information
+1. _sense_: Polls the sensors and records any useful information
 1. _set_move_speed_: Sets the movement speed of the platform
 1. _stop_move_: Cancels an ongoing movement
 1. _takeoff_: Lifts the platform into the air. Can be left stubbed for vehicles incapable of lifting off.
@@ -49,5 +49,33 @@ The key variables you should know about are the following:
 * ``sensors_``: [Sensor](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Sensor.h) is a facade for representing sensor readings, typically over a geographic area. Sensors can be configured with ranges to aid with discretization of search spaces, for instance.
 
 ***
+
+## Controller Platform Factory
+
+A factory class must be added for each new platform. This class must inherit from 
+[Platform_Factory](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Platform_Factory.h#L70). 
+The only method that must be overwritten is 
+[create](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Platform_Factory.h#L94). 
+The create method can check the arguments for reasonable values if required. If the arguments are valid, 
+then create shall construct the algorithm and return a pointer to it. 
+
+The new derived Platform_Factory class must be added to the Controller_Platform_Factory. There are two options 
+to add new Platform_Factory classes. The first option is to add the platform to the list of default options 
+in [initialize_default_mappings](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Controller_Algorithm_Factory.cpp#L90). 
+Resize the aliases variables to the number of commands selected for the new algorithm. Populate the 
+variable. Add the new Platform with the new Factory. For example, here is how the VREP_Summit platform 
+([Controller_Platform_Factory.cpp:125](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Controller_Platform_Factory.cpp#L125))
+is added:
+```
+aliases.resize (2);
+aliases[0] = "vrep-summit";
+aliases[1] = "vrep_summit";
+
+add (aliases, new VREP_Summit_Factory ());
+```
+Multiple additions of the same name will overwrite previous additions. 
+
+The other option is to use the [add function](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Controller_Platform_Factory.cpp#L152). 
+This allows other algorithms to be added after the Controller_Platform_Factory has been created. 
 
 C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | **Creating Platforms**   
