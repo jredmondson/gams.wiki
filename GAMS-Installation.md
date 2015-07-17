@@ -110,7 +110,9 @@ export SYSROOT=$NDK/sysroot
 
 The build scripts are located in `$GAMS_ROOT/scripts/linux`. Each of the files `build_*.sh` files calls `base_build.sh` with the expected arguments already filled in. `build_c++.sh` builds the C++ version of GAMS with V-REP support. `build_java.sh` builds the Java and C++ version of the GAMS. The C++ version is required due to extensive use of JNI in the Java JAR. `build_android.sh` builds the Java and C++ version of GAMS using a cross-compiler. The C++, Java, and Android build can take the same arguments as `base_build.sh` (explained in the next paragraph) and will be passed directly to it. 
 
-`base_build.sh` can be called directly to compile GAMS. The available options are `tests`, `vrep`, `ros`, `java`, and `android`. The `tests` option compiles the test executables. The `vrep` option adds support for VREP. The `ros` option adds the ROS platforms to the library. The `java` option additionally compiles the JAR for using GAMS in Java. The `android` option uses the cross-compiler specified in `$LOCAL_CROSS_PREFIX` to compile GAMS for Android. 
+`base_build.sh` can be called directly to compile GAMS. The available options are `tests`, `vrep`, `ros`, `java`, `android`, and `strip`. The `tests` option compiles the test executables. The `vrep` option adds support for VREP. The `ros` option adds the ROS platforms to the library. The `java` option additionally compiles the JAR for using GAMS in Java. The `android` option uses the cross-compiler specified in `$LOCAL_CROSS_PREFIX` to compile GAMS for Android. The `strip` option uses the strip utility to strip the debugging symbols from the libraries. This reduces the total size of the libraries from about 60 MB to about 4 MB.
+
+For example, to build the android libraries and strip the binaries, execute `./scripts/linux/build_android.sh strip`. This is equivalent to `./scripts/linux/base_build.sh android strip` or `./scripts/linux/base_build.sh strip android`.
 
 ***
 
