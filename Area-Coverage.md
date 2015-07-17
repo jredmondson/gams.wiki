@@ -2,24 +2,18 @@
 
 A swarm is instructed to move over an area while taking sensor measurements. The algorithm 
 controlling movement is referred to as the Area Coverage algorithm and each can use different input 
-modes to determine the next waypoint. 
+modes to determine the next waypoint. Examples in this article assume we are working with the agent 
+with `.id` of 1. 
 
 ***
 
 # Common Characteristics
 
-```
-device.1.command="cover";
-device.1.command.0="urac";
-device.1.command.1="region.0";
-```
-
-Area coverage is initialized with the cover command (`device.1.command="cover"`). The specific 
-algorithm to execute is in argument 0 (`device.1.command.0="urac"`) and the area to be covered is 
-specified in argument 1 (`device.1.command.1="region.0"`). Either a region or a search area can be 
-used to specify the location to cover. If an algorithm uses a region but gets a search area, then 
-the convex hull of the search area will be used. If an algorithm uses a search area but gets a 
-region, then a single region search area will be used. 
+Each algorithm is initiated with a different command (`device.{.id}.command`). The area to cover is 
+specified in argument 0 (`device.{.id}.command.0="region.0"`). Either a region or a search area can be 
+used to specify the location to cover. If an algorithm expects a region but gets a search area, 
+then the convex hull of the search area will be used. If an algorithm expects a search area but 
+gets a region, then a search area consisting of the single search area will be used. 
 
 ***
 
@@ -30,37 +24,37 @@ from some probability distribution. Upon reaching the waypoint, the next waypoin
 
 ## Random Area Coverage
 
-|| argument 0 || "urac" ||
-|| argument 1 || region to cover ||
+| Key       | Value  |
+|:---------:|:------:|
+| command   | "urac" |
+| command.0 | region to cover |
 
 This is the simplest of the area coverages. It selects the next waypoint from a uniform random 
-distribution over the search area. If a search area is provided in argument 1, then the convex hull 
-of the regions included in the search area is used as the area to search. 
+distribution over the region. 
 
 ## Uniform Random Edge Coverage
 
-| Argument   | Value  |
-|:----------:|:------:|
-| 0          | "urec" |
-| 1          | region or search area to cover |
+| Key       | Value  |
+|:---------:|:------:|
+| command   | "urec" |
+| command.0 | region to cover |
 
 An edge of the convex polygon is selected using a uniform random distribution. The next waypoint is 
-then selected also using a uniform random distribution over the selected edge. As with Uniform 
-Random Area Coverage, if a search area is provided in argument 1, then the convex hull of the 
-regions included in the search area is used as the area to search. 
+then selected also using a uniform random distribution over the selected edge. 
 
 ## Priority Weighted Random Area Coverage
 
-| Argument   | Value  |
-|:----------:|:------:|
-| 0          | "pwrac" |
-| 1          | search area to cover |
+| Key       | Value   |
+|:---------:|:-------:|
+| command   | "pwrac" |
+| command.0 | search area to cover |
 
 The next waypoint is selected as a function of the area of the region and the priority of the 
 region. For example, given regions A and B of equal area with `A.priority=10` and `B.priority=5`, a 
 point in region A will be selected twice as often. Given regions C and D with `C.area=1`, 
 `C.priority=1`, `D.area=5`, and `D.priority=5`, there will be on average 25 selections of a point 
-in region D for every selection in region C.
+in region D for every selection in region C. This algorithm reduces to Uniform Random Area Coverage 
+if a region is used for `command.0`.
 
 ***
 
@@ -71,15 +65,38 @@ executing any actions.
 
 ## Snake Area Coverage
 
-| Argument   | Value  |
-|:----------:|:------:|
-| 0 | "snake" or "sac" |
-| 1 | region to cover |
+| Key       | Value  |
+|:---------:|:------:|
+| command   | "snake" or "sac" |
+| command.0 | region to cover |
 
 Parallel lines are traveled over the entire area. The longest edge is selected as the first 
 traversal points and then offset parallel lines are traversed until the area is covered (also known 
 as lawnmower pattern). This provides the fastest possible coverage as every step adds to the 
-covered area and no points are covered twice. 
+covered area and no points are covered twice. This is also known as a lawnmower pattern. 
+
+## Perimeter Patrol
+
+| Key       | Value  |
+|:---------:|:------:|
+| command   | "perimeter patrol" or "ppac" |
+| command.0 | region to patrol |
+
+Agents travel to the closest vertex of the region. They then move along the edges from vertex to 
+vertex *ad infinitum*.
+
+## Waypoints Coverage
+
+| Key         | Value  |
+|:-----------:|:------:|
+| command     | "waypoints" |
+| command.0   | first location |
+| command.1   | second location |
+| ...         | ... |
+| command.*n* | last location |
+
+Agents travel from location to location in the specified order. This reduces to perimeter patrol 
+when the locations are the ordered vertices of a region. 
 
 ***
 
@@ -89,10 +106,10 @@ Sensor coverages use some sensor (either physical or virtual) to determine the n
 
 ## Local Pheremone Coverage
 
-| Argument   | Value  |
-|:----------:|:------:|
-| 0 | "local pheremone" |
-| 1 | region to cover |
+| Key       | Value  |
+|:---------:|:------:|
+| command   | "local pheremone" |
+| command.0 | region to cover |
 
 Each discretized cell in the area is initialized to have no pheremone in each discretized cell. At 
 each time step, the agent selects the neighboring cell (using 8-way connectivity) with the lowest 
@@ -113,10 +130,10 @@ move (next_position)
 
 ## Min Time Coverage
 
-| Argument   | Value  |
-|:----------:|:------:|
-| 0 | "min time" |
-| 1 | region to cover |
+| Key       | Value  |
+|:---------:|:------:|
+| command   | "min time" or "mtac" |
+| command.0 | region to cover |
 
 Each discretized cell in the area is initialized to 0. At each time step, the drone increments the 
 utility for every cell in its local knowledge base, finds the cell that gives the highest utility 
@@ -142,10 +159,10 @@ foreach cell i in path (cur, next_position):
 
 ## Prioritized Min Time Coverage
 
-| Argument   | Value  |
-|:----------:|:------:|
-| 0 | "prioritized min time" or "pmtac" |
-| 1 | search area to cover |
+| Key       | Value  |
+|:---------:|:------:|
+| command   | "prioritized min time" or "pmtac" |
+| command.0 | search area to cover |
 
 Each discretized cell in the area is initialized to 0. At each time step, the drone increments the 
 utility for every cell in its local knowledge base, finds the cell that gives the highest utility 
@@ -171,3 +188,38 @@ foreach cell i in area:
 foreach cell i in path (cur, next_position):
   i.utility = 0
 ```
+
+***
+
+# Formation Coverage
+
+The formation coverage algorithm has agents perform area coverage in a formation. 
+
+| Key           | Value  |
+|:-------------:|:------:|
+| command       | "prioritized min time" or "pmtac" |
+| command.0     | lead agent |
+| command.1     | offset |
+| command.2     | members |
+| command.3     | modifier |
+| command.4     | coverage |
+| command.5-*n* | coverage args |
+
+The first four arguments are identical to those used in the formation algorithm. The first arg is 
+the id of the agent that will act as the leader in the formation. The second argument is the member 
+list (e.g. `4,3,5,6,2` specifies that four agents will take part in this algorithm and they are 
+agents 3, 5, 6, and 2). If the modifier argument is "rotation", then the agents will rotate around 
+the lead agent. The rest of the arguments initialize the coverage that will be performed. 
+
+The table below shows how to setup a formation coverage for uniform random edge coverage in 
+"region.5" led by agent 2 with agents 1, 3, and 5 participating. 
+
+| Key       | Value  |
+|:---------:|:------:|
+| command   | "pmtac" |
+| command.0 | "2" |
+| command.1 | "0,0,0" // this will be different for every agent |
+| command.2 | "4,2,1,3,5" |
+| command.3 | "default" |
+| command.4 | "urec" |
+| command.5 | "region.5" |
