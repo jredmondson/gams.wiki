@@ -1,3 +1,7 @@
+SourceForge is not working right now, so we have temporarily moved MADARA to GitHub. It can be accessed at https://github.com/jredmondson/madara.
+
+***
+
 # Introduction
 
 We do not currently have an automated build system for GAMS packaging, but we do try to make the build process as seamless and easy as possible. The current method for installing GAMS on your system is via build systems. To find out about the installation process for your operating system and build system, please see the sections below.
