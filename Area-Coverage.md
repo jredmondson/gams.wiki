@@ -22,7 +22,7 @@ gets a region, then a search area consisting of the single search area will be u
 Random coverages use some random distribution to determine the next waypoint. A point is selected 
 from some probability distribution. Upon reaching the waypoint, the next waypoint is selected. 
 
-## Random Area Coverage
+## Uniform Random Area Coverage (urac)
 
 | Key       | Value  |
 |:---------:|:------:|
@@ -32,7 +32,7 @@ from some probability distribution. Upon reaching the waypoint, the next waypoin
 This is the simplest of the area coverages. It selects the next waypoint from a uniform random 
 distribution over the region. 
 
-## Uniform Random Edge Coverage
+## Uniform Random Edge Coverage (urec)
 
 | Key       | Value  |
 |:---------:|:------:|
@@ -42,7 +42,7 @@ distribution over the region.
 An edge of the convex polygon is selected using a uniform random distribution. The next waypoint is 
 then selected also using a uniform random distribution over the selected edge. 
 
-## Priority Weighted Random Area Coverage
+## Priority Weighted Random Area Coverage (pwrac)
 
 | Key       | Value   |
 |:---------:|:-------:|
@@ -63,7 +63,7 @@ if a region is used for `command.0`.
 Computed coverages perform some initial analysis to determine a series of waypoints before 
 executing any actions. 
 
-## Snake Area Coverage
+## Snake Area Coverage (sac)
 
 | Key       | Value  |
 |:---------:|:------:|
@@ -75,7 +75,7 @@ traversal points and then offset parallel lines are traversed until the area is 
 as lawnmower pattern). This provides the fastest possible coverage as every step adds to the 
 covered area and no points are covered twice. This is also known as a lawnmower pattern. 
 
-## Perimeter Patrol
+## Perimeter Patrol (ppac)
 
 | Key       | Value  |
 |:---------:|:------:|
@@ -85,7 +85,7 @@ covered area and no points are covered twice. This is also known as a lawnmower 
 Agents travel to the closest vertex of the region. They then move along the edges from vertex to 
 vertex *ad infinitum*.
 
-## Waypoints Coverage
+## Waypoints Coverage (waypoints)
 
 | Key         | Value  |
 |:-----------:|:------:|
@@ -104,7 +104,7 @@ when the locations are the ordered vertices of a region.
 
 Sensor coverages use some sensor (either physical or virtual) to determine the next waypoint.
 
-## Local Pheremone Coverage
+## Local Pheremone Coverage (lpac)
 
 | Key       | Value  |
 |:---------:|:------:|
@@ -128,7 +128,7 @@ next_position.last_covered = current time
 move (next_position)
 ```
 
-## Min Time Coverage
+## Min Time Coverage (mtac)
 
 | Key       | Value  |
 |:---------:|:------:|
@@ -157,7 +157,7 @@ foreach cell i in path (cur, next_position):
   i.utility = 0
 ```
 
-## Prioritized Min Time Coverage
+## Prioritized Min Time Coverage (pmtac)
 
 | Key       | Value  |
 |:---------:|:------:|

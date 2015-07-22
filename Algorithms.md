@@ -8,6 +8,12 @@
 
 Agents can be instructed to perform algorithms either alone or as part of a team. These are initialized using defined Madara variables read by the Controller. Algorithms are defined by a command and some variable number of parameters. Two basic types of algorithms will be discussed, Area Coverage and Formation. The command keys are all prefixed by "device.{.id}.", so for agent 1 the keys would be "device.1.command". 
 
+During algorithm initialization, a set of algorithm status variables are created in the knowledge base. These are of 
+the form `device.{.id}.algorithm.<algorithm_name>`. `{.id}` is the id of the device running the algorithm. 
+`<algorithm_name>` is the algorithm that the device is executing. The `<algorithm_name>` is the all lower case version 
+of the name of each algorithm. The `<algorithm_name>` for area coverage algorithms is listed next to each algorithms 
+name and is a shortened form of the full algorithm. 
+
 ***
 
 # Area Coverage
