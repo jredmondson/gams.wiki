@@ -28,6 +28,16 @@ The GAMS controller directly calls two platform method during normal execution (
 1. _stop_move_: Cancels an ongoing movement
 1. _takeoff_: Lifts the platform into the air. Can be left stubbed for vehicles incapable of lifting off.
 
+### _analyze_
+
+Analyze inspects the raw data available and generates higher-level information. An example of this is settings a low battery flag. 
+
+### _move_
+
+_move_ must be non-blocking. Platforms must be resilient to multiple successive calls to _move_ with the same 
+arguments. One way to do this is to launch a thread in the platform constructor that can be queried for current 
+movement status and ordered a new movement location.
+
 ***
 
 ## Method implementations: Blocking vs. Non-Blocking
