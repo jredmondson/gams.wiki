@@ -34,8 +34,8 @@ algorithm status variable as finished and the functions returns the FINISHED val
 is virtual and can be overwritten. 
 
 `plan` checks if the current location is approximately equal to the target location. Approximately 
-equal is defined using the `get_accuracy` method in platform. If it is, then a new target location 
-is picked by calling `generate_new_position`.
+equal is defined using the `get_accuracy` method in platform. If the locations are approximately 
+equal, then a new target location is picked by calling `generate_new_position`.
 
 `generate_new_position` is a pure virtual function in Base_Area_Coverage. Custom area coverage 
 algorithms inheriting from Base_Area_Coverage need only fill in this function to inform the 
