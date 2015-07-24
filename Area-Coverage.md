@@ -15,6 +15,35 @@ used to specify the location to cover. If an algorithm expects a region but gets
 then the convex hull of the search area will be used. If an algorithm expects a search area but 
 gets a region, then a search area consisting of the single search area will be used. 
 
+Each algorithm has an option time argument at the end of the listed arguments. After an algorithm 
+has executed for the specified amount of time, the algorithm marks itself as finished and the 
+algorithm ceases. This option is disabled by either leaving out the option or passing 0 for the 
+argument. 
+
+The entire process can be summarized as:
+```
+while(time still available)
+  if(current position is approximately equal to target position)
+    pick new target position
+  move to target position
+```
+
+The functions called are `analyze`, `plan`, `generate_new_position`, and `execute`. `analyze` 
+checks if the specified amount of time has passed. If it has, then the algorithm marks the 
+algorithm status variable as finished and the functions returns the FINISHED value. This function 
+is virtual and can be overwritten. 
+
+`plan` checks if the current location is approximately equal to the target location. Approximately 
+equal is defined using the `get_accuracy` method in platform. If it is, then a new target location 
+is picked by calling `generate_new_position`.
+
+`generate_new_position` is a pure virtual function in Base_Area_Coverage. Custom area coverage 
+algorithms inheriting from Base_Area_Coverage need only fill in this function to inform the 
+algorithm where to go next to have a functioning area coverage algorithm. 
+
+`execute` calls the platforms move function with the target location. The platform move function 
+must not block and must be resilient to successive calls with the same target location argument. 
+
 ***
 
 # Random Coverages
@@ -96,7 +125,13 @@ vertex *ad infinitum*.
 | command.*n* | last location |
 
 Agents travel from location to location in the specified order. This reduces to perimeter patrol 
-when the locations are the ordered vertices of a region. 
+when the locations are the ordered vertices of a region. The difference is this will only go 
+through the list of waypoints once. 
+
+Waypoints coverage uses Base_Platform::get_accuracy() to determine if the platform has reached the 
+intended waypoint. If it has reached the waypoint, then the next location is selected as the new 
+target. Upon reaching the last location in the argument list, the algorithm finished status is set 
+and analyze returns a FINISEHD value. 
 
 ***
 
