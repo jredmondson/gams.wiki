@@ -241,7 +241,7 @@ The formation coverage algorithm has agents perform area coverage in a formation
 | command.5-*n* | coverage args |
 
 The first four arguments are identical to those used in the formation algorithm. The first arg is 
-the id of the agent that will act as the leader in the formation. The second argument is the member 
+the id of the agent that will act as the leader in the formation. The second argument is the agent's offset from the lead agent. The third argument is the member 
 list (e.g. `4,3,5,6,2` specifies that four agents will take part in this algorithm and they are 
 agents 3, 5, 6, and 2). If the modifier argument is "rotation", then the agents will rotate around 
 the lead agent. The rest of the arguments initialize the coverage that will be performed. 
