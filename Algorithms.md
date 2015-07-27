@@ -39,10 +39,10 @@ first argument is the id of the "lead" agent of the formation. This agent is the
 point for the next argument. 
 
 The second argument is the relative location of this agent in the 
-formation. A comma separated list of values ("<rho>,<phi>,<z>") in the cylindrical coordinate 
-system is used with the location of the lead agent as the origin. `<rho>` is the planar distance 
-from the lead. `<phi>` is the angular offset in radians from forward of the lead agent with 
-positive phi being to the right and negative phi to the left. `<z>` is the altitude offset. For 
+formation. A comma separated list of values ("`rho`,`phi`,`z`") in the cylindrical coordinate 
+system is used with the location of the lead agent as the origin. `rho` is the planar distance 
+from the lead. `phi` is the angular offset in radians from forward of the lead agent with 
+positive phi being to the right and negative phi to the left. `z` is the altitude offset. For 
 example "3,1.57,4" would be the position three meters to the right of and four meters above the 
 lead agent. The lead agent would be at "0,0,0", but will ignore this value regardless. 
 
