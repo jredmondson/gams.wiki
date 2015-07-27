@@ -232,7 +232,7 @@ The formation coverage algorithm has agents perform area coverage in a formation
 
 | Key           | Value  |
 |:-------------:|:------:|
-| command       | "prioritized min time" or "pmtac" |
+| command       | "formation coverage" |
 | command.0     | lead agent |
 | command.1     | offset |
 | command.2     | members |
@@ -251,7 +251,7 @@ The table below shows how to setup a formation coverage for uniform random edge 
 
 | Key       | Value  |
 |:---------:|:------:|
-| command   | "pmtac" |
+| command   | "formation coverage" |
 | command.0 | "2" |
 | command.1 | "0,0,0" // this will be different for every agent |
 | command.2 | "4,2,1,3,5" |
