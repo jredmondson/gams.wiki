@@ -26,7 +26,7 @@ The above frames would be parentless. A frame may have a parent, by specifying a
 
 In this example, coordinates within `room_frame` may be converted to coordinates with `earth_frame`. Instead of using Location, Pose may be used instead to specify frames that are rotated with respect to another.
 
-GAMS currently does not yet support fully converting from `GPS_Frame`s to `Cartesian_Frame`s; specifically, coordinates within a `GPS_Frame` cannot convert to a `Cartesian_Frame` that is rotated with respect to it.
+GAMS currently does not yet support fully converting from `GPS_Frame` to `Cartesian_Frame`; specifically, coordinates within a `GPS_Frame` cannot convert to a `Cartesian_Frame` that is rotated with respect to it.
 
 # Coordinate Types
 
