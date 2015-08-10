@@ -43,3 +43,37 @@ LOG_TRACE     // (5) trace information through functions, rarely used
 LOG_DETAILED  // (6) detailed information about execution. The most verbose logging level in GAMS
 ```
 
+To set a log level, the `global_logger` provides the `set_level` function.
+
+```java
+// Sets the logging level to LOG_MAJOR (any major events in GAMS)
+gams::loggers::global_logger->set_level (gams::loggers::LOG_MAJOR);
+```
+
+***
+## MADARA Logger
+
+In addition to GAMS logging, MADARA logging is also available. This logger is separate from the GAMS logger and has more fine-grained logging information available, including network transport related logging, knowledge retrieval and container usage. The MADARA logger, by default, is located at `Madara::Logger::global_logger` inside of the "madara/logger/Global_Logger.h".
+
+```java
+// Sets the MADARA logging to detailed
+Madara::Logger::global_logger->set_level (Madara::Logger::LOG_DETAILED);
+
+// Sets the GAMS logging to minor (notice this is different from the MADARA logging level)
+gams::loggers::global_logger->set_level (gams::loggers::LOG_MINOR);
+
+// Save MADARA messages to a file called "madara.txt"
+Madara::Logger::global_logger->add_file ("madara.txt");
+
+// Save GAMS messages to a file called "gams.txt"
+gams::loggers::global_logger->set_level (gams::loggers::LOG_MINOR);
+Madara::Logger::global_logger->add_file ("gams.txt");
+
+// Note that because we did not clear either logger, the loggers will print to their files and stderr
+```
+
+***
+## Custom Loggers
+
+Developers can create their own MADARA loggers with their own custom log levels. Creating such a custom logger in no way interferes with the GAMS or MADARA loggers, so developers are free to have multiple levels of simultaneous logging for MADARA, GAMS and custom loggers.
+
