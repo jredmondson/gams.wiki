@@ -92,4 +92,13 @@ platform_logger.add_file ("my_platform_debug.txt");
 // logging can be done very basically with the log method, which uses printf syntax and special characters
 algorithm_logger.log (5, "Testing algorithm logger.\n");
 platform_logger.log (4, "Testing platform logger.\n");
+
+/** 
+ * the log method is not the fastest type of logging available. MADARA
+ * provides a series of macros that can reduce logging overhead by only
+ * calling the log function when the log level is appropriate.
+ * You can read more about them here: http://madara.sourceforge.net/docs/cpp/dd/da4/Logger_8h.html
+ **/
+madara_logger_log(algorithm_logger, 3, "2nd test of algorithm logger at higher priority.\n");
+madara_logger_log(platform_logger, 3, "2nd test of platform logger at higher priority.\n");
 ```
