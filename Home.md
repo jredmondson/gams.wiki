@@ -17,4 +17,4 @@ Algorithms: [[General|Algorithms]] | [[Area Coverage|Area-Coverage]] | [[Formati
 Variables: [[Device|Device-Variables]] | [[Areas|Defining-Areas]]  
 Coordinate Systems: [Overview](Coordinate-Systems)  
 Simulations: [Overview](Simulation)  
-Logging:  [[Debugging|Debugging-(C)]] | [Quick Guide](Logging)
+Logging:  [[Debugging (C)|Debugging-(C)]] | [Quick Guide](Logging)
