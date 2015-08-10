@@ -77,3 +77,19 @@ Madara::Logger::global_logger->add_file ("gams.txt");
 
 Developers can create their own MADARA loggers with their own custom log levels. Creating such a custom logger in no way interferes with the GAMS or MADARA loggers, so developers are free to have multiple levels of simultaneous logging for MADARA, GAMS and custom loggers.
 
+To create your own MADARA logger, you simply create an instance of the [Madara::Logger::Logger](http://madara.sourceforge.net/docs/cpp/d1/d24/classMadara_1_1Logger_1_1Logger.html) class. For instance, if you wanted to create a logger for a custom algorithm and a separate logger for a custom platform, you could do so like this:
+
+```java
+#include "madara/logger/Logger.h"
+
+// passing false to constructor means to not add stderr to the logger
+Madara::Logger::Logger algorithm_logger (false), platform_logger (false);
+
+// add only file output to the loggers
+algorithm_logger.add_file ("my_algorithm_debug.txt");
+platform_logger.add_file ("my_platform_debug.txt");
+
+// logging can be done very basically with the log method, which uses printf syntax and special characters
+algorithm_logger.log (5, "Testing algorithm logger.\n");
+platform_logger.log (4, "Testing platform logger.\n");
+```
