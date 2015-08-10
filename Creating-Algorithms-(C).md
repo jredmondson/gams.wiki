@@ -1,4 +1,4 @@
-C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(C)]]    
+C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(C)]] | [[Debugging|Debugging-(C)]]   
 
 ***
 ## Introduction
