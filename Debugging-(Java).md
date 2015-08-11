@@ -72,7 +72,7 @@ GlobalLogger.setLevel(LogLevels.LOG_MINOR.value());
 com.madara.logger.GlobalLogger.addFile("madara.txt");
 
 // Save GAMS messages to a file called "gams.txt"
-GlobalLogger.setLevel(gams::loggers::LOG_MINOR);
+GlobalLogger.setLevel(LogLevels.LOG_MINOR.value());
 com.madara.logger.GlobalLogger.addFile("gams.txt");
 
 // Note that because we did not clear either logger, the loggers will print to their files and stderr
