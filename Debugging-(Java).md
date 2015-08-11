@@ -83,28 +83,27 @@ com.madara.logger.GlobalLogger.addFile("gams.txt");
 
 Developers can create their own MADARA loggers with their own custom log levels. Creating such a custom logger in no way interferes with the GAMS or MADARA loggers, so developers are free to have multiple levels of simultaneous logging for MADARA, GAMS and custom loggers.
 
-To create your own MADARA logger, you simply create an instance of the [Madara::Logger::Logger](http://madara.sourceforge.net/docs/cpp/d1/d24/classMadara_1_1Logger_1_1Logger.html) class. For instance, if you wanted to create a logger for a custom algorithm and a separate logger for a custom platform, you could do so like this:
+To create your own MADARA logger, you simply create an instance of the [MADARA Logger](http://madara.sourceforge.net/docs/java/com/madara/logger/Logger.html) class. For instance, if you wanted to create a logger for a custom algorithm and a separate logger for a custom platform, you could do so like this:
 
 ```java
-#include "madara/logger/Logger.h"
+import com.gams.logger.GlobalLogger;
+import com.madara.logger.LogLevels;
+import com.madara.logger.Logger;
 
 // passing false to constructor means to not add stderr to the logger
-Madara::Logger::Logger algorithm_logger (false), platform_logger (false);
+Logger algorithmLogger = new Logger();
+Logger platformLogger = new Logger();
+
+// clear the loggers to start with a fresh set of outputs
+algorithmLogger.clear();
+platformLogger.clear();
 
 // add only file output to the loggers
-algorithm_logger.add_file ("my_algorithm_debug.txt");
-platform_logger.add_file ("my_platform_debug.txt");
+algorithmLogger.add_file ("my_algorithm_debug.txt");
+platformLogger .add_file ("my_platform_debug.txt");
 
-// logging can be done very basically with the log method, which uses printf syntax and special characters
-algorithm_logger.log (5, "Testing algorithm logger.\n");
-platform_logger.log (4, "Testing platform logger.\n");
+// logging can be done with the log method, which uses printf syntax and special characters
+algorithmLogger.log (5, "Testing algorithm logger.\n");
+platformLogger.log (4, "Testing platform logger.\n");
 
-/** 
- * the log method is not the fastest type of logging available. MADARA
- * provides a series of macros that can reduce logging overhead by only
- * calling the log function when the log level is appropriate.
- * You can read more about them here: http://madara.sourceforge.net/docs/cpp/dd/da4/Logger_8h.html
- **/
-madara_logger_log(algorithm_logger, 3, "2nd test of algorithm logger at higher priority.\n");
-madara_logger_log(platform_logger, 3, "2nd test of platform logger at higher priority.\n");
 ```
