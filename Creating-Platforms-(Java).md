@@ -1,4 +1,4 @@
-Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating-Algorithms-(Java)]] | **Creating Platforms**
+Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating-Algorithms-(Java)]] | **Creating Platforms** | [[Debugging|Debugging-(Java)]]  
 
 ***
 
