@@ -246,7 +246,7 @@ cd %MADARA_ROOT%
 %ACE_ROOT%\bin\mwc.pl -type vc12 -features java=1 MADARA.mwc
 
 cd %GAMS_ROOT%
-%ACE_ROOT%\bin\mwc.pl -type vc12 -features java=1,vrep=0 MADARA.mwc
+%ACE_ROOT%\bin\mwc.pl -type vc12 -features java=1,vrep=0 gams.mwc
 ```
 
 ## Open the Visual Studio solutions and compile them
