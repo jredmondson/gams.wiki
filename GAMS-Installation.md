@@ -239,7 +239,7 @@ Open a terminal window by clicking your Start button and typing "cmd". This shou
 ```bash
 
 cd %ACE_ROOT%\ace
-echo "#include \"ace/config-win32.h\"" > config.h
+echo #include "ace/config-win32.h" > config.h
 %ACE_ROOT%\bin\mwc.pl -type vc12 ace.mwc
 
 cd %MADARA_ROOT%
