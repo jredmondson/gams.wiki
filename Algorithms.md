@@ -38,23 +38,22 @@ The formation algorithm is initialized by the "formation" command and requires f
 first argument is the id of the "lead" agent of the formation. This agent is the common reference 
 point for the next argument. 
 
-The second argument is the relative location of this agent in the 
-formation. A comma separated list of values ("`rho`,`phi`,`z`") in the cylindrical coordinate 
-system is used with the location of the lead agent as the origin. `rho` is the planar distance 
+The second argument is the relative location of this agent in the formation. This parameter is a 
+double vector of values ([`rho`,`phi`,`z`]) in the cylindrical coordinate 
+system with the location of the lead agent as the origin. `rho` is the planar distance 
 from the lead. `phi` is the angular offset in radians from forward of the lead agent with 
 positive phi being to the right and negative phi to the left. `z` is the altitude offset. For 
-example "3,1.57,4" would be the position three meters to the right of and four meters above the 
-lead agent. The lead agent would be at "0,0,0", but will ignore this value regardless. 
+example [3,1.57,4] would be the position three meters to the right of and four meters above the 
+lead agent. The lead agent is at [0,0,0], but it will ignore this value regardless. If `z` is 
+missing, then it is defaulted to 0. 
 
-The third 
-argument is the destination of the formation. This allows formation members to determine the 
+The third argument is the destination of the formation. This allows formation members to determine the 
 forward direction of the lead agent and thus their expected absolute position. It is assumed the 
-formation will stay at the same altitude at which it starts.
+formation will stay at the same altitude at which it starts. This is also a double vector. 
 
-The fourth argument is the list of agents involved in the formation in the form 
-("<num_agents>,<agent_list"). "<num_agents>" is the number of agents involved in the formation. 
-"<agent_list>" is a comma separated list of the IDs of agents involved in the formation. For 
-example, "3,0,1,2" would involve agents with id 0, 1, and 2.
+The fourth argument is the list of agents involved in the formation as an integer vector. For 
+example, if agents 4, 2, 6, 3, and 8 are involved in the formation, then the parameter should be 
+[4,2,6,3,8]. 
 
 ***
 
