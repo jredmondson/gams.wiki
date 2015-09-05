@@ -39,7 +39,7 @@ first argument is the id of the "lead" agent of the formation. This agent is the
 point for the next argument. 
 
 The second argument is the relative location of this agent in the formation. This parameter is a 
-double vector of values ([`rho`,`phi`,`z`]) in the cylindrical coordinate 
+double vector of values ( [`rho`,`phi`,`z`] ) in the cylindrical coordinate 
 system with the location of the lead agent as the origin. `rho` is the planar distance 
 from the lead. `phi` is the angular offset in radians from forward of the lead agent with 
 positive phi being to the right and negative phi to the left. `z` is the altitude offset. For 
