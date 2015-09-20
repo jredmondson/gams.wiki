@@ -120,6 +120,7 @@ The start and end are the only required arguments that must be passed. Everythin
 Group is the name of a group that has already been defined in the knowledge base. To define a group, simply create a MADARA `String_Vector` container that points to a location in the knowledge base with the prefix "group." and the postfix "members". So, if you wanted to define a group called "seekers", then you would create a `String_Vector` that pointed to "group.seekers.members". You would then add the seekers members to the `String_Vector` and send this out to all of the devices that would need to participate in the formation (at the least). The group listing does not have to be in any kind of order, but the order the group listing is specified will determine the position of the device in the formation.
 
 _Example group in Knowledge Base_
+
 | Var                         | Value                   |
 |:---------------------------:|:-----------------------:|
 | group.seekers.members.size  | 4                       |
