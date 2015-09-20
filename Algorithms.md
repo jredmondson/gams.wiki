@@ -96,6 +96,44 @@ The wait algorithm does nothing, but returns a FINISHED status after a period of
 
 ***
 
+# Formation Sync Algorithm
+
+The formation sync algorithm attempts to move a swarm or group formation using a synchronous model of computation. Basically, no swarm member will move out of current position until the formation itself is ready to move to the next location. Unlike most other algorithms, formation sync is meant to be used as a swarm.command or as a device.0.command that identifies a group of devices to use.
+
+| Key       | Value  |
+|:---------:|:------:|
+| command   | "formation sync" |
+
+The arguments to Formation Sync are done in pairs in the argument listing and any order of pairings is allowed, so long as the pairs are not broken up. 
+
+| Arg n     | Value n + 1 |  Required   |  Default    | Description                         |
+|:---------:|:-----------:|:-----------:|:-----------:|:-----------------------------------:|
+| start     | double[2-3] |    Yes      |    N/A      | Starting GPS location of formation  |
+| end       | double[2-3] |    Yes      |    N/A      | Ending GPS location of formation    |
+| formation | string      | No. Default |    LINE     | LINE, CIRCLE, RECTANGLE, PYRAMID    |
+| buffer    | double      | No. Default |    5.0      | Distance between members in meters  |
+| group     | string      | No. Default | All devices | name in group.{name}.members        |
+| barrier   | string      | No. Default | barrier.fs  | name of vector to use for syncing   |
+
+The start and end are the only required arguments that must be passed. Everything else has a default value that should be okay for at least the first `Formation_Sync` call. The only formation currently supported is LINE, so there is no reason to change this to the other formations yet. Buffer is the distance in meters between formation members. The other variables are slightly less intuitive and will be described now.
+
+Group is the name of a group that has already been defined in the knowledge base. To define a group, simply create a MADARA `String_Vector` container that points to a location in the knowledge base with the prefix "group." and the postfix "members". So, if you wanted to define a group called "seekers", then you would create a `String_Vector` that pointed to "group.seekers.members". You would then add the seekers members to the `String_Vector` and send this out to all of the devices that would need to participate in the formation (at the least). The group listing does not have to be in any kind of order, but the order the group listing is specified will determine the position of the device in the formation.
+
+_Example group in Knowledge Base_
+| Var                         | Value                   |
+|:---------------------------:|:-----------------------:|
+| group.seekers.members.size  | 4                       |
+| group.seekers.members.0     | device.0                |
+| group.seekers.members.1     | device.3                |
+| group.seekers.members.2     | device.2                |
+| group.seekers.members.3     | device.10               |
+
+A barrier is a logical boundary in the execution of a distributed program that prevents processes participating in the barrier from proceeding out of sync with the rest of the participants. A barrier is sort of like a referee at a race who prevents anyone from starting the race until everyone is at the starting line and ready to go.
+
+The barrier argument is a unique location in the knowledge base that will be used for the Formation Sync algorithm. It should be unique per command that you issue. By default, this points to `barrier.formation_sync` in the `Knowledge_Base`. However, if you issue another command before resetting all knowledge bases, you should set barrier on subsequent runs to a different location (e.g., `barrier.formation_sync.2`, `barrier.formation_sync.3`).
+
+***
+
 # Executive Algorithm
 
 The Executive algorithm is a queue of other algorithms to run. 
