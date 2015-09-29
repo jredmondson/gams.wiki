@@ -92,3 +92,17 @@ The above assumes region.0 has been set. See [[Regions|Regions]] wiki for more i
 5. The destination of the current movement is stored in `device.{.id}.dest` as an array of 3 doubles [x, y, z]  
 6. A mobility flag for the agent is stored in `device.{.id}.mobile`. If non-zero, the agent is capable of moving. If zero, the agent is incapable of moving.  
 7. A business flag for the agent is stored in `device.{.id}.busy`. If non-zero, the agent is busy and not accepting new commands.  
+
+***
+
+## Feedback Variables
+
+Several variables within `device.{.id}` are special and are mini-commands for managing what the agent does. The following table details the feedback variables for changing specific agent characteristics at runtime (i.e., after they are running).
+
+
+| Key       | Value  |
+|:---------:|:------:|
+| loop_hz   | The controller loop hertz for executing algorithms |
+| send_hz   | The controller send hertz for aggregating knowledge updates and sending them over the transports |
+| madara_debug_level | The logging level (0-7) for logging MADARA messages |
+| gams_debug_level | The logging level (0-7) for logging GAMS messages |
