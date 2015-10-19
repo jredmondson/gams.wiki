@@ -3,7 +3,7 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creati
 ***
 ## Introduction
 
-GAMS provides an extensible algorithms infrastructure for encoding distributed artificial intelligence. The expressiveness of the algorithm infrastructure is limited only by the functionality of the platforms that the developer has access to. In this wiki, we take a look at how to extend the [Base_Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Base_Algorithm.h) class, the features that GAMS provides to algorithm developers, and the interactions between algorithms and platforms.
+GAMS provides an extensible algorithms infrastructure for encoding distributed artificial intelligence. The expressiveness of the algorithm infrastructure is limited only by the functionality of the platforms that the developer has access to. In this wiki, we take a look at how to extend the [BaseAlgorithm](http://jredmondson.github.io/gams/docs/cpp/d1/dbe/classgams_1_1algorithms_1_1BaseAlgorithm.html) class, the features that GAMS provides to algorithm developers, and the interactions between algorithms and platforms.
 
 ***
 
@@ -12,7 +12,7 @@ GAMS provides an extensible algorithms infrastructure for encoding distributed a
 The GAMS controller directly calls three algorithm methods during normal execution: analyze, plan, and execute, in that order. Developers will need to provide implementations of each of these methods, and the intentions of these methods are the following:
 
 1. _analyze_: Analyzes the state of the algorithm, the platform, sensor readings, knowledge, or the interactions amongst agents. Usually the results of this analysis are used to either effect better plans or to produce results that a human or another agent might find useful.  
-2. _plan_: Plans the next step or a sequence of next steps. Most algorithms provided by GAMS only plan one movement at a time. However, more extensive plans are certainly possible, and we do provide some examples of this, e.g., [Snake Area Coverage](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/area_coverage/Snake_Area_Coverage.cpp)--so named because the pathing looks serpentine.
+2. _plan_: Plans the next step or a sequence of next steps. Most algorithms provided by GAMS only plan one movement at a time. However, more extensive plans are certainly possible, and we do provide some examples of this, e.g., [Snake Area Coverage](http://jredmondson.github.io/gams/docs/cpp/d8/d2d/classgams_1_1algorithms_1_1area__coverage_1_1SnakeAreaCoverage.html)--so named because the pathing looks serpentine.
 3. _execute_: Executes the next planned action.
 
 ***
@@ -25,12 +25,12 @@ All methods should be non-blocking to allow for platform.sense (), platform.anal
 
 ## Provided Variables and Platform Handle
 
-GAMS provides pre-configured variables based on the invocation of [init_vars](https://github.com/jredmondson/gams/blob/master/src/gams/controllers/Base_Controller.h#L232) on the [Base_Controller](https://github.com/jredmondson/gams/blob/master/src/gams/controllers/Base_Controller). The init_vars function provides the id of the agent along with the estimated number of processes, and this information is used to populate a set of variables in the knowledge base for usage in algorithms and platforms.
+GAMS provides pre-configured variables based on the invocation of [init_vars](http://jredmondson.github.io/gams/docs/cpp/df/d21/classgams_1_1controllers_1_1BaseController.html#a94485e1e7a16f94e2924b4fe4daeb258) on the [BaseController](http://jredmondson.github.io/gams/docs/cpp/df/d21/classgams_1_1controllers_1_1BaseController.html). The init_vars function provides the id of the agent along with the estimated number of processes, and this information is used to populate a set of variables in the knowledge base for usage in algorithms and platforms.
 
 The key variables you should know about are the following:
 
 * ``self_``: the [Self](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Self.h) class is a self-referencing variable based on the id of the agent. ``self_->device`` is a container for all variables that begin with ``device.{.id}`` in the knowledge base (where ``.id`` is the id passed in through init_vars). ``self_->id`` is an Integer container that directly maps to ``.id`` in the knowledge base.
-* ``platform_``: The [Base_Platform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Base_Platform.h) ``platform_`` is a pointer to the current platform (the sensors and actuators facade for controlling the platform). During the _execute_ method for an area coverage algorithm, for instance, ``platform_->move (Position location)`` might be called to order the agent to move to a new location. Anything implemented in a platform can be accessed via this handle
+* ``platform_``: The [BasePlatform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/BasePlatform.h) ``platform_`` is a pointer to the current platform (the sensors and actuators facade for controlling the platform). During the _execute_ method for an area coverage algorithm, for instance, ``platform_->move (Position location)`` might be called to order the agent to move to a new location. Anything implemented in a platform can be accessed via this handle
 * ``status_``: [Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Algorithm.h) status is a set of flags that may be useful for algorithms, especially ones implemented as finite state machines. There are flags here that may be enabled to let other agents know you are deadlocked, waiting, ok, etc.
 * ``sensors_``: [Sensor](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Sensor.h) is a facade for representing sensor readings, typically over a geographic area. Sensors can be configured with ranges to aid with discretization of search spaces, for instance.
 
@@ -39,23 +39,23 @@ The key variables you should know about are the following:
 ## Algorithm Factory
 
 A factory class must be added for each new algorithm. This class must inherit from 
-[Algorithm_Factory](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Algorithm_Factory.h#L71). 
+[AlgorithmFactory](http://jredmondson.github.io/gams/docs/cpp/d7/d5c/classgams_1_1algorithms_1_1AlgorithmFactory.html). 
 The only method that must be overwritten is 
-[create](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Algorithm_Factory.h#L94). 
+[create](http://jredmondson.github.io/gams/docs/cpp/d7/d5c/classgams_1_1algorithms_1_1AlgorithmFactory.html#a20c216b1525dc8fbabb47fc04ce6be39). 
 The create method shall check the arguments for reasonable values. If the arguments are valid, 
 then create shall construct the algorithm and return a pointer to it. The 
-[Land factory](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Land.cpp#L49) is 
+[Land factory](http://jredmondson.github.io/gams/docs/cpp/d0/df3/classgams_1_1platforms_1_1BasePlatform.html#a01c0a0d73188f1ea6980557872a90e14) is 
 an example of a factory that does not require any argument checking. The 
-[Move factory](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Move.cpp#L60) is 
+[Move factory](http://jredmondson.github.io/gams/docs/cpp/d0/df3/classgams_1_1platforms_1_1BasePlatform.html#ac600ce32e58094b12cfc14fe01e927d7) is 
 an example of a factory that performs argument checking. 
 
 The new derived Algorithm_Factory class must be added to the Controller Algorithm Factory. There are two options 
 to add new Algorithm_Factory classes. The first option is to add the algorithm to the list of default options 
-in [initialize_default_mappings](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Controller_Algorithm_Factory.cpp#L119). 
+in [initialize_default_mappings](http://jredmondson.github.io/gams/docs/cpp/d1/d0b/classgams_1_1algorithms_1_1ControllerAlgorithmFactory.html#a740bebd105bf6bcf21b2a647bfedce95). 
 Resize the aliases variables to the number of commands selected for the new algorithm. Populate the 
 variable. Add the new algorithm with the new factory. For example, here is how the Uniform Random 
 Edge Coverage algorithm is added 
-([Controller_Algorithm_Factory.cpp:209](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Controller_Algorithm_Factory.cpp#L209)):
+([ControllerAlgorithmFactory](http://jredmondson.github.io/gams/docs/cpp/d1/d0b/classgams_1_1algorithms_1_1ControllerAlgorithmFactory.html)):
 ```
 aliases.resize (2); // resize to the number of commands that will be valid
 aliases[0] = "uniform random edge coverage"; // populate each field
