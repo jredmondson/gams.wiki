@@ -30,7 +30,7 @@ gams::loggers::global_logger->add_term ();
 ***
 ## Logging Levels
 
-MADARA loggers allow you to set a logging level that generally goes from high priority (0) to low priority (6+). This is an inverted scale of priority that has helpful enums already setup in the [gams::loggers](http://madara.sourceforge.net/docs/cpp/de/de4/classmadara_1_1logger_1_1Logger.html) namespace. The GAMS levels in gams::loggers are the following:
+MADARA loggers allow you to set a logging level that generally goes from high priority (0) to low priority (6+). This is an inverted scale of priority that has helpful enums already setup in the [gams::loggers](http://jredmondson.github.io/gams/docs/cpp/d1/d78/namespacegams_1_1loggers.html) namespace. The GAMS levels in gams::loggers are the following:
 
 ```java
 LOG_EMERGENCY // (0) use this log level if someone is an emergency
