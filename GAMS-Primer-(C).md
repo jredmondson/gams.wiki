@@ -19,37 +19,37 @@ The most common interaction with GAMS is via creating a custom platform to be us
 ***
 # Creating Custom Platforms
 
-To create your own custom robotics, simulation or software agent platform, you need to extend the [Base_Platform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Base_Platform.h) class. The Base_Platform class provides an interface that must be implemented by the platform as well as useful variables for keeping track of common state information in the knowledge base.
+To create your own custom robotics, simulation or software agent platform, you need to extend the [BasePlatform](http://jredmondson.github.io/gams/docs/cpp/d0/df3/classgams_1_1platforms_1_1BasePlatform.html) class. The Base_Platform class provides an interface that must be implemented by the platform as well as useful variables for keeping track of common state information in the knowledge base.
 
 All abstract methods must be implemented but may be left empty for null operations. For instance, robotics platforms are unlikely to implement any useful actions in the `takeoff` or `land` methods. Once you have implemented all of the methods in your derived class, you are now ready to create an instance of the class and pass it to the GAMS controller for usage with any supported algorithm.
 
 ***
 # Creating Custom Algorithms
 
-To create your own custom algorithm for simulations or real-world robotics, you need to extend the [Base_Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Base_Algorithm.h) class. The Base_Algorithm class provides an interface that must be implemented by the algorithm as well as useful variables for keeping track of common algorithm state in the knowledge base.
+To create your own custom algorithm for simulations or real-world robotics, you need to extend the [Base_Algorithm](http://jredmondson.github.io/gams/docs/cpp/d1/dbe/classgams_1_1algorithms_1_1BaseAlgorithm.html) class. The Base_Algorithm class provides an interface that must be implemented by the algorithm as well as useful variables for keeping track of common algorithm state in the knowledge base.
 
-Unlike Base_Platform which has many functions, algorithms derived from Base_Algorithm only require the implementation of the appropriate MAPE-K methods, namely _analyze_, _plan_ and _execute_.
+Unlike BasePlatform which has many functions, algorithms derived from BaseAlgorithm only require the implementation of the appropriate MAPE-K methods, namely _analyze_, _plan_ and _execute_.
 
 ***
 # Debugging Your Work
 
-GAMS provides several features for debugging custom platforms and algorithms. The most straight-forward debugging features are [Debug_Algorithm](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Debug_Algorithm.h) and [Debug_Platform](https://github.com/jredmondson/gams/blob/master/src/gams/platforms/Debug_Platform.h). These implementations of Base_Algorithm and Base_Platform print the execution trace of the MAPE-K operations. The printouts include the ids of the agents along with the number of algorithm executes called up to the point of the printout.
+GAMS provides several features for debugging custom platforms and algorithms. The most straight-forward debugging features are [DebugAlgorithm](http://jredmondson.github.io/gams/docs/cpp/d6/d58/classgams_1_1algorithms_1_1DebugAlgorithm.html) and [DebugPlatform](http://jredmondson.github.io/gams/docs/cpp/d7/df2/classgams_1_1platforms_1_1DebugPlatform.html). These implementations of BaseAlgorithm and BasePlatform print the execution trace of the MAPE-K operations. The printouts include the ids of the agents along with the number of algorithm executes called up to the point of the printout.
 
 In the following code block, a custom platform called Custom_Platform is paired with the Debug_Algorithm (initialized in this case with the named platform "debug").
 
 ```java
 // include relevant GAMS headers
-#include "gams/controllers/Base_Controller.h"
+#include "gams/controllers/BaseController.h"
 
 // create shortcuts to MADARA classes and namespaces
-namespace engine = Madara::Knowledge_Engine;
+namespace engine = madara::knowledge;
 namespace controllers = gams::controllers;
 
 // perform main logic of program
 int main (int argc, char ** argv)
 {
   // create knowledge base and a control loop
-  engine::Knowledge_Base knowledge;
+  engine::KnowledgeBase knowledge;
   controllers::Base loop (knowledge);
 
   /**
@@ -84,23 +84,23 @@ Connecting agents together in GAMS is done via networking knowledge bases togeth
 
 ```java
 // include relevant GAMS headers
-#include "gams/controllers/Base_Controller.h"
+#include "gams/controllers/BaseController.h"
 
 // create shortcuts to MADARA classes and namespaces
-namespace engine = Madara::Knowledge_Engine;
-namespace transport = Madara::Transport;
+namespace engine = madara::knowledge;
+namespace transport = madara::transport;
 namespace controllers = gams::controllers;
 
 // perform main logic of program
 int main (int argc, char ** argv)
 {
   // Define network transport settings for multicast
-  transport::QoS_Transport_Settings settings;
+  transport::QoSTransportSettings settings;
   settings.hosts.push_back ("239.255.0.1:4150");
-  settings.type = Madara::Transport::MULTICAST;
+  settings.type = madara::transport::MULTICAST;
 
   // create knowledge base and a control loop
-  engine::Knowledge_Base knowledge ("", settings);
+  engine::KnowledgeBase knowledge ("", settings);
   controllers::Base loop (knowledge);
 
   /**
@@ -112,7 +112,7 @@ int main (int argc, char ** argv)
   
   // initialize the platform and algorithm
   loop.init_algorithm ("debug");
-  loop.init_platform (new Custom_Platform ());
+  loop.init_platform (new CustomPlatform ());
 
   // run the MAPE-K loop at 1hz for 50s
   loop.run_hz (1.0, 50.0);
