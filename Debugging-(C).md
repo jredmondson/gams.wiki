@@ -3,7 +3,7 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Alg
 ***
 # Introduction
 
-GAMS provides many debugging features. The most powerful of these is a configurable logging system based on the [MADARA Logger](http://madara.sourceforge.net/docs/cpp/d1/d24/classMadara_1_1Logger_1_1Logger.html). Additionally, GAMS exposes a [Knowledge_Base](http://madara.sourceforge.net/docs/cpp/df/d02/classMadara_1_1Knowledge__Engine_1_1Knowledge__Base.html) and special status variables and containers that track interactions between algorithms and platforms.
+GAMS provides many debugging features. The most powerful of these is a configurable logging system based on the [MADARA Logger](http://madara.sourceforge.net/docs/cpp/de/de4/classmadara_1_1logger_1_1Logger.html). Additionally, GAMS exposes a [KnowledgeBase](http://madara.sourceforge.net/docs/cpp/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html) and special status variables and containers that track interactions between algorithms and platforms.
 
 ***
 # Logging
@@ -13,7 +13,7 @@ Logging is the practice of printing messages to an output sink, usually to help 
 ***
 ## Logging Targets
 
-Targets for GAMS logging are set in the same way that they are set for any [MADARA Logger](http://madara.sourceforge.net/docs/cpp/d1/d24/classMadara_1_1Logger_1_1Logger.html).
+Targets for GAMS logging are set in the same way that they are set for any [MADARA Logger](http://madara.sourceforge.net/docs/cpp/de/de4/classmadara_1_1logger_1_1Logger.html).
 
 All MADARA loggers start with an output target of stderr. To add or remove targets, you can use any of the functions on the `gams::loggers::global_logger` instance.
 
@@ -30,7 +30,7 @@ gams::loggers::global_logger->add_term ();
 ***
 ## Logging Levels
 
-MADARA loggers allow you to set a logging level that generally goes from high priority (0) to low priority (6+). This is an inverted scale of priority that has helpful enums already setup in the [gams::loggers](http://madara.sourceforge.net/docs/cpp/d3/d11/namespaceMadara_1_1Logger.html) namespace. The GAMS levels in gams::loggers are the following:
+MADARA loggers allow you to set a logging level that generally goes from high priority (0) to low priority (6+). This is an inverted scale of priority that has helpful enums already setup in the [gams::loggers](http://madara.sourceforge.net/docs/cpp/de/de4/classmadara_1_1logger_1_1Logger.html) namespace. The GAMS levels in gams::loggers are the following:
 
 ```java
 LOG_EMERGENCY // (0) use this log level if someone is an emergency
@@ -53,21 +53,21 @@ gams::loggers::global_logger->set_level (gams::loggers::LOG_MAJOR);
 ***
 ## MADARA Logger
 
-In addition to GAMS logging, MADARA logging is also available. This logger is separate from the GAMS logger and has more fine-grained logging information available, including network transport related logging, knowledge retrieval and container usage. The MADARA logger, by default, is located at `Madara::Logger::global_logger` inside of the "madara/logger/Global_Logger.h".
+In addition to GAMS logging, MADARA logging is also available. This logger is separate from the GAMS logger and has more fine-grained logging information available, including network transport related logging, knowledge retrieval and container usage. The MADARA logger, by default, is located at `madara::logger::global_logger` inside of the "madara/logger/Global_Logger.h".
 
 ```java
 // Sets the MADARA logging to detailed
-Madara::Logger::global_logger->set_level (Madara::Logger::LOG_DETAILED);
+madara::logger::global_logger->set_level (madara::logger::LOG_DETAILED);
 
 // Sets the GAMS logging to minor (notice this is different from the MADARA logging level)
 gams::loggers::global_logger->set_level (gams::loggers::LOG_MINOR);
 
 // Save MADARA messages to a file called "madara.txt"
-Madara::Logger::global_logger->add_file ("madara.txt");
+madara::logger::global_logger->add_file ("madara.txt");
 
 // Save GAMS messages to a file called "gams.txt"
 gams::loggers::global_logger->set_level (gams::loggers::LOG_MINOR);
-Madara::Logger::global_logger->add_file ("gams.txt");
+madara::logger::global_logger->add_file ("gams.txt");
 
 // Note that because we did not clear either logger, the loggers will print to their files and stderr
 ```
@@ -77,13 +77,13 @@ Madara::Logger::global_logger->add_file ("gams.txt");
 
 Developers can create their own MADARA loggers with their own custom log levels. Creating such a custom logger in no way interferes with the GAMS or MADARA loggers, so developers are free to have multiple levels of simultaneous logging for MADARA, GAMS and custom loggers.
 
-To create your own MADARA logger, you simply create an instance of the [Madara::Logger::Logger](http://madara.sourceforge.net/docs/cpp/d1/d24/classMadara_1_1Logger_1_1Logger.html) class. For instance, if you wanted to create a logger for a custom algorithm and a separate logger for a custom platform, you could do so like this:
+To create your own MADARA logger, you simply create an instance of the [madara::logger::Logger](http://madara.sourceforge.net/docs/cpp/de/de4/classmadara_1_1logger_1_1Logger.html) class. For instance, if you wanted to create a logger for a custom algorithm and a separate logger for a custom platform, you could do so like this:
 
 ```java
 #include "madara/logger/Logger.h"
 
 // passing false to constructor means to not add stderr to the logger
-Madara::Logger::Logger algorithm_logger (false), platform_logger (false);
+madara::logger::Logger algorithm_logger (false), platform_logger (false);
 
 // add only file output to the loggers
 algorithm_logger.add_file ("my_algorithm_debug.txt");
