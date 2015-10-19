@@ -26,7 +26,7 @@ All abstract methods must be implemented but may be left empty for null operatio
 ***
 # Creating Custom Algorithms
 
-To create your own custom algorithm for simulations or real-world robotics, you need to extend the [Base_Algorithm](http://jredmondson.github.io/gams/docs/cpp/d1/dbe/classgams_1_1algorithms_1_1BaseAlgorithm.html) class. The Base_Algorithm class provides an interface that must be implemented by the algorithm as well as useful variables for keeping track of common algorithm state in the knowledge base.
+To create your own custom algorithm for simulations or real-world robotics, you need to extend the [BaseAlgorithm](http://jredmondson.github.io/gams/docs/cpp/d1/dbe/classgams_1_1algorithms_1_1BaseAlgorithm.html) class. The Base_Algorithm class provides an interface that must be implemented by the algorithm as well as useful variables for keeping track of common algorithm state in the knowledge base.
 
 Unlike BasePlatform which has many functions, algorithms derived from BaseAlgorithm only require the implementation of the appropriate MAPE-K methods, namely _analyze_, _plan_ and _execute_.
 
