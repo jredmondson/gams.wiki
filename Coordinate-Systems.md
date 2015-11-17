@@ -1,32 +1,32 @@
-GAMS' coordinate system capabilities are designed to provide easy conversion between different kinds of coordinate reference frames, embedded within each other. For example, you might represent the Earth using a GPS_Frame reference frame, and embed a Cartesian_Frame within it, with an origin at a given longitude and latitude. This would allow for manipulating locations on a scale of meters near that origin, automatically translating back to latitude and longitudes as needed.
+GAMS' coordinate system capabilities are designed to provide easy conversion between different kinds of coordinate reference frames, embedded within each other. For example, you might represent the Earth using a GPSFrame reference frame, and embed a CartesianFrame within it, with an origin at a given longitude and latitude. This would allow for manipulating locations on a scale of meters near that origin, automatically translating back to latitude and longitudes as needed.
 
 The basic coordinate types, Location, Rotation, and Pose (which combines Location and Rotation information into one object) bind to a reference frame. GAMS provides a default Cartesian reference frame, suitable if your application does not require any conversion between reference frames.
 
 # Reference Frames
 
-GAMS supports two kinds of reference frames: Cartesian_Frame, and GPS_Frame. The GPS_Frame is a simple spherical model. You may construct a GPS_Frame using an optional radius parameter to create frames representing bodies other than Earth. GPS_Frame provides constants for Earth, Mars, and the Moon.
+GAMS supports two kinds of reference frames: CartesianFrame, and GPSFrame. The GPSFrame is a simple spherical model. You may construct a GPSFrame using an optional radius parameter to create frames representing bodies other than Earth. GPS_Frame provides constants for Earth, Mars, and the Moon.
 
 A reference frame may be constructed simply as follows:
 
-    GPS_Frame gps_frame;
+    GPSFrame gps_frame;
 
 or
 
-    Cartesian_Frame cart_frame;
+    CartesianFrame cart_frame;
 
 The above frames would be parentless. A frame may have a parent, by specifying an origin point within another frame. By creating frame objects with parents, coordinates can easily convert between any frames in the resulting tree. For example:
 
-    GPS_Frame earth_frame; // Latitude/Longitude frame representing planet Earth
+    GPSFrame earth_frame; // Latitude/Longitude frame representing planet Earth
 
     // Cartesian frame representing a house, at the given Longitude and Latitude
-    Cartesian_Frame house_frame(Location(earth_frame,-79.9500588, 40.4464481));
+    CartesianFrame house_frame(Location(earth_frame,-79.9500588, 40.4464481));
 
     // Cartesian frame representing a given room in the house
-    Cartesian_Frame room_frame(Location(House_Frame, 10, 20));
+    CartesianFrame room_frame(Location(House_Frame, 10, 20));
 
 In this example, coordinates within `room_frame` may be converted to coordinates with `earth_frame`. Instead of using Location, Pose may be used instead to specify frames that are rotated with respect to another.
 
-GAMS currently does not yet support fully converting from `GPS_Frame` to `Cartesian_Frame`; specifically, coordinates within a `GPS_Frame` cannot convert to a `Cartesian_Frame` that is rotated with respect to it.
+GAMS currently does not yet support fully converting from `GPSFrame` to `CartesianFrame`; specifically, coordinates within a `GPSFrame` cannot convert to a `CartesianFrame` that is rotated with respect to it.
 
 # Coordinate Types
 
