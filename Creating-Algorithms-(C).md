@@ -61,12 +61,12 @@ aliases.resize (2); // resize to the number of commands that will be valid
 aliases[0] = "uniform random edge coverage"; // populate each field
 aliases[1] = "urec";
 
-add (aliases, new area_coverage::Uniform_Random_Edge_Coverage_Factory ()); // actually add these as options
+add (aliases, new area_coverage::UniformRandomEdgeCoverageFactory ()); // actually add these as options
 ```
 Multiple additions of the same name will overwrite previous additions. 
 
-The other option is to use the [add function](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/Controller_Algorithm_Factory.cpp#L99). 
-This allows other algorithms to be added after the Controller_Algorithm_Factory has been created. 
+The other option is to use the [add function](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/ControllerAlgorithmFactory.cpp#L99). 
+This allows other algorithms to be added after the ControllerAlgorithmFactory has been created. 
 
 ***
 
