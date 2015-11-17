@@ -24,7 +24,7 @@ The above assumes region.0 has been set. See [[Regions|Regions]] wiki for more i
 **C++ Example of Setting Command Variables Remotely Using Multicast**
 ```java
 // include relevant GAMS and MADARA headers
-#include "gams/controllers/Base_Controller.h"
+#include "gams/controllers/BaseController.h"
 #include "madara/utility/utility.h"
 
 // create shortcuts to MADARA classes and namespaces
@@ -37,12 +37,12 @@ namespace utility = madara::utility;
 int main (int argc, char ** argv)
 {
   // Define network transport settings for multicast
-  transport::QoS_transport_Settings settings;
+  transport::QoSTransportSettings settings;
   settings.hosts.push_back ("239.255.0.1:4150");
   settings.type = madara::transport::MULTICAST;
 
   // create knowledge base and a control loop
-  engine::Knowledge_Base knowledge ("", settings);
+  engine::KnowledgeBase knowledge ("", settings);
 
   // send a command for random area coverage to agent 1
   knowledge.evaluate (
