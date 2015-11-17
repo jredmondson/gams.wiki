@@ -9,8 +9,8 @@ with `.id` of 1.
 
 # Common Characteristics
 
-Each algorithm is initiated with a different command (`device.{.id}.command`). The area to cover is 
-specified in argument 0 (`device.{.id}.command.0="region.0"`). Either a region or a search area can be 
+Each algorithm is initiated with a different command (`agent.{.id}.command`). The area to cover is 
+specified in argument 0 (`agent.{.id}.command.0="region.0"`). Either a region or a search area can be 
 used to specify the location to cover. If an algorithm expects a region but gets a search area, 
 then the convex hull of the search area will be used. If an algorithm expects a search area but 
 gets a region, then a search area consisting of the single search area will be used. 
