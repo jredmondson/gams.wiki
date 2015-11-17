@@ -54,7 +54,7 @@ GAMS provides pre-configured variables based on the invocation of [init_vars](ht
 
 The key variables you should know about are the following:
 
-* ``self_``: the [Self](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Self.h) class is a self-referencing variable based on the id of the agent. ``self_->device`` is a container for all variables that begin with ``device.{.id}`` in the knowledge base (where ``.id`` is the id passed in through init_vars). ``self_->id`` is an Integer container that directly maps to ``.id`` in the knowledge base.
+* ``self_``: the [Self](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Self.h) class is a self-referencing variable based on the id of the agent. ``self_->agent`` is a container for all variables that begin with ``agent.{.id}`` in the knowledge base (where ``.id`` is the id passed in through init_vars). ``self_->id`` is an Integer container that directly maps to ``.id`` in the knowledge base.
 * ``status_``: [PlatformStatus](http://jredmondson.github.io/gams/docs/cpp/db/d53/classgams_1_1variables_1_1PlatformStatus.html) is a set of flags that may be useful for algorithms, especially ones implemented as finite state machines. There are flags here that may be enabled to let other agents know you are deadlocked, waiting, ok, etc.
 * ``sensors_``: [Sensor](http://jredmondson.github.io/gams/docs/cpp/db/d7d/classgams_1_1variables_1_1Sensor.html) is a facade for representing sensor readings, typically over a geographic area. Sensors can be configured with ranges to aid with discretization of search spaces, for instance.
 
