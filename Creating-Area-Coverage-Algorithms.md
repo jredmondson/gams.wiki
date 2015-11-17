@@ -8,14 +8,14 @@
 
 This tutorial will cover defining custom area coverage algorithm in the C++ version of GAMS. Area 
 Coverage algorithms in GAMS are special algortihms that are defined by a platform moving to 
-specific locations. The [gams::algorithms::Area_Coverage::Base_Area_Coverage](../blob/master/src/gams/algorithms/area_coverage/Base_Area_Coverage.h) 
+specific locations. The [gams::algorithms::Area_Coverage::BaseAreaCoverage](../blob/master/src/gams/algorithms/area_coverage/BaseAreaCoverage.h) 
 class is derived from [gams::algorithms::Base](../blob/master/src/gams/algorithms/Base_Algorithm.h) (henceforth 
 referred to as `area_coverage::Base` and `algorithms::Base`, respectively). `algorithms::Base` 
 contains three virtual functions: `analyze`, `plan`, and `execute`. An additional pure virtual 
 function, `generate_new_position` is declared in `area_coverage::Base`. By overloading these 
 functions, area coverage algorithms can designed for many different area coverage tasks. For this 
 tutorial, we will walkthrough developing a perimeter patrol algorithm. The source code for this 
-tutorial can be found in [gams::algorithms::area_coverage::Perimeter_Patrol](../blob/master/src/gams/algorithms/area_coverage/Perimeter_Patrol.cpp).
+tutorial can be found in [gams::algorithms::area_coverage::PerimeterPatrol](../blob/master/src/gams/algorithms/area_coverage/PerimeterPatrol.cpp).
 
 ***
 
@@ -33,7 +33,7 @@ the one that is most likely to be redefined for use with virtual sensor-based co
 
 ## Plan
 
-The plan function checks if the GPS_Position member variable `next_position_` has been reached. If 
+The plan function checks if the GPSPosition member variable `next_position_` has been reached. If 
 it has, then `generate_new_position` is called to generate a new `next_position_`.
 
 ## Generate New Position
@@ -49,7 +49,7 @@ This function calls the platform::move function to move to `next_position_`.
 
 # Perimeter Patrol
 
-Our `area_coverage::Perimeter_Patrol` class will have an agent move along the perimeter of a 
+Our `area_coverage::PerimeterPatrol` class will have an agent move along the perimeter of a 
 specified polygon. This is basically a series of waypoints that will be repeated _ad infinitum_. We 
 can represent this in pseudocode as:
 
@@ -82,15 +82,15 @@ This pseudocode must be written in terms of an initialization (constructor) foll
 of the MAPE (analyze, plan, execute) loop. For initialization, we need to determine the waypoints 
 and assign the first waypoint. 
 
-[Perimeter_Patrol.cpp](../blob/master/src/gams/algorithms/area_coverage/Perimeter_Patrol.cpp#L67):67-120
+[PerimeterPatrol.cpp](../blob/master/src/gams/algorithms/area_coverage/PerimeterPatrol.cpp#L67):67-120
 ```
-gams::algorithms::area_coverage::Perimeter_Patrol::Perimeter_Patrol (
-  const Madara::Knowledge_Record& region_id,
-  Madara::Knowledge_Engine::Knowledge_Base * knowledge,
+gams::algorithms::area_coverage::PerimeterPatrol::PerimeterPatrol (
+  const madara::knowledge::KnowledgeRecord& region_id,
+  madara::Knowledge::KnowledgeBase * knowledge,
   platforms::Base * platform,
   variables::Sensors * sensors,
   variables::Self * self) :
-  Base_Area_Coverage (knowledge, platform, sensors, self)
+  BaseAreaCoverage (knowledge, platform, sensors, self)
 {
   // initialize some status variables
   status_.init_vars (*knowledge, "ppac");
@@ -98,12 +98,12 @@ gams::algorithms::area_coverage::Perimeter_Patrol::Perimeter_Patrol (
   // get waypoints
   utility::Region reg = utility::parse_search_area (
     *knowledge, region_id.to_string ()).get_convex_hull ();
-  vector<utility::GPS_Position> vertices = reg.points;
+  vector<utility::GPSPosition> vertices = reg.points;
 
   // find closest waypoint as starting point
   size_t closest = 0;
-  utility::GPS_Position current;
-  current.from_container (self_->device.location);
+  utility::GPSPosition current;
+  current.from_container (self_->agent.location);
   double min_distance = current.distance_to (vertices[0]);
   for (size_t i = 1; i < vertices.size (); ++i)
   {
@@ -119,14 +119,14 @@ gams::algorithms::area_coverage::Perimeter_Patrol::Perimeter_Patrol (
   const size_t NUM_INTERMEDIATE_PTS = 5;
   for (size_t i = 0; i < vertices.size(); ++i)
   {
-    utility::GPS_Position start = vertices[(i + closest) % vertices.size ()];
-    utility::GPS_Position end = vertices[(i + closest + 1) % vertices.size ()];
+    utility::GPSPosition start = vertices[(i + closest) % vertices.size ()];
+    utility::GPSPosition end = vertices[(i + closest + 1) % vertices.size ()];
     double lat_dif = start.latitude () - end.latitude ();
     double lon_dif = start.longitude () - end.longitude ();
 
     for (size_t j = 0; j < NUM_INTERMEDIATE_PTS; ++j)
     {
-      utility::GPS_Position temp (
+      utility::GPSPosition temp (
         start.latitude () - lat_dif * j / NUM_INTERMEDIATE_PTS,
         start.longitude () - lon_dif * j / NUM_INTERMEDIATE_PTS,
         2.0);
@@ -145,10 +145,10 @@ gams::algorithms::area_coverage::Perimeter_Patrol::Perimeter_Patrol (
 There is nothing special to be done for analyze beyond what is done in `area_coverage::Base`, so we 
 will use that version.
 
-[Base_Area_Coverage.cpp](../blob/master/src/gams/algorithms/area_coverage/Base_Area_Coverage.cpp#L83):83-88
+[BaseAreaCoverage.cpp](../blob/master/src/gams/algorithms/area_coverage/BaseAreaCoverage.cpp#L83):83-88
 ```
 int
-gams::algorithms::area_coverage::Base_Area_Coverage::analyze ()
+gams::algorithms::area_coverage::BaseAreaCoverage::analyze ()
 {
   ++executions_;
   return 0;
@@ -160,14 +160,14 @@ gams::algorithms::area_coverage::Base_Area_Coverage::analyze ()
 Plan needs to determine if we have reached the current waypoint and, if so, update the waypoint to 
 the next one. This is already defined in area_coverage::Base.
 
-[Base_Area_Coverage.cpp](../blob/master/src/gams/algorithms/area_coverage/Base_Area_Coverage.cpp#L97):97-110
+[BaseAreaCoverage.cpp](../blob/master/src/gams/algorithms/area_coverage/BaseAreaCoverage.cpp#L97):97-110
 ```
 int
-gams::algorithms::area_coverage::Base_Area_Coverage::plan ()
+gams::algorithms::area_coverage::BaseAreaCoverage::plan ()
 {
   // generate new next position if necessary
-  utility::GPS_Position current;
-  current.from_container (self_->device.location);
+  utility::GPSPosition current;
+  current.from_container (self_->agent.location);
   if (current.approximately_equal(next_position_,
     platform_->get_gps_accuracy ()))
   {
@@ -183,10 +183,10 @@ gams::algorithms::area_coverage::Base_Area_Coverage::plan ()
 `generate_new_position` updates `next_position_` after an agent reaches `next_position_`. Since 
 this is a preplanned algorithm, this is a simple operation. 
 
-[Perimeter_Patrol.cpp](../blob/master/src/gams/algorithms/area_coverage/Perimeter_Patrol.cpp#L138):138-143
+[PerimeterPatrol.cpp](../blob/master/src/gams/algorithms/area_coverage/PerimeterPatrol.cpp#L138):138-143
 ```
 void
-gams::algorithms::area_coverage::Perimeter_Patrol::generate_new_position ()
+gams::algorithms::area_coverage::PerimeterPatrol::generate_new_position ()
 {
   cur_waypoint_ = (cur_waypoint_ + 1) % waypoints_.size ();
   next_position_ = waypoints_[cur_waypoint_];
@@ -197,10 +197,10 @@ gams::algorithms::area_coverage::Perimeter_Patrol::generate_new_position ()
 
 Execute on area coverage algorithms tells moves the platform to move to `next_position_`.
 
-[Base_Area_Coverage.cpp](../blob/master/src/gams/algorithms/area_coverage/Base_Area_Coverage.cpp#L90):90-95
+[BaseAreaCoverage.cpp](../blob/master/src/gams/algorithms/area_coverage/BaseAreaCoverage.cpp#L90):90-95
 ```
 int
-gams::algorithms::area_coverage::Base_Area_Coverage::execute ()
+gams::algorithms::area_coverage::BaseAreaCoverage::execute ()
 {
   platform_->move(next_position_);
   return 0;
@@ -213,22 +213,22 @@ gams::algorithms::area_coverage::Base_Area_Coverage::execute ()
 
 For this algorithm, we will use the `cover` agent command. The first argument will be 
 `perimeter patrol` or `ppac` (perimeter patrol area coverage). `cover` is already implemented as a 
-command, so [Base_Controller.cpp::system_analyze](../blob/master/src/gams/controller/Base_Controller.cpp#L86) does 
-not need to be updated. We still need to update [Algorithm_Factory.cpp](../blob/master/src/gams/algorithms/Algorithm_Factory.cpp) 
-with the new include file and update [`create`](../blob/master/src/gams/algorithms/Algorithm_Factory.cpp#L83) with 
+command, so [BaseController.cpp::system_analyze](../blob/master/src/gams/controller/BaseController.cpp#L86) does 
+not need to be updated. We still need to update [AlgorithmFactory.cpp](../blob/master/src/gams/algorithms/AlgorithmFactory.cpp) 
+with the new include file and update [`create`](../blob/master/src/gams/algorithms/AlgorithmFactory.cpp#L83) with 
 the new coverage type. 
 
-[Algorithm_Factory.cpp](../blob/master/gams/algorithms/Algorithm_Factory.cpp#L61):61
+[AlgorithmFactory.cpp](../blob/master/gams/algorithms/AlgorithmFactory.cpp#L61):61
 ```
-#include "gams/algorithms/area_coverage/Perimeter_Patrol.h"
+#include "gams/algorithms/area_coverage/PerimeterPatrol.h"
 ```
 
-[Algorithm_Factory.cpp](../blob/master/src/gams/algorithms/Algorithm_Factory.cpp#L143):143-148]
+[AlgorithmFactory.cpp](../blob/master/src/gams/algorithms/AlgorithmFactory.cpp#L143):143-148]
 ```
   else if (type == "perimeter patrol" || type == "ppac")
   {
     if (knowledge_ && sensors_ && self_ && args.size () > 0)
-      result = new area_coverage::Perimeter_Patrol (args[0] /* search area id*/,
+      result = new area_coverage::PerimeterPatrol (args[0] /* search area id*/,
         knowledge_, platform_, sensors_, self_);
   }     
 ```
@@ -269,10 +269,10 @@ to start the simulation.
 .initial_x=10;
 .initial_y=10;
 
-device.0.command="cover";
-device.0.command.size=2;
-device.0.command.0="ppac";
-device.0.command.1="region.0";
+agent.0.command="cover";
+agent.0.command.size=2;
+agent.0.command.0="ppac";
+agent.0.command.1="region.0";
 ```
 
 [madara_init_0.mf](../blob/master/scripts/simulation/perimeter_patrol/madara_init_0.mf) is the command file for 
@@ -284,8 +284,8 @@ located here.
 # See Also
 
 For other planned path area coverage algorithms, see 
-[Snake_Area_Coverage.cpp](../blob/master/src/gams/algorithms/area_coverage/Snake_Area_Coverage.cpp). 
+[SnakeAreaCoverage.cpp](../blob/master/src/gams/algorithms/area_coverage/SnakeAreaCoverage.cpp). 
 For virtual sensor based coverages, see 
-[Local_Pheremone_Area_Coverage.cpp](../blob/master/src/gams/algorithms/area_coverage/Local_Pheremone_Area_Coverage.cpp) 
-or [Min_Time_Area_Coverage.cpp](../blob/master/src/gams/algorithms/area_coverage/Min_Time_Area_Coverage.cpp). 
+[LocalPheremoneAreaCoverage.cpp](../blob/master/src/gams/algorithms/area_coverage/LocalPheremoneAreaCoverage.cpp) 
+or [MinTimeAreaCoverage.cpp](../blob/master/src/gams/algorithms/area_coverage/MinTimeAreaCoverage.cpp). 
 For more information on simulations, see [[Simulation|Simulation]].
