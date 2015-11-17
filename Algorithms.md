@@ -6,10 +6,10 @@
 
 # Introduction
 
-Agents can be instructed to perform algorithms either alone or as part of a team. These are initialized using defined Madara variables read by the Controller. Algorithms are defined by a command and some variable number of parameters. Two basic types of algorithms will be discussed, Area Coverage and Formation. The command keys are all prefixed by "device.{.id}.", so for agent 1 the keys would be "device.1.command". 
+Agents can be instructed to perform algorithms either alone or as part of a team. These are initialized using defined Madara variables read by the Controller. Algorithms are defined by a command and some variable number of parameters. Two basic types of algorithms will be discussed, Area Coverage and Formation. The command keys are all prefixed by "agent.{.id}.", so for agent 1 the keys would be "agent.1.command". 
 
 During algorithm initialization, a set of algorithm status variables are created in the knowledge base. These are of 
-the form `device.{.id}.algorithm.<algorithm_name>`. `{.id}` is the id of the device running the algorithm. 
+the form `agent.{.id}.algorithm.<algorithm_name>`. `{.id}` is the id of the device running the algorithm. 
 `<algorithm_name>` is the algorithm that the device is executing. The `<algorithm_name>` is the all lower case version 
 of the name of each algorithm. The `<algorithm_name>` for area coverage algorithms is listed next to each algorithms 
 name and is a shortened form of the full algorithm. 
@@ -68,7 +68,7 @@ The follow algorithm has an agent follow another agent with a known position.
 | command.1 | delay |
 
 The follow algorithm is called with the "follow" command. It takes two arguments. The first is the 
-id of the target to follow. This is used to key on the `device.{target}.location` variable in the 
+id of the target to follow. This is used to key on the `agent.{target}.location` variable in the 
 knowledge base. The second argument is the delay. The agent will be *delay* timesteps behind the 
 target agent. 
 
@@ -98,7 +98,7 @@ The wait algorithm does nothing, but returns a FINISHED status after a period of
 
 # Formation Sync Algorithm
 
-The formation sync algorithm attempts to move a swarm or group formation using a synchronous model of computation. Basically, no swarm member will move out of current position until the formation itself is ready to move to the next location. Unlike most other algorithms, formation sync is meant to be used as a swarm.command or as a device.0.command that identifies a group of devices to use.
+The formation sync algorithm attempts to move a swarm or group formation using a synchronous model of computation. Basically, no swarm member will move out of current position until the formation itself is ready to move to the next location. Unlike most other algorithms, formation sync is meant to be used as a swarm.command or as a agent.0.command that identifies a group of devices to use.
 
 | Key       | Value  |
 |:---------:|:------:|
@@ -124,10 +124,10 @@ _Example group seekers in Knowledge Base_
 | Var                         | Value                   |
 |:---------------------------:|:-----------------------:|
 | group.seekers.members.size  | 4                       |
-| group.seekers.members.0     | device.0                |
-| group.seekers.members.1     | device.3                |
-| group.seekers.members.2     | device.2                |
-| group.seekers.members.3     | device.10               |
+| group.seekers.members.0     | agent.0                |
+| group.seekers.members.1     | agent.3                |
+| group.seekers.members.2     | agent.2                |
+| group.seekers.members.3     | agent.10               |
 
 A barrier is a logical boundary in the execution of a distributed program that prevents processes participating in the barrier from proceeding out of sync with the rest of the participants. A barrier is sort of like a referee at a race who prevents anyone from starting the race until everyone is at the starting line and ready to go.
 
