@@ -2,6 +2,10 @@
 
 Defense algorithms are a special set of algorithm implementations that try to protect or defend important areas or agents. In this wiki page, we'll highlight some of the defense algorithms provided in the GAMS repository.
 
+# Onion Defense
+
+This algorithm is under development. When we have an implementation available, we will outline its usage here.
+
 # Shield
 
 This algorithm is under review. When we have an implementation appropriate for groups, we will outline its usage here.
