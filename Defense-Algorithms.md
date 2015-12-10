@@ -8,7 +8,7 @@ This algorithm is under review. When we have an implementation appropriate for g
 
 # Zone Coverage
 
-Zone coverage is a core algorithm that can be invoked via the device.{*}.command, swarm.{*}.command and other invocation commands. Information on arguments necessary are provided below.
+Zone coverage is a core algorithm that can be invoked via the device.{.id}.command, swarm.command and other invocation commands. Information on arguments necessary are provided below.
 
 Arguments
 
@@ -44,7 +44,6 @@ group.attackers.size=1;
 group.attackers.0="agent.2";
 
 agent.4.command="zone coverage";
-agent.4.command.size=0;
 agent.4.command.formation="line";
 agent.4.command.assets="protected";
 agent.4.command.protectors="defender_2";
