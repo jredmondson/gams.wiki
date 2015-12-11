@@ -1,6 +1,4 @@
-# Prerequisites
-
-[[MADARA|madara]]
+Other algorithm guides: [[Area Coverage|Area-Coverage]] | [[Defense Algorithms|Defense-Algorithms]]
 
 ***
 
