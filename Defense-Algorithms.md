@@ -30,18 +30,18 @@ Buffer is the distance in meters that the protectors will try to keep between th
 
 Assets, enemies, and protectors specify group names. By default they point to "group.assets", "group.enemies", and "group.protectors", respectively. As with other algorithms like formation sync, you must define members in groups. Currently, for assets and enemies, only group sizes of 1 are supported. If a larger group is specified, on the first member will be used. An arbitrarily large number of protectors may be specified.
 
-The asset/enemies/protectors value provided as an argument is the name of a group that has already been defined in the knowledge base. To define a group, simply create a MADARA `String_Vector` container that points to a location in the knowledge base with the prefix "group." and the postfix "members". So, if you wanted to define a group called "defender_beta", then you would create a `String_Vector` that pointed to "group.defender_beta.members". You would then add the defender_beta members to the `String_Vector` and send this out to all of the devices that would need to participate in the formation (at the least). The group listing does not have to be in any kind of order, but the order the group listing is specified will determine the position of the device in the formation.
+The asset/enemies/protectors value provided as an argument is the name of a group that has already been defined in the knowledge base. To define a group, simply create a MADARA `String_Vector` container that points to a location in the knowledge base with the prefix "group." and the postfix ".members". So, if you wanted to define a group called "defender_beta", then you would create a `String_Vector` that pointed to "group.defender_beta.members". You would then add the defender_beta members to the `String_Vector` and send this out to all of the devices that would need to participate in the formation (at the least). The group listing does not have to be in any kind of order, but the order the group listing is specified will determine the position of the device in the formation.
 
 ```java
-group.protected.size=1;
-group.protected.0="agent.0";
-group.defender_2.size=4;
-group.defender_2.0="agent.1";
-group.defender_2.1="agent.3";
-group.defender_2.2="agent.4";
-group.defender_2.3="agent.5";
-group.attackers.size=1;
-group.attackers.0="agent.2";
+group.protected.members.size=1;
+group.protected.members.0="agent.0";
+group.defender_2.members.size=4;
+group.defender_2.members.0="agent.1";
+group.defender_2.members.1="agent.3";
+group.defender_2.members.2="agent.4";
+group.defender_2.members.3="agent.5";
+group.attackers.members.size=1;
+group.attackers.members.0="agent.2";
 
 agent.4.command="zone coverage";
 agent.4.command.size=0; // dummy for backwards compatibility
