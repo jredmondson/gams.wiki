@@ -22,11 +22,14 @@ The following are all optional arguments to the zone coverage command.
 |:----------:|:-----------:|:-----------:|:-----------:|:-----------------------------------------:|
 | assets     | string      | No. Default |   assets    | group name for asset agents               |
 | buffer     | double      | No. Default |    2.0      | Distance between members in meters        |
+| distance   | double      | No. Default |    0.5      | Where to position between asset & enemy   |
 | enemies    | string      | No. Default |  enemies    | group name for enemy agents               |
 | formation  | string      | No. Default |    line     | type of formation (line \| arc \| onion)  |
 | protectors | string      | No. Default | protectors  | group name for protector agents           |
 
 Buffer is the distance in meters that the protectors will try to keep between them. This is not a guaranteed separation, and no guarantee of collision avoidance is provided. No attempt is made to avoid collision with enemies, or the protected assets.
+
+The "distance" parameter specifies where the formation should center itself, based on where the asset and enemy is. 0.5, the default, is halfway. Values closer to 1 put the formation closer to the asset, while values closer to 0 put it closer to the enemy. 0 and 1 will center the formation directly on the enemy and asset respectively. Values outside that range are accepted, but will produce non-useful defenses (protectors won't be between the enemy and asset).
 
 Assets, enemies, and protectors specify group names. By default they point to "group.assets", "group.enemies", and "group.protectors", respectively. As with other algorithms like formation sync, you must define members in groups. Currently, for assets and enemies, only group sizes of 1 are supported. If a larger group is specified, on the first member will be used. An arbitrarily large number of protectors may be specified.
 
