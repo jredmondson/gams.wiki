@@ -61,7 +61,15 @@ then "`$term_prefix <cmd> $term_suffix`" is executed as a system command. If the
 empty string, then OS specific launch conditions are used. On Linux, this is a new xterm instance 
 with the "-hold" option. On Windows, this is a new command terminal with realtime precedence named 
 `Device<id>` with the id of the agent being simulated in the terminal. On Mac, a new Terminal 
-instance is launched. 
+instance is launched. Alternatively, the environment variables $GAMS_TERM_PREFIX and $GAMS_TERM_SUFFIX
+can be used to set `$term_prefix` and `$term_suffix` without changing [simulation.pm](https://github.com/jredmondson/gams/tree/master/scripts/simulation/simulation.pm). For example to override the OS Specific launch conditions and simply run the `gams_controller`
+in the background under linux for the `zone_coverage` simulation do the following:
+
+```
+export GAMS_TERM_PREFIX="sh -c"
+export GAMS_TERM_SUFFIX="&"
+./zone_coverage_simulation.pl
+```
 
 ***
 
