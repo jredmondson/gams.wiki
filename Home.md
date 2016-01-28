@@ -14,7 +14,7 @@ Library Documentation: [[Main Site|http://jredmondson.github.io/gams]] | [[C++|h
 ## Learning More
 
 Algorithms: [[General|Algorithms]] | [[Area Coverage|Area-Coverage]] | [[Formation ISR|Formation ISR]]  
-Variables: [[Device|Device-Variables]] | [[Areas|Defining-Areas]]  
+Variables: [[Agent|Agent-Variables]] | [[Areas|Defining-Areas]]  
 Coordinate Systems: [Overview](Coordinate-Systems)  
 Simulations: [Overview](Simulation)  
 Logging:  [[Debugging (C)|Debugging-(C)]] | [Quick Guide](Logging)
