@@ -4,7 +4,7 @@ Other algorithm guides: [[Area Coverage|Area-Coverage]] | [[Defense Algorithms|D
 
 # Introduction
 
-Agents can be instructed to perform algorithms either alone or as part of a team. These are initialized using defined Madara variables read by the Controller. Algorithms are defined by a command and some variable number of parameters. Two basic types of algorithms will be discussed, Area Coverage and Formation. The command keys are all prefixed by "agent.{.id}.", so for agent 1 the keys would be "agent.1.command". 
+Agents can be instructed to perform algorithms either alone or as part of a team. These are initialized using defined Madara variables read by the Controller. Algorithms are defined by a command and some variable number of parameters. Two basic types of algorithms will be discussed, Area Coverage and Formation. The command keys are all prefixed by "agent.{.id}.", so for agent 1 the keys would be "agent.1.algorithm". 
 
 During algorithm initialization, a set of algorithm status variables are created in the knowledge base. These are of 
 the form `agent.{.id}.algorithm.<algorithm_name>`. `{.id}` is the id of the device running the algorithm. 
@@ -24,13 +24,13 @@ Area Coverage algorithms instruct a group of drones to surveil a region or searc
 
 The formation algorithm allows any static formation to be defined and used by a group of agents. 
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "formation" |
-| command.0 | lead agent id |
-| command.1 | offset |
-| command.2 | destination |
-| command.3 | member list |
+| Key                        | Value         |
+|:--------------------------:|:-------------:|
+| algorithm                  | "formation"   |
+| algorithm.args.head        | lead agent id |
+| algorithm.args.offset      | offset        |
+| algorithm.args.destination | destination   |
+| algorithm.args.group       | group name    |
 
 The formation algorithm is initialized by the "formation" command and requires four arguments. The 
 first argument is the id of the "lead" agent of the formation. This agent is the common reference 
@@ -59,11 +59,11 @@ example, if agents 4, 2, 6, 3, and 8 are involved in the formation, then the par
 
 The follow algorithm has an agent follow another agent with a known position. 
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "follow" |
-| command.0 | target id |
-| command.1 | delay |
+| Key                   | Value     |
+|:---------------------:|:---------:|
+| algorithm             | "follow"  |
+| algorithm.args.target | target id |
+| algorithm.args.delay  | delay     |
 
 The follow algorithm is called with the "follow" command. It takes two arguments. The first is the 
 id of the target to follow. This is used to key on the `agent.{target}.location` variable in the 
