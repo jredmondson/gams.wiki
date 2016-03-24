@@ -9,8 +9,8 @@ with `.id` of 1.
 
 # Common Characteristics
 
-Each algorithm is initiated with a different command (`agent.{.id}.command`). The area to cover is 
-specified in argument 0 (`agent.{.id}.command.0="region.0"`). Either a region or a search area can be 
+Each algorithm is initiated with a different algorithm (`agent.{.id}.algorithm`). The area to cover is 
+specified in args member area (`agent.{.id}.algorithm.args.area="region.0"`). Either a region or a search area can be 
 used to specify the location to cover. If an algorithm expects a region but gets a search area, 
 then the convex hull of the search area will be used. If an algorithm expects a search area but 
 gets a region, then a search area consisting of the single search area will be used. 
@@ -53,37 +53,37 @@ from some probability distribution. Upon reaching the waypoint, the next waypoin
 
 ## Uniform Random Area Coverage (urac)
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "urac" |
-| command.0 | region to cover |
+| Key                 | Value           |
+|:-------------------:|:---------------:|
+| algorithm           | "urac"          |
+| algorithm.args.area | region to cover |
 
 This is the simplest of the area coverages. It selects the next waypoint from a uniform random 
 distribution over the region. 
 
 ## Uniform Random Edge Coverage (urec)
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "urec" |
-| command.0 | region to cover |
+| Key                 | Value           |
+|:-------------------:|:---------------:|
+| algorithm           | "urec"          |
+| algorithm.args.area | region to cover |
 
 An edge of the convex polygon is selected using a uniform random distribution. The next waypoint is 
 then selected also using a uniform random distribution over the selected edge. 
 
 ## Priority Weighted Random Area Coverage (pwrac)
 
-| Key       | Value   |
-|:---------:|:-------:|
-| command   | "pwrac" |
-| command.0 | search area to cover |
+| Key                 | Value                |
+|:-------------------:|:--------------------:|
+| algorithm           | "pwrac"              |
+| algorithm.args.area | search area to cover |
 
 The next waypoint is selected as a function of the area of the region and the priority of the 
 region. For example, given regions A and B of equal area with `A.priority=10` and `B.priority=5`, a 
 point in region A will be selected twice as often. Given regions C and D with `C.area=1`, 
 `C.priority=1`, `D.area=5`, and `D.priority=5`, there will be on average 25 selections of a point 
 in region D for every selection in region C. This algorithm reduces to Uniform Random Area Coverage 
-if a region is used for `command.0`.
+if a region is used for `algorithm.args.0`.
 
 ***
 
@@ -94,10 +94,10 @@ executing any actions.
 
 ## Snake Area Coverage (sac)
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "snake" or "sac" |
-| command.0 | region to cover |
+| Key                 | Value            |
+|:-------------------:|:----------------:|
+| algorithm           | "snake" or "sac" |
+| algorithm.args.area | region to cover  |
 
 Parallel lines are traveled over the entire area. The longest edge is selected as the first 
 traversal points and then offset parallel lines are traversed until the area is covered (also known 
@@ -106,23 +106,23 @@ covered area and no points are covered twice. This is also known as a lawnmower 
 
 ## Perimeter Patrol (ppac)
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "perimeter patrol" or "ppac" |
-| command.0 | region to patrol |
+| Key                 | Value                        |
+|:-------------------:|:----------------------------:|
+| algorithm           | "perimeter patrol" or "ppac" |
+| algorithm.args.area | region to patrol             |
 
 Agents travel to the closest vertex of the region. They then move along the edges from vertex to 
 vertex *ad infinitum*.
 
 ## Waypoints Coverage (waypoints)
 
-| Key         | Value  |
-|:-----------:|:------:|
-| command     | "waypoints" |
-| command.0   | first location |
-| command.1   | second location |
-| ...         | ... |
-| command.*n* | last location |
+| Key                | Value           |
+|:------------------:|:---------------:|
+| algorithm          | "waypoints"     |
+| algorithm.args.0   | first location  |
+| algorithm.args.1   | second location |
+| ...                | ...             |
+| algorithm.args.*n* | last location   |
 
 Agents travel from location to location in the specified order. This reduces to perimeter patrol 
 when the locations are the ordered vertices of a region. The difference is this will only go 
@@ -141,10 +141,10 @@ Sensor coverages use some sensor (either physical or virtual) to determine the n
 
 ## Local Pheremone Coverage (lpac)
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "local pheremone" |
-| command.0 | region to cover |
+| Key                 | Value             |
+|:-------------------:|:-----------------:|
+| algorithm           | "local pheremone" |
+| algorithm.args.area | region to cover   |
 
 Each discretized cell in the area is initialized to have no pheremone in each discretized cell. At 
 each time step, the agent selects the neighboring cell (using 8-way connectivity) with the lowest 
@@ -167,8 +167,8 @@ move (next_position)
 
 | Key       | Value  |
 |:---------:|:------:|
-| command   | "min time" or "mtac" |
-| command.0 | region to cover |
+| algorithm           | "min time" or "mtac" |
+| algorithm.args.area | region to cover      |
 
 Each discretized cell in the area is initialized to 0. At each time step, the drone increments the 
 utility for every cell in its local knowledge base, finds the cell that gives the highest utility 
@@ -194,10 +194,10 @@ foreach cell i in path (cur, next_position):
 
 ## Prioritized Min Time Coverage (pmtac)
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "prioritized min time" or "pmtac" |
-| command.0 | search area to cover |
+| Key                 | Value                             |
+|:-------------------:|:---------------------------------:|
+| algorithm           | "prioritized min time" or "pmtac" |
+| algorithm.args.area | search area to cover              |
 
 Each discretized cell in the area is initialized to 0. At each time step, the drone increments the 
 utility for every cell in its local knowledge base, finds the cell that gives the highest utility 
@@ -230,31 +230,31 @@ foreach cell i in path (cur, next_position):
 
 The formation coverage algorithm has agents perform area coverage in a formation. 
 
-| Key           | Value  |
-|:-------------:|:------:|
-| command       | "formation coverage" |
-| command.0     | lead agent |
-| command.1     | offset |
-| command.2     | members |
-| command.3     | modifier |
-| command.4     | coverage |
-| command.5-*n* | coverage args |
+| Key                          | Value                |
+|:----------------------------:|:--------------------:|
+| algorithm                    | "formation coverage" |
+| algorithm.args.head          | lead agent           |
+| algorithm.args.offset        | offset               |
+| algorithm.args.group         | group name           |
+| algorithm.args.modifier      | modifier             |
+| algorithm.args.coverage      | coverage             |
+| algorithm.args.coverage.args | coverage args        |
 
 The first four arguments are identical to those used in the formation algorithm. The first arg is 
-the id of the agent that will act as the leader in the formation. The second argument is the agent's offset from the lead agent. The third argument is the member 
-list (e.g. `4,3,5,6,2` specifies that four agents will take part in this algorithm and they are 
-agents 3, 5, 6, and 2). If the modifier argument is "rotation", then the agents will rotate around 
+the id (e.g., agent.0) of the agent that will act as the leader in the formation. The second argument is the agent's offset from the lead agent. The third argument is the 
+group name (e.g. `group.group1`), which specifies that members of group1 will take part in this algorithm and they are
+in the fixed list or transient group. If the modifier argument is "rotation", then the agents will rotate around 
 the lead agent. The rest of the arguments initialize the coverage that will be performed. 
 
 The table below shows how to setup a formation coverage for uniform random edge coverage in 
 "region.5" led by agent 2 with agents 1, 3, and 5 participating. 
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "formation coverage" |
-| command.0 | "2" |
-| command.1 | "0,0,0" // this will be different for every agent |
-| command.2 | "4,2,1,3,5" |
-| command.3 | "default" |
-| command.4 | "urec" |
-| command.5 | "region.5" |
+| Key                               | Value                                             |
+|:---------------------------------:|:-------------------------------------------------:|
+| algorithm                         | "formation coverage"                              |
+| algorithm.args.head               | "agent.2"                                         |
+| algorithm.args.offset             | "0,0,0" // this will be different for every agent |
+| algorithm.args.group              | "group.formation"                                 |
+| algorithm.args.modifier           | "default"                                         |
+| algorithm.args.coverage           | "urec"                                            |
+| algorithm.args.coverage.args.area | "region.5"                                        |
