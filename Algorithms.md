@@ -4,7 +4,7 @@ Other algorithm guides: [[Area Coverage|Area-Coverage]] | [[Defense Algorithms|D
 
 # Introduction
 
-Agents can be instructed to perform algorithms either alone or as part of a team. These are initialized using defined Madara variables read by the Controller. Algorithms are defined by a command and some variable number of parameters. Two basic types of algorithms will be discussed, Area Coverage and Formation. The command keys are all prefixed by "agent.{.id}.", so for agent 1 the keys would be "agent.1.algorithm". 
+Agents can be instructed to perform algorithms either alone or as part of a team. These are initialized using defined Madara variables read by the Controller. Algorithms are defined by an algorithm and some variable number of parameters. Two basic types of algorithms will be discussed, Area Coverage and Formation. The algorithm keys are all prefixed by "agent.{.id}.", so for agent 1 the keys would be "agent.1.algorithm". 
 
 During algorithm initialization, a set of algorithm status variables are created in the knowledge base. These are of 
 the form `agent.{.id}.algorithm.<algorithm_name>`. `{.id}` is the id of the device running the algorithm. 
@@ -32,7 +32,7 @@ The formation algorithm allows any static formation to be defined and used by a 
 | algorithm.args.destination | destination   |
 | algorithm.args.group       | group name    |
 
-The formation algorithm is initialized by the "formation" command and requires four arguments. The 
+The formation algorithm is initialized by the "formation" algorithm and requires four arguments. The 
 first argument is the id of the "lead" agent of the formation. This agent is the common reference 
 point for the next argument. 
 
@@ -65,7 +65,7 @@ The follow algorithm has an agent follow another agent with a known position.
 | algorithm.args.target | target id |
 | algorithm.args.delay  | delay     |
 
-The follow algorithm is called with the "follow" command. It takes two arguments. The first is the 
+The follow algorithm is called with the "follow" algorithm. It takes two arguments. The first is the 
 id of the target to follow. This is used to key on the `agent.{target}.location` variable in the 
 knowledge base. The second argument is the delay. The agent will be *delay* timesteps behind the 
 target agent. 
@@ -76,10 +76,10 @@ target agent.
 
 The move algorithm has an agent move to a new location.
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "move" |
-| command.0 | location |
+| Key                     | Value    |
+|:-----------------------:|:--------:|
+| algorithm               | "move"   |
+| algorithm.args.location | location |
 
 ***
 
@@ -87,22 +87,22 @@ The move algorithm has an agent move to a new location.
 
 The wait algorithm does nothing, but returns a FINISHED status after a period of time has passed. 
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "wait" |
-| command.0 | time in seconds |
+| Key                 | Value           |
+|:-------------------:|:---------------:|
+| algorithm           | "wait"          |
+| algorithm.args.time | time in seconds |
 
 ***
 
 # Formation Sync Algorithm
 
-The formation sync algorithm attempts to move a swarm or group formation using a synchronous model of computation. Basically, no swarm member will move out of current position until the formation itself is ready to move to the next location. Unlike most other algorithms, formation sync is meant to be used as a swarm.command or as a agent.0.command that identifies a group of devices to use.
+The formation sync algorithm attempts to move a swarm or group formation using a synchronous model of computation. Basically, no swarm member will move out of current position until the formation itself is ready to move to the next location. Unlike most other algorithms, formation sync is meant to be used as a swarm.algorithm or as a agent.0.algorithm that identifies a group of devices to use.
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "formation sync" |
+| Key         | Value            |
+|:-----------:|:----------------:|
+| algorithm   | "formation sync" |
 
-The arguments to Formation Sync are done in pairs in the argument listing and any order of pairings is allowed, so long as the pairs are not broken up. 
+The arguments to Formation Sync are specified using the "algorithm.args" prefix.
 
 | Arg n     | Value n + 1 |  Required   |  Default    | Description                         |
 |:---------:|:-----------:|:-----------:|:-----------:|:-----------------------------------:|
@@ -129,53 +129,37 @@ _Example group seekers in Knowledge Base_
 
 A barrier is a logical boundary in the execution of a distributed program that prevents processes participating in the barrier from proceeding out of sync with the rest of the participants. A barrier is sort of like a referee at a race who prevents anyone from starting the race until everyone is at the starting line and ready to go.
 
-The barrier argument is a unique location in the knowledge base that will be used for the Formation Sync algorithm. It should be unique per command that you issue. By default, this points to `barrier.formation_sync` in the `Knowledge_Base`. However, if you issue another command before resetting all knowledge bases, you should set barrier on subsequent runs to a different location (e.g., `barrier.formation_sync.2`, `barrier.formation_sync.3`).
+The barrier argument is a unique location in the knowledge base that will be used for the Formation Sync algorithm. It should be unique per algorithm that you issue. By default, this points to `barrier.formation_sync` in the `Knowledge_Base`. However, if you issue another algorithm before resetting all knowledge bases, you should set barrier on subsequent runs to a different location (e.g., `barrier.formation_sync.2`, `barrier.formation_sync.3`).
 
 ***
 
-# Executive Algorithm
+# Executive Algorithm (being redone)
 
 The Executive algorithm is a queue of other algorithms to run. 
 
-| Key       | Value  |
-|:---------:|:------:|
-| command   | "executive" |
-| command.0 | algorithm 0 |
-| command.1 | args for algorithm 0 |
-| ...       | ... |
-| command.*2n - 2* | algorithm *n* |
-| command.*2n - 1* | args for algorithm *n* |
+| Key                             | Value                |
+|:-------------------------------:|:--------------------:|
+| algorithm                       | "executive"          |
+| algorithm.args.algorithm.0      | algorithm 0          |
+| algorithm.args.algorithm.0.args | args for algorithm 0 |
+| ...                             | ...                  |
+| algorithm.args.algorithm.N      | algorithm N          |
+| algorithm.args.algorithm.N.args | args for algorithm N |
 
-The Executive algorithm is a way to set a series of commands for an agent to execute. This can be 
+The Executive algorithm is a way to set a series of algorithms for an agent to execute. This can be 
 useful if agents need to travel outside of network communications range and a single algorithm will 
 not accomplish all the work that the agent needs to do while disconnected. Below is an example. 
 
-| Key       | Value |
-|:---------:|:------:|
-| command   | "executive" |
-| command.0 | "move" |
-| command.1 | "move_args_0" |
-| command.2 | "wait" |
-| command.3 | "wait_args" |
-| command.4 | "urec" |
-| command.5 | "urec_args_0" |
-| command.6 | "wait" |
-| command.7 | "wait_args" |
-| command.8 | "move" |
-| command.9 | "move_args_1" |
-
-The even numbered command args (0,2,4,...) are the algorithms to run while the odd numbered command 
-args (1,3,5,...) are the arguments to those algorithms. In this case "move_args_0", "wait_args", 
-"urec_args_0", and "move_args_1" need to be populated. 
-
-| Key           | Value |
-|:-------------:|:------:|
-| move_args_0.0 | "5" |
-| move_args_0.1 | "5" |
-| wait_args.0   | "10" |
-| urec_args_0.0 | "region.0" |
-| move_args_1.0 | "0" |
-| move_args_1.1 | "0" |
-
-These values will have the agent move to location (5,5), wait 10 seconds, perform a Uniform Random 
-Edge Coverage over region.0, wait 10 seconds, and then move to location (0,0).
+| Key                             | Value         |
+|:-------------------------------:|:-------------:|
+| algorithm                       | "executive"   |
+| algorithm.args.algorithm.0      | "move"        |
+| algorithm.args.algorithm.0.args | "move_args_0" |
+| algorithm.args.algorithm.1      | "wait"        |
+| algorithm.args.algorithm.1.args | "wait_args"   |
+| algorithm.args.algorithm.2      | "urec"        |
+| algorithm.args.algorithm.2.args | "urec_args_0" |
+| algorithm.args.algorithm.3      | "wait"        |
+| algorithm.args.algorithm.3.args | "wait_args"   |
+| algorithm.args.algorithm.4      | "move"        |
+| algorithm.args.algorithm.4.args | "move_args_1" |
