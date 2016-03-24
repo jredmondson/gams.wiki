@@ -2,26 +2,26 @@
 
 ## Introduction
 
-To aid platform and algorithm developers with agent-specific knowledge tracking, GAMS provides interfaces to track common agent/agent variables like battery, location in a 3D coordinate plane, commands, and movement vector information. In this wiki page, we cover the agent-specific variables, what they are meant to track and where to find them in the Knowledge Base, a platform or an algorithm.
+To aid platform and algorithm developers with agent-specific knowledge tracking, GAMS provides interfaces to track common agent/agent variables like battery, location in a 3D coordinate plane, algorithms, and movement vector information. In this wiki page, we cover the agent-specific variables, what they are meant to track and where to find them in the Knowledge Base, a platform or an algorithm.
 
 ***
 
-## Command Variables (Algorithms)
+## algorithm Variables (Algorithms)
 
-Algorithms in GAMS can be instantiated in one of two ways: 1) by directly initializing an algorithm in a program or 2) changing MADARA variables from a remote application over a network. The first option is the most likely for custom algorithms and platforms. However, the second option, via command variables on the agent, is a very effective and versatile option for starting GAMS provided algorithms.
+Algorithms in GAMS can be instantiated in one of two ways: 1) by directly initializing an algorithm in a program or 2) changing MADARA variables from a remote application over a network. The first option is the most likely for custom algorithms and platforms. However, the second option, via algorithm variables on the agent, is a very effective and versatile option for starting GAMS provided algorithms.
 
-There are two components to command variables: 1) the command and 2) the arguments to the command. In GAMS, this message to a agent is done via variables in the Knowledge Base prefixed by `agent.{.id}.command`. The command itself is `agent.{.id}.command`. The number of arguments to this command is specified in `agent.{.id}.command.size`, and the arguments to the command are specified in `agent.{.id}.command.0` -> `agent.{.id}.command.{agent.{.id}.command.size-1}`.
+There are two components to algorithm variables: 1) the algorithm and 2) the arguments to the algorithm. In GAMS, this message to a agent is done via variables in the Knowledge Base prefixed by `agent.{.id}.algorithm`. The algorithm itself is `agent.{.id}.algorithm`. The number of arguments to this algorithm is specified in `agent.{.id}.algorithm.args.size`, and the arguments to the algorithm are specified in `agent.{.id}.algorithm.args.0` -> `agent.{.id}.algorithm.args.{agent.{.id}.algorithm.args.size-1}`.
 
 
-**Example of Setting Command Variables via Command Line Using Multicast**
+**Example of Setting algorithm Variables via algorithm Line Using Multicast**
 
 ```java
-%MADARA_ROOT%\bin\karl -m 239.255.0.1:4150 "agent.1.command='cover';agent.1.command.size=2;agent.1.command.0='urac';agent.1.command.1='region.0'"
+%MADARA_ROOT%\bin\karl -m 239.255.0.1:4150 "agent.1.algorithm='cover';agent.1.algorithm.args.0='urac';agent.1.algorithm.args.1='region.0'"
 ```
 
 The above assumes region.0 has been set. See [[Regions|Regions]] wiki for more information on defining regions.
 
-**C++ Example of Setting Command Variables Remotely Using Multicast**
+**C++ Example of Setting algorithm Variables Remotely Using Multicast**
 ```java
 // include relevant GAMS and MADARA headers
 #include "gams/controllers/BaseController.h"
@@ -44,18 +44,15 @@ int main (int argc, char ** argv)
   // create knowledge base and a control loop
   engine::KnowledgeBase knowledge ("", settings);
 
-  // send a command for random area coverage to agent 1
+  // send a algorithm for random area coverage to agent 1
   knowledge.evaluate (
 
-    // the algorithm command is specified via .command
-    "agent.1.command='cover';"
-
-    // the number of arguments to the command is specified via .size
-    "agent.1.command.size=2;"
+    // the algorithm algorithm is specified via .algorithm
+    "agent.1.algorithm='cover';"
 
     // coverage requires a type of coverage and the region to cover
-    "agent.1.command.0='urac';"
-    "agent.1.command.1='region.0';"
+    "agent.1.algorithm.args.0='urac';"
+    "agent.1.algorithm.args.1='region.0';"
 
     // define region.0
 "
@@ -91,13 +88,13 @@ The above assumes region.0 has been set. See [[Regions|Regions]] wiki for more i
 4. The source of the current movement is stored in `agent.{.id}.source` as an array of 3 doubles [x, y, z]  
 5. The destination of the current movement is stored in `agent.{.id}.dest` as an array of 3 doubles [x, y, z]  
 6. A mobility flag for the agent is stored in `agent.{.id}.mobile`. If non-zero, the agent is capable of moving. If zero, the agent is incapable of moving.  
-7. A business flag for the agent is stored in `agent.{.id}.busy`. If non-zero, the agent is busy and not accepting new commands.  
+7. A business flag for the agent is stored in `agent.{.id}.busy`. If non-zero, the agent is busy and not accepting new algorithms.  
 
 ***
 
 ## Feedback Variables
 
-Several variables within `agent.{.id}` are special and are mini-commands for managing what the agent does. The following table details the feedback variables for changing specific agent characteristics at runtime (i.e., after they are running).
+Several variables within `agent.{.id}` are special and are mini-algorithms for managing what the agent does. The following table details the feedback variables for changing specific agent characteristics at runtime (i.e., after they are running).
 
 
 | Key       | Value  |
