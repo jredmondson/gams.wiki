@@ -72,14 +72,44 @@ target agent.
 
 ***
 
-# Move Algorithm
+# KaRL Algorithm
 
-The move algorithm has an agent move to a new location.
+The KaRL algorithm evaluates or waits on MADARA knowledge base information. This algorithm can be
+useful for initializing knowledge for other algorithms and can also be useful for passive monitoring
+on other agents who are waiting for conditions to be true or false before starting their own mission.
 
 | Key                     | Value    |
 |:-----------------------:|:--------:|
-| algorithm               | "move"   |
-| algorithm.args.location | location |
+| algorithm               | "karl" |
+| algorithm.args.logic | the KaRL logic to evaluate |
+| algorithm.args.store_result | store result of evaluation into another variable |
+| algorithm.args.wait_time | time to wait for evaluation to be non-true |
+
+`logic` is stated in KaRL, a real-time scripting language made available in MADARA (http://madara.sourceforge.net/).
+`store_result` is a convenience argument to allow for wrapping the logic in another variable assignment. For instance,
+if `store_result` is "result" and `logic` is set to `40 * 25` then this would be the equivalent of making a logic of
+`result = 40 * 25`. `Wait_time` is the time, in seconds, that the algorithm should wait and re-execute until the result
+of the logic evaluation is non-zero. If the logic will never be non-zero, then the logic will be evaluated for the
+full `wait_time`. A negative wait_time indicates the algorithm should wait forever for the logic to evaluate non-zero.
+
+***
+
+# Move Algorithm
+
+The move algorithm has an agent move to a series of locations. This is like Waypoint coverage but
+without any attempt to track coverage information. Additionally, Move can specify repeat to indicate
+repetition of the locations sequence.
+
+| Key                     | Value    |
+|:-----------------------:|:--------:|
+| algorithm               | "waypoints" or "move" |
+| algorithm.args.repeat | number of times to repeat locations sequence |
+| algorithm.args.locations.size | number of locations |
+| algorithm.args.locations.0 | first location to visit |
+| algorithm.args.locations.N | Nth location to visit |
+
+repeat of 0 or 1 is always 1 sequence. 2+ will be 2 or more repetitions. A negative value for repeat
+means to repeat forever or until the user changes the algorithm.
 
 ***
 
@@ -133,33 +163,64 @@ The barrier argument is a unique location in the knowledge base that will be use
 
 ***
 
-# Executive Algorithm (being redone)
+# Executor Algorithm
 
-The Executive algorithm is a queue of other algorithms to run. 
+The Executor algorithm executes a list of other algorithms in sequence. The Executor features several quality-of-service parameters that augment how these algorithms are executed.
 
-| Key                             | Value                |
-|:-------------------------------:|:--------------------:|
-| algorithm                       | "executive"          |
-| algorithm.args.algorithm.0      | algorithm 0          |
-| algorithm.args.algorithm.0.args | args for algorithm 0 |
-| ...                             | ...                  |
-| algorithm.args.algorithm.N      | algorithm N          |
-| algorithm.args.algorithm.N.args | args for algorithm N |
+The repeat parameter specifies how many times the sequence should be executed. Zero is the default but this has the same effect as specifying 1. A negative repeat tells the Executor algorithm to loop forever or until a new algorithm replaces the Executor.
 
-The Executive algorithm is a way to set a series of algorithms for an agent to execute. This can be 
-useful if agents need to travel outside of network communications range and a single algorithm will 
-not accomplish all the work that the agent needs to do while disconnected. Below is an example. 
+The max_time parameter can be specified per algorithm to dictate the maximum allowable time for an algorithm to execute. Units of max_time are in seconds, but it is considered a double so fractional seconds (e.g. 2.5) are perfectly acceptable.
 
-| Key                             | Value         |
-|:-------------------------------:|:-------------:|
-| algorithm                       | "executive"   |
-| algorithm.args.algorithm.0      | "move"        |
-| algorithm.args.algorithm.0.args | "move_args_0" |
-| algorithm.args.algorithm.1      | "wait"        |
-| algorithm.args.algorithm.1.args | "wait_args"   |
-| algorithm.args.algorithm.2      | "urec"        |
-| algorithm.args.algorithm.2.args | "urec_args_0" |
-| algorithm.args.algorithm.3      | "wait"        |
-| algorithm.args.algorithm.3.args | "wait_args"   |
-| algorithm.args.algorithm.4      | "move"        |
-| algorithm.args.algorithm.4.args | "move_args_1" |
+Another qos parameter is precondition. Precondition specifies that the algorithm should not be launched until an indicated MADARA KaRL conditional evaluates to true (non-zero).
+
+To use Executor, determine the number of algorithms you plan to sequence and set the algorithm.args.size field appropriately. Then, new algorithms are specified via an index and `.algorithm`. See the example below which waits on a KaRL expression for longer than the Executor is willing to let it run. This showcases all of the major qos properties used in a sequence of 3 algorithms.
+
+```
+// main algorithm is the Executor algorithm
+agent.0.algorithm="executor";
+
+// there will be three algorithms
+agent.0.algorithm.args.size = 3;
+
+// Executor should execute the sequence twice
+agent.0.algorithm.args.repeat = 2;
+
+/**
+ * algorithm zero is KaRL with a logic of "count = 0" and then always return zero.
+ * KaRL will try to wait for 120s but the Executor will stop it at 15s
+ **/
+agent.0.algorithm.args.0.algorithm = "karl";
+agent.0.algorithm.args.0.algorithm.args.logic = "count = 0 ;> 0";
+agent.0.algorithm.args.0.algorithm.args.wait = 120.0;
+agent.0.algorithm.args.0.algorithm.max_time = 15.0;
+
+/**
+ * algorithm one is KaRL with a logic of "++count" called every execute.
+ * KaRL will try to wait for 120s but the Executor will stop it at 60s.
+ * Depending on the controller hertz rate, the count could be 60 at 1hz
+ * or 120 at 2hz, etc.
+ **/
+agent.0.algorithm.args.1.algorithm = "karl";
+agent.0.algorithm.args.1.algorithm.args.logic = "++count ;> 0";
+agent.0.algorithm.args.1.algorithm.args.wait = 120.0;
+agent.0.algorithm.args.1.algorithm.max_time = 60.0;
+
+
+/**
+ * algorithm two is KaRL with a logic of "++count" called every execute.
+ * KaRL will try to wait for 120s but the Executor will stop it at 15s.
+ * The algorithm has a somewhat arbitrary precondition of count being
+ * greater than 15. Algorithm 2 would block indefinitely or until you
+ * change count to 16+ via another agent if algorithm 1 had not set
+ * count appropriately. This is useful when you want to execute a sequence
+ * up to a point and then have everything wait for a human user or other
+ * agents to be ready.
+ **/
+agent.0.algorithm.args.2.precond = "count > 15";
+agent.0.algorithm.args.2.algorithm = "karl";
+agent.0.algorithm.args.2.algorithm.args.logic = "++count ;> 0";
+agent.0.algorithm.args.2.algorithm.args.wait = 120.0;
+agent.0.algorithm.args.2.algorithm.max_time = 15.0;
+
+```
+
