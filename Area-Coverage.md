@@ -118,7 +118,7 @@ vertex *ad infinitum*.
 
 | Key                | Value           |
 |:------------------:|:---------------:|
-| algorithm          | "waypoints"     |
+| algorithm          | "waypoints coverage"     |
 | algorithm.args.0   | first location  |
 | algorithm.args.1   | second location |
 | ...                | ...             |
