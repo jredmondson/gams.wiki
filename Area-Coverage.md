@@ -108,7 +108,7 @@ covered area and no points are covered twice. This is also known as a lawnmower 
 
 | Key                 | Value                        |
 |:-------------------:|:----------------------------:|
-| algorithm           | "perimeter patrol" or "ppac" |
+| algorithm           | "perimeter patrol coverage" or "ppac" |
 | algorithm.args.area | region to patrol             |
 
 Agents travel to the closest vertex of the region. They then move along the edges from vertex to 
