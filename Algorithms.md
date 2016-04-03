@@ -113,6 +113,19 @@ means to repeat forever or until the user changes the algorithm.
 
 ***
 
+# Perimeter Patrol (pp)
+
+| Key                 | Value                        |
+|:-------------------:|:----------------------------:|
+| algorithm           | "patrol" or "ppac" |
+| algorithm.args.area | region to patrol             |
+| algorithm.args.time | maximum time in seconds to patrol (negative is infinite time) |
+| algorithm.args.counter | if set, patrols counter clockwise |
+
+Each agent creates a convex hull around a region or search area composed of one or more regions. The agent chooses the closest vertex in the convex hull and then moves around the area in either a clockwise or counterclockwise manner. Time can be set to a number of seconds to spend patrolling the region. A negative value for time means the agent will patrol forever or until its algorithm is changed by a user.
+
+***
+
 # Wait Algorithm
 
 The wait algorithm does nothing, but returns a FINISHED status after a period of time has passed. 
