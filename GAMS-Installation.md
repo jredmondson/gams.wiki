@@ -126,6 +126,8 @@ For example, to build the android libraries and strip the binaries, execute `./s
 
 # Linux Build Scripts
 
+Do the following to download the GAMS repo.
+
 ```bash
 export GAMS_ROOT=<wherever you want GAMS to go>
 git clone -b master --single-branch https://github.com/jredmondson/gams $GAMS_ROOT
@@ -135,17 +137,17 @@ After you've downloaded GAMS via the above, you have a lot of choices. You can r
 
 Build C++ with Tests
 ```bash
-$GAMS_ROOT/scripts/linux/base_build.sh ace madara vrep tests
+$GAMS_ROOT/scripts/linux/base_build.sh prereqs ace madara vrep tests
 ```
 
 Build C++ with Tests and Java support
 ```bash
-$GAMS_ROOT/scripts/linux/base_build.sh ace madara vrep tests java
+$GAMS_ROOT/scripts/linux/base_build.sh prereqs ace madara vrep tests java
 ```
 
 Build C++ with Tests and Android support
 ```bash
-$GAMS_ROOT/scripts/linux/base_build.sh ace madara vrep tests android
+$GAMS_ROOT/scripts/linux/base_build.sh prereqs ace madara vrep tests android
 ```
 
 NOTES: By default, the `base_build.sh` script will download ACE, GAMS, MADARA, and VREP to the directory you are calling `base_build.sh` from. If you want it to rebuild pre-existing installations, then you need to set ACE_ROOT, GAMS_ROOT, MADARA_ROOT, and VREP_ROOT to other locations on your harddrive.
