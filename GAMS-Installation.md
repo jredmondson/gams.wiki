@@ -11,6 +11,7 @@ We do not currently have an automated build system for GAMS packaging, but we do
 # Contents
 
 [Linux](#linux)
+[Linux Build Scripts](#linux-build-scripts)
 
 [Mac OS X](#mac-os-x)
 
@@ -119,6 +120,32 @@ For VREP help, please [[Simulation|Simulation]]. Pay especial focus to the Setup
 `base_build.sh` can be called directly to compile GAMS. The available options are `tests`, `vrep`, `ros`, `java`, `android`, and `strip`. The `tests` option compiles the test executables. The `vrep` option adds support for VREP. The `ros` option adds the ROS platforms to the library. The `java` option additionally compiles the JAR for using GAMS in Java. The `android` option uses the cross-compiler specified in `$LOCAL_CROSS_PREFIX` to compile GAMS for Android. The `strip` option uses the strip utility to strip the debugging symbols from the libraries. This reduces the total size of the libraries from about 60 MB to about 4 MB.
 
 For example, to build the android libraries and strip the binaries, execute `./scripts/linux/build_android.sh strip`. This is equivalent to `./scripts/linux/base_build.sh android strip` or `./scripts/linux/base_build.sh strip android`.
+
+***
+
+# Linux Build Scripts
+
+```bash
+export GAMS_ROOT=<wherever you want GAMS to go>
+git clone -b master --single-branch https://github.com/jredmondson/gams $GAMS_ROOT
+```
+
+After you've downloaded GAMS via the above, you have a lot of choices. You can run any of the following scripts at any time. If you have already built GAMS once, calling these again will upgrade from repository to latest version. Note that when upgrading, you can choose which upgrades you want to do. For instance, if you want to only upgrade GAMS, you can call `base_build.sh` with no options. However, tests will be required to build GAMS and MADARA tests.
+
+Build C++ with Tests
+```bash
+$GAMS_ROOT/scripts/linux/base_build.sh ace madara vrep tests
+```
+
+Build C++ with Tests and Java support
+```bash
+$GAMS_ROOT/scripts/linux/base_build.sh ace madara vrep tests java
+```
+
+Build C++ with Tests and Android support
+```bash
+$GAMS_ROOT/scripts/linux/base_build.sh ace madara vrep tests android
+```
 
 ***
 
