@@ -6,6 +6,58 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Alg
 
 GAMS provides an extensible platforms infrastructure for encoding robotics platforms, simulated agents, or software agents. The platforms interface is reasonably expressive, though the more extensible aspects are centered around movement rather than grabbing with arms, kicking, etc. In this wiki, we take a look at how to extend the [BasePlatform](http://jredmondson.github.io/gams/docs/cpp/d0/df3/classgams_1_1platforms_1_1BasePlatform.html) class and the features that GAMS provides to platform developers.
 
+
+## Creating a new platform with gams_sim_conf.pl
+
+Creating a new platform can be greatly simplified by using the `gams_sim_conf.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gams_sim_conf.pl script to run it.
+
+If you have any questions about usage of gams_sim_conf.pl, pass the script a -h or --help option for guidance and information.
+
+Generating new algorithm in Windows command shell (`cmd` in Start->Run)
+```bash
+%GAMS_ROOT%\scripts\gams_sim_conf.pl --new-platform my_platform --path %PROGRAM_LOCATION%
+```
+
+Generating new algorithm in Linux terminal
+```bash
+$GAMS_ROOT/scripts/gams_sim_conf.pl --new-platform my_platform --path $PROGRAM_LOCATION
+```
+
+Running these commands will generate a new directory at PROGRAM_LOCATION. *Do not create the directory beforehand*. Let the tool do that to ensure it doesn't assume the appropriate infrastructure has already been generated. The tool tries to do no harm to your projects when possible, so you can add new algorithms, platforms, simulations, etc. later.
+
+The tool will generate a number of files and a build infrastructure using the [MakefileProjectCreator](http://www.ociweb.com/products/mpc/) for portability to Windows, Linux, Mac, Android, etc. As far as editing goes, there are only three files that most users may want to edit:
+
+```bash
+PROGRAM_LOCATION/src/platforms/my_platform.h
+PROGRAM_LOCATION/src/platforms/my_platform.cpp
+PROGRAM_LOCATION/src/controller.cpp
+```
+
+The `my_platform` class is found in the `my_algorithm.h|cpp` files. By default this class is a null implementation of the `BasePlatform` class with stubs for the required methods outlined in the [Methods](#methods) section. It also contains a factory class that allows a GAMS controller to dynamically allocate new instances of your platform, whenever a user needs to create one for simulations in VREP or other simulated environments. This is going to be where your platform is implemented, preferably as a series of interactions with concurrent threads, software libraries, and hardware interfaces.
+
+The `controller.cpp` file contains a custom GAMS controller that initializes your platform factory class and allows users to create instances of your platform. This is useful, especially, if you are building a simulated robotics platform for testing in VREP. By default, this controller compiles and links to GAMS, MADARA and ACE as well as using your platform.
+
+Generating/compiling project in Windows command shell (`cmd` in Start->Run)
+```bash
+cd %PROGRAM_LOCATION%
+mwc.pl -type vc12 workspace.mwc
+workspace.sln
+```
+After opening the Visual Studio project, compile the project with the settings used during compilation of MADARA and GAMS (e.g. 64 bit, Release mode).
+
+
+Generating/compiling project in Linux terminal
+```bash
+cd %PROGRAM_LOCATION%
+mwc.pl -type gnuace workspace.mwc
+make
+```
+You can speed up compilation by call make with -j <NUMCORES>, where NUMCORES is the number of cores on your build machine. This essentially will parallelize the build process, but with a project this small, the build process is very quick (should take a few seconds).
+
+Believe it or not, you have already just generated and compiled a GAMS platform with a custom controller!
+***
+
+
 ***
 
 ## Methods
