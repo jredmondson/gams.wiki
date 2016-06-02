@@ -1,4 +1,4 @@
-C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | **Creating Platforms** | [[Creating Threads|Creating-Threads-(C)]] | [[Debugging|Debugging-(C)]]   
+C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | **Creating Platforms** | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]   
 
 ***
 
@@ -140,4 +140,4 @@ Multiple additions of the same name will overwrite previous additions.
 The other option is to use the [add function](http://jredmondson.github.io/gams/docs/cpp/d1/d0b/classgams_1_1algorithms_1_1ControllerAlgorithmFactory.html#a8f06785af1c2192512e1ead7cb7c744d). 
 This allows other algorithms to be added after the Controller_Platform_Factory has been created. 
 
-C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | **Creating Platforms** | [[Creating Threads|Creating-Threads-(C)]] | [[Debugging|Debugging-(C)]]      
+C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | **Creating Platforms** | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]      
