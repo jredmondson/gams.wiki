@@ -1,4 +1,4 @@
-C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(C)]] | [[Debugging|Debugging-(C)]]   
+C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(C)]] | [[Creating Threads|Creating-Threads-(C)]] | [[Debugging|Debugging-(C)]]   
 
 ***
 ## Introduction
@@ -121,4 +121,4 @@ This allows other algorithms to be added after the ControllerAlgorithmFactory ha
 
 ***
 
-C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(C)]]   
+C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(C)]] | [[Creating Threads|Creating-Threads-(C)]] | [[Debugging|Debugging-(C)]]
