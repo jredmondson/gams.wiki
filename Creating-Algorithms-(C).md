@@ -5,7 +5,7 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creati
 
 GAMS provides an extensible algorithms infrastructure for encoding distributed artificial intelligence. The expressiveness of the algorithm infrastructure is limited only by the functionality of the platforms that the developer has access to. In this wiki, we take a look at how to extend the [BaseAlgorithm](http://jredmondson.github.io/gams/docs/cpp/d1/dbe/classgams_1_1algorithms_1_1BaseAlgorithm.html) class, the features that GAMS provides to algorithm developers, and the interactions between algorithms and platforms.
 
-To simplify the algorithm creation process, we have written a script called `gams_sim_conf.pl` that allows quick creation and configuration of not only new user algorithms but also custom controllers that utilize your algorithms. In this wiki, we'll walk through the process.
+To simplify the algorithm creation process, we have written a script called `gams_sim_conf.pl` that allows quick creation and configuration of not only new user algorithms but also custom controllers that utilize your algorithms. In this wiki, we'll walk through the process of creating and maintaining new algorithms.
 ***
 
 ## Creating a new algorithm with gams_sim_conf.pl
@@ -24,7 +24,7 @@ Generating new algorithm in Linux terminal
 $GAMS_ROOT/scripts/gams_sim_conf.pl --new-algorithm my_algorithm --path $PROGRAM_LOCATION
 ```
 
-Running these commands will generate a new directory at PROGRAM_LOCATION/my_algorithm. *Do not create the directory beforehand*. Let the tool do that to ensure it doesn't assume the appropriate infrastructure has already been generated. The tool tries to do no harm to your projects when possible, so you can add new algorithms, platforms, simulations, etc. later.
+Running these commands will generate a new directory at PROGRAM_LOCATION. *Do not create the directory beforehand*. Let the tool do that to ensure it doesn't assume the appropriate infrastructure has already been generated. The tool tries to do no harm to your projects when possible, so you can add new algorithms, platforms, simulations, etc. later.
 
 The tool will generate a number of files and a build infrastructure using the [MakefileProjectCreator](http://www.ociweb.com/products/mpc/) for portability to Windows, Linux, Mac, Android, etc. As far as editing goes, there are only three files that most users may want to edit:
 
