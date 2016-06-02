@@ -3,9 +3,9 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Alg
 ***
 ## Introduction
 
-GAMS provides an extensible algorithms infrastructure for encoding distributed artificial intelligence. The expressiveness of the algorithm infrastructure is limited only by the functionality of the platforms that the developer has access to. In this wiki, we take a look at how to extend the [BaseAlgorithm](http://jredmondson.github.io/gams/docs/cpp/d1/dbe/classgams_1_1algorithms_1_1BaseAlgorithm.html) class, the features that GAMS provides to algorithm developers, and the interactions between algorithms and platforms.
+Threading in GAMS can be done in a variety of ways including boost threads, stl threads, and various other libraries. However, we recommend and support the usage of the portable, knowledge-centered MADARA [Threader](http://madara.sourceforge.net/docs/cpp/d8/de5/classmadara_1_1threads_1_1Threader.html) class and extensions of the [BaseThread](http://madara.sourceforge.net/docs/cpp/de/dcd/classmadara_1_1threads_1_1BaseThread.html) class. For anyone who has worked with threads, the MADARA threads should feel familiar with its run method implementation. However, MADARA also provides access to a data plane (the knowledge base of which GAMS uses) and a controllable hertz rate.
 
-To simplify the algorithm creation process, we have written a script called `gams_sim_conf.pl` that allows quick creation and configuration of not only new user algorithms but also custom controllers that utilize your algorithms. In this wiki, we'll walk through the process of creating and maintaining new algorithms.
+To simplify the thread creation process, we have written a script called `gams_sim_conf.pl` that allows quick creation and configuration of not only new user threads but also custom controllers that utilize your threads. In this wiki, we'll walk through the process of creating and maintaining new algorithms.
 ***
 
 ## Creating a new algorithm with gams_sim_conf.pl
