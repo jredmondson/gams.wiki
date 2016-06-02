@@ -5,6 +5,57 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creati
 
 GAMS provides an extensible algorithms infrastructure for encoding distributed artificial intelligence. The expressiveness of the algorithm infrastructure is limited only by the functionality of the platforms that the developer has access to. In this wiki, we take a look at how to extend the [BaseAlgorithm](http://jredmondson.github.io/gams/docs/cpp/d1/dbe/classgams_1_1algorithms_1_1BaseAlgorithm.html) class, the features that GAMS provides to algorithm developers, and the interactions between algorithms and platforms.
 
+To simplify the algorithm creation process, we have written a script called `gams_sim_conf.pl` that allows quick creation and configuration of not only new user algorithms but also custom controllers that utilize your algorithms. In this wiki, we'll walk through the process.
+***
+
+## Creating a new algorithm with gams_sim_conf.pl
+
+Creating a new algorithm can be greatly simplified by using the `gams_sim_conf.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gams_sim_conf.pl script to run it.
+
+If you have any questions about usage of gams_sim_conf.pl, pass the script a -h or --help option for guidance and information.
+
+Generating new algorithm in Windows command shell (`cmd` in Start->Run)
+```bash
+%GAMS_ROOT%\scripts\gams_sim_conf.pl --new-algorithm my_algorithm --path %PROGRAM_LOCATION%
+```
+
+Generating new algorithm in Linux terminal
+```bash
+$GAMS_ROOT/scripts/gams_sim_conf.pl --new-algorithm my_algorithm --path $PROGRAM_LOCATION
+```
+
+Running these commands will generate a new directory at PROGRAM_LOCATION/my_algorithm. *Do not create the directory beforehand*. Let the tool do that to ensure it doesn't assume the appropriate infrastructure has already been generated. The tool tries to do no harm to your projects when possible, so you can add new algorithms, platforms, simulations, etc. later.
+
+The tool will generate a number of files and a build infrastructure using the [MakefileProjectCreator](http://www.ociweb.com/products/mpc/) for portability to Windows, Linux, Mac, Android, etc. As far as editing goes, there are only three files that most users may want to edit:
+
+```bash
+PROGRAM_LOCATION/src/algorithms/my_algorithm.h
+PROGRAM_LOCATION/src/algorithms/my_algorithm.cpp
+PROGRAM_LOCATION/src/controller.cpp
+```
+
+The `my_algorithm` class is found in the `my_algorithm.h|cpp` files. By default this class is a null implementation of the `BaseAlgorithm` class with stubs for the methods outlined in the [Methods](#methods) section. It also contains a factory class that allows a GAMS controller to dynamically allocate new instances of your algorithm, whenever a user needs it to run remotely. This is going to be where your algorithm is implemented, preferably as a series of non-blocking calls to platforms, other software libraries, etc.
+
+The `controller.cpp` file contains a custom GAMS controller that initializes your algorithm factory class and allows users to command your robotics system or simulation to perform the algorithm. By default, this controller compiles and links to GAMS, MADARA and ACE as well as using your algorithm. Most users will not need to change it.
+
+Generating/compiling project in Windows command shell (`cmd` in Start->Run)
+```bash
+cd %PROGRAM_LOCATION%
+mwc.pl -type vc12 workspace.mwc
+workspace.sln
+```
+After opening the Visual Studio project, compile the project with the settings used during compilation of MADARA and GAMS (e.g. 64 bit, Release mode).
+
+
+Generating/compiling project in Linux terminal
+```bash
+cd %PROGRAM_LOCATION%
+mwc.pl -type gnuace workspace.mwc
+make
+```
+You can speed up compilation by call make with -j <NUMCORES>, where NUMCORES is the number of cores on your build machine. This essentially will parallelize the build process, but with a project this small, the build process is very quick (should take a few seconds).
+
+Believe it or not, you have already just generated and compiled a GAMS algorithm with a custom controller!
 ***
 
 ## Methods
