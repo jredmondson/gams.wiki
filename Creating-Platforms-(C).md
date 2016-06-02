@@ -6,6 +6,7 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Alg
 
 GAMS provides an extensible platforms infrastructure for encoding robotics platforms, simulated agents, or software agents. The platforms interface is reasonably expressive, though the more extensible aspects are centered around movement rather than grabbing with arms, kicking, etc. In this wiki, we take a look at how to extend the [BasePlatform](http://jredmondson.github.io/gams/docs/cpp/d0/df3/classgams_1_1platforms_1_1BasePlatform.html) class and the features that GAMS provides to platform developers.
 
+***
 
 ## Creating a new platform with gams_sim_conf.pl
 
@@ -55,8 +56,6 @@ make
 You can speed up compilation by call make with -j <NUMCORES>, where NUMCORES is the number of cores on your build machine. This essentially will parallelize the build process, but with a project this small, the build process is very quick (should take a few seconds).
 
 Believe it or not, you have already just generated and compiled a GAMS platform with a custom controller!
-***
-
 
 ***
 
