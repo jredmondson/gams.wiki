@@ -1,4 +1,4 @@
-C++ Guides: **GAMS Primer** | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]]  | [[Debugging|Debugging-(C)]]  
+C++ Guides: **GAMS Primer** | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]]  | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]   
 
 ***
 # Introduction
@@ -127,4 +127,4 @@ int main (int argc, char ** argv)
 A more realistic test would use command line arguments to set the id and processes (what we pass into init_vars). We leave that as an exercise to the reader.
 
 ***
-C++ Guides: **GAMS Primer** | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]]  
+C++ Guides: **GAMS Primer** | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]] | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]   
