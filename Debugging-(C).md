@@ -67,7 +67,7 @@ madara::logger::global_logger->add_file ("madara.txt");
 
 // Save GAMS messages to a file called "gams.txt"
 gams::loggers::global_logger->set_level (gams::loggers::LOG_MINOR);
-madara::logger::global_logger->add_file ("gams.txt");
+gams::loggers::global_logger->add_file ("gams.txt");
 
 // Note that because we did not clear either logger, the loggers will print to their files and stderr
 ```
