@@ -269,15 +269,15 @@ And this is what the resulting Environment Variables dialog might look like:
 
 ----
 
-## Use the build scripts
+## WINDOWS BUILD SCRIPTS
 
 You can either generate the ACE, MADARA and GAMS projects by hand and compile them, or you can use the provided build scripts in the GAMS repo. Either should work, though the former requires more manual effort. If you would like to do things by hand, go to [Generate Visual Studio Projects](#generate-visual-studio-projects). If you would like to use the scripts, continue reading.
 
-### Open the Visual Studio Developer Command Prompt
+### WINDOWS BUILD SCRIPTS: How to run the scripts
 
 Open a Visual Studio developer command prompt by going to Start->All programs->Visual Studio 20XX->Visual Studio Tools->Developer Command Prompt. Once there, build the project using any of the following (assuming you have set environment variables and downloaded the repositories to their appropriate directories).
 
-### Default GAMS build
+### WINDOWS BUILD SCRIPTS: Default GAMS build
 
 ```bash
 %GAMS_ROOT%\scripts\windows\build_c++.bat
@@ -289,7 +289,7 @@ The `build_c++.bat` script is itself an alias to a specific argument list call o
 %GAMS_ROOT%\scripts\windows\base_build.bat ace madara gams vrep %*
 ```
 
-### Java and other options
+### BUILD SCRIPTS: Java and other options
 
 To build Java support, you can pass java on the command line. To build tests and tutorials, simply provide those as options. For instance, to do all of the above along with ACE, VREP, MADARA and GAMS, you can call the following with the `build_c++.bat` script.
 
@@ -297,7 +297,7 @@ To build Java support, you can pass java on the command line. To build tests and
 %GAMS_ROOT%\scripts\windows\build_c++.bat java tests tutorials
 ```
 
-### Rebuilding GAMS for updates
+### WINDOWS BUILD SCRIPTS: Rebuilding GAMS after Updates
 
 The scripts allow you to selectively build what has been updated. You can call the scripts exactly as you did during the initial install to rebuild everything from scratch. However, you can also selectively rebuild layers of the GAMS stack.
 
@@ -316,8 +316,7 @@ If you only need to rebuild GAMS and VREP (i.e., MADARA has not been updated), t
 
 ----
 
-
-
+The following section is for generating Windows Visual Studio projects by hand and compiling them through the IDE.
 
 ## Generate Visual Studio Projects
 
