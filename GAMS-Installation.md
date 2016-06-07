@@ -267,6 +267,57 @@ And this is what the resulting Environment Variables dialog might look like:
 
 **IMPORTANT**: the ACE_ROOT, MADARA_ROOT, and GAMS_ROOT should point to locations that have "lib" directories inside of them. If you do not see a "lib" directory inside of %ACE_ROOT%, %MADARA_ROOT%, or %GAMS_ROOT%, adjust your environment variables to the locations that do have that directory inside of them.
 
+----
+
+## Use the build scripts
+
+You can either generate the ACE, MADARA and GAMS projects by hand and compile them, or you can use the provided build scripts in the GAMS repo. Either should work, though the former requires more manual effort. If you would like to do things by hand, go to [Generate Visual Studio Projects](#generate-visual-studio-projects). If you would like to use the scripts, continue reading.
+
+### Open the Visual Studio Developer Command Prompt
+
+Open a Visual Studio developer command prompt by going to Start->All programs->Visual Studio 20XX->Visual Studio Tools->Developer Command Prompt. Once there, build the project using any of the following (assuming you have set environment variables and downloaded the repositories to their appropriate directories).
+
+### Default GAMS build
+
+```bash
+%GAMS_ROOT%\scripts\windows\build_c++.bat
+```
+
+The `build_c++.bat` script is itself an alias to a specific argument list call of `base_build.bat`. Specifically, `build_c++.bat` does the following:
+
+```bash
+%GAMS_ROOT%\scripts\windows\base_build.bat ace madara gams vrep %*
+```
+
+### Java and other options
+
+To build Java support, you can pass java on the command line. To build tests and tutorials, simply provide those as options. For instance, to do all of the above along with ACE, VREP, MADARA and GAMS, you can call the following with the `build_c++.bat` script.
+
+```bash
+%GAMS_ROOT%\scripts\windows\build_c++.bat java tests tutorials
+```
+
+### Rebuilding GAMS for updates
+
+The scripts allow you to selectively build what has been updated. You can call the scripts exactly as you did during the initial install to rebuild everything from scratch. However, you can also selectively rebuild layers of the GAMS stack.
+
+If MADARA has been updated, then you will still need to build GAMS because GAMS depends on MADARA and something in the interface may have changed. The nice thing is that you wouldn't have to rebuild ACE. Here is how you could tell the build system to only build MADARA and GAMS with VREP and no tests or tutorials.
+
+```bash
+%GAMS_ROOT%\scripts\windows\base_build.bat madara gams vrep
+```
+
+If you only need to rebuild GAMS and VREP (i.e., MADARA has not been updated), then you can do the following:
+
+```bash
+%GAMS_ROOT%\scripts\windows\base_build.bat gams vrep
+```
+
+
+----
+
+
+
 
 ## Generate Visual Studio Projects
 
