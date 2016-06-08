@@ -5,23 +5,23 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creati
 
 GAMS provides an extensible algorithms infrastructure for encoding distributed artificial intelligence. The expressiveness of the algorithm infrastructure is limited only by the functionality of the platforms that the developer has access to. In this wiki, we take a look at how to extend the [BaseAlgorithm](http://jredmondson.github.io/gams/docs/cpp/d1/dbe/classgams_1_1algorithms_1_1BaseAlgorithm.html) class, the features that GAMS provides to algorithm developers, and the interactions between algorithms and platforms.
 
-To simplify the algorithm creation process, we have written a script called `gams_sim_conf.pl` that allows quick creation and configuration of not only new user algorithms but also custom controllers that utilize your algorithms. In this wiki, we'll walk through the process of creating and maintaining new algorithms.
+To simplify the algorithm creation process, we have written a script called `gpc.pl` that allows quick creation and configuration of not only new user algorithms but also custom controllers that utilize your algorithms. In this wiki, we'll walk through the process of creating and maintaining new algorithms.
 ***
 
-## Creating a new algorithm with gams_sim_conf.pl
+## Creating a new algorithm with gpc.pl
 
-Creating a new algorithm can be greatly simplified by using the `gams_sim_conf.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gams_sim_conf.pl script to run it.
+Creating a new algorithm can be greatly simplified by using the `gpc.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gams_sim_conf.pl script to run it.
 
 If you have any questions about usage of gams_sim_conf.pl, pass the script a -h or --help option for guidance and information.
 
 Generating new algorithm in Windows command shell (`cmd` in Start->Run)
 ```bash
-%GAMS_ROOT%\scripts\gams_sim_conf.pl --new-algorithm my_algorithm --path %PROGRAM_LOCATION%
+%GAMS_ROOT%\scripts\projects\gpc.pl --new-algorithm my_algorithm --path %PROGRAM_LOCATION%
 ```
 
 Generating new algorithm in Linux terminal
 ```bash
-$GAMS_ROOT/scripts/gams_sim_conf.pl --new-algorithm my_algorithm --path $PROGRAM_LOCATION
+$GAMS_ROOT/scripts/projects/gpc.pl --new-algorithm my_algorithm --path $PROGRAM_LOCATION
 ```
 
 Running these commands will generate a new directory at PROGRAM_LOCATION. *Do not create the directory beforehand*. Let the tool do that to ensure it doesn't assume the appropriate infrastructure has already been generated. The tool tries to do no harm to your projects when possible, so you can add new algorithms, platforms, simulations, etc. later.
