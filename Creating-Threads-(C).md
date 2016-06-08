@@ -5,23 +5,23 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Alg
 
 Threading in GAMS can be done in a variety of ways including boost threads, stl threads, and various other libraries. However, we recommend and support the usage of the portable, knowledge-centered MADARA [Threader](http://madara.sourceforge.net/docs/cpp/d8/de5/classmadara_1_1threads_1_1Threader.html) class and extensions of the [BaseThread](http://madara.sourceforge.net/docs/cpp/de/dcd/classmadara_1_1threads_1_1BaseThread.html) class. For anyone who has worked with threads, the MADARA threads should feel familiar with its run method implementation. However, MADARA also provides access to a data plane (the knowledge base of which GAMS uses) and a controllable hertz rate.
 
-To simplify the thread creation process, we have written a script called `gams_sim_conf.pl` that allows quick creation and configuration of not only new user threads but also custom controllers that utilize your threads. In this wiki, we'll walk through the process of creating and maintaining new threads.
+To simplify the thread creation process, we have written a script called `gpc.pl` that allows quick creation and configuration of not only new user threads but also custom controllers that utilize your threads. In this wiki, we'll walk through the process of creating and maintaining new threads.
 ***
 
-## Creating a new algorithm with gams_sim_conf.pl
+## Creating a new algorithm with the GAMS Project Configurator (gpc.pl)
 
-Creating a new algorithm can be greatly simplified by using the `gams_sim_conf.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gams_sim_conf.pl script to run it.
+Creating a new algorithm can be greatly simplified by using the `gpc.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gpc.pl script to run it.
 
-If you have any questions about usage of gams_sim_conf.pl, pass the script a -h or --help option for guidance and information.
+If you have any questions about usage of gpc.pl, pass the script a -h or --help option for guidance and information.
 
 Generating new algorithm in Windows command shell (`cmd` in Start->Run)
 ```bash
-%GAMS_ROOT%\scripts\gams_sim_conf.pl --new-algorithm my_algorithm --path %PROGRAM_LOCATION%
+%GAMS_ROOT%\scripts\projects\gpc.pl --new-thread my_thread --path %PROGRAM_LOCATION%
 ```
 
 Generating new algorithm in Linux terminal
 ```bash
-$GAMS_ROOT/scripts/gams_sim_conf.pl --new-algorithm my_algorithm --path $PROGRAM_LOCATION
+$GAMS_ROOT/scripts/projects/gpc.pl --new-thread my_thread --path $PROGRAM_LOCATION
 ```
 
 Running these commands will generate a new directory at PROGRAM_LOCATION. *Do not create the directory beforehand*. Let the tool do that to ensure it doesn't assume the appropriate infrastructure has already been generated. The tool tries to do no harm to your projects when possible, so you can add new algorithms, platforms, simulations, etc. later.
