@@ -6,23 +6,23 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Alg
 
 GAMS provides an extensible platforms infrastructure for encoding robotics platforms, simulated agents, or software agents. The platforms interface is reasonably expressive, though the more extensible aspects are centered around movement rather than grabbing with arms, kicking, etc. In this wiki, we take a look at how to extend the [BasePlatform](http://jredmondson.github.io/gams/docs/cpp/d0/df3/classgams_1_1platforms_1_1BasePlatform.html) class and the features that GAMS provides to platform developers.
 
-To simplify the platform creation process, we have written a script called `gams_sim_conf.pl` that allows quick creation and configuration of not only new user platforms but also custom controllers that utilize your platforms. In this wiki, we'll walk through the process of creating and maintaining new platforms.
+To simplify the platform creation process, we have written a script called `gpc.pl` that allows quick creation and configuration of not only new user platforms but also custom controllers that utilize your platforms. In this wiki, we'll walk through the process of creating and maintaining new platforms.
 ***
 
-## Creating a new platform with gams_sim_conf.pl
+## Creating a new platform with the GAMS Project Configurator (gpc.pl)
 
-Creating a new platform can be greatly simplified by using the `gams_sim_conf.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gams_sim_conf.pl script to run it.
+Creating a new platform can be greatly simplified by using the `gpc.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gams_sim_conf.pl script to run it.
 
 If you have any questions about usage of gams_sim_conf.pl, pass the script a -h or --help option for guidance and information.
 
 Generating new algorithm in Windows command shell (`cmd` in Start->Run)
 ```bash
-%GAMS_ROOT%\scripts\gams_sim_conf.pl --new-platform my_platform --path %PROGRAM_LOCATION%
+%GAMS_ROOT%\scripts\projects\gpc.pl --new-platform my_platform --path %PROGRAM_LOCATION%
 ```
 
 Generating new algorithm in Linux terminal
 ```bash
-$GAMS_ROOT/scripts/gams_sim_conf.pl --new-platform my_platform --path $PROGRAM_LOCATION
+$GAMS_ROOT/scripts/projects/gpc.pl --new-platform my_platform --path $PROGRAM_LOCATION
 ```
 
 Running these commands will generate a new directory at PROGRAM_LOCATION. *Do not create the directory beforehand*. Let the tool do that to ensure it doesn't assume the appropriate infrastructure has already been generated. The tool tries to do no harm to your projects when possible, so you can add new algorithms, platforms, simulations, etc. later.
