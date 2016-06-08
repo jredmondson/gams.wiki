@@ -8,11 +8,11 @@ GAMS provides an extensible algorithms infrastructure for encoding distributed a
 To simplify the algorithm creation process, we have written a script called `gpc.pl` that allows quick creation and configuration of not only new user algorithms but also custom controllers that utilize your algorithms. In this wiki, we'll walk through the process of creating and maintaining new algorithms.
 ***
 
-## Creating a new algorithm with gpc.pl
+## Creating a new algorithm with the GAMS Project Configurator (gpc.pl)
 
-Creating a new algorithm can be greatly simplified by using the `gpc.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gams_sim_conf.pl script to run it.
+Creating a new algorithm can be greatly simplified by using the `gpc.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gpc.pl script to run it.
 
-If you have any questions about usage of gams_sim_conf.pl, pass the script a -h or --help option for guidance and information.
+If you have any questions about usage of gpc.pl, pass the script a -h or --help option for guidance and information.
 
 Generating new algorithm in Windows command shell (`cmd` in Start->Run)
 ```bash
