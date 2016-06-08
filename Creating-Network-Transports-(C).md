@@ -5,23 +5,23 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Alg
 
 GAMS provides multicast, broadcast, and unicast transports for knowledge dissemination through stock implementations in the MADARA middleware. There is also support for DDS, but that hasn't been an active development for several years. If other transports are desired for direct communication over other network mediums, e.g. over serial or custom networking transports, this can be accomplished by deriving from the [Base Transport](http://madara.sourceforge.net/docs/cpp/d0/d08/classmadara_1_1transport_1_1Base.html) class
 
-To simplify the algorithm creation process, we have written a script called `gams_sim_conf.pl` that allows quick creation and configuration of not only new user transports and read threads in transports but also custom controllers that utilize your transport. In this wiki, we'll walk through the process of creating and maintaining new transports.
+To simplify the algorithm creation process, we have written a script called `gpc.pl` that allows quick creation and configuration of not only new user transports and read threads in transports but also custom controllers that utilize your transport. In this wiki, we'll walk through the process of creating and maintaining new transports.
 ***
 
-## Creating a new networking transport with gams_sim_conf.pl
+## Creating a new networking transport with the GAMS Project Configurator (gpc.pl)
 
-Creating a new transport can be greatly simplified by using the `gams_sim_conf.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gams_sim_conf.pl script to run it.
+Creating a new transport can be greatly simplified by using the `gpc.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gpc.pl script to run it.
 
-If you have any questions about usage of gams_sim_conf.pl, pass the script a -h or --help option for guidance and information.
+If you have any questions about usage of gpc.pl, pass the script a -h or --help option for guidance and information.
 
 Generating new algorithm in Windows command shell (`cmd` in Start->Run)
 ```bash
-%GAMS_ROOT%\scripts\gams_sim_conf.pl --new-transport my_transport --path %PROGRAM_LOCATION%
+%GAMS_ROOT%\scripts\projects\gpc.pl --new-transport my_transport --path %PROGRAM_LOCATION%
 ```
 
 Generating new algorithm in Linux terminal
 ```bash
-$GAMS_ROOT/scripts/gams_sim_conf.pl --new-transport my_transport --path $PROGRAM_LOCATION
+$GAMS_ROOT/scripts/projects/gpc.pl --new-transport my_transport --path $PROGRAM_LOCATION
 ```
 
 Running these commands will generate a new directory at PROGRAM_LOCATION. *Do not create the directory beforehand*. Let the tool do that to ensure it doesn't assume the appropriate infrastructure has already been generated. The tool tries to do no harm to your projects when possible, so you can add new algorithms, platforms, simulations, etc. later.
