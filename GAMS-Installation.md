@@ -280,7 +280,7 @@ Open a Visual Studio developer command prompt by going to Start->All programs->V
 ### WINDOWS BUILD SCRIPTS: Default GAMS build
 
 ```bash
-%GAMS_ROOT%\scripts\windows\build_c++.bat
+%GAMS_ROOT%\scripts\windows\build_c++.bat vrep-config
 ```
 
 The `build_c++.bat` script is itself an alias to a specific argument list call of `base_build.bat`. Specifically, `build_c++.bat` does the following:
@@ -288,6 +288,8 @@ The `build_c++.bat` script is itself an alias to a specific argument list call o
 ```bash
 %GAMS_ROOT%\scripts\windows\base_build.bat ace madara gams vrep %*
 ```
+
+So, by passing in vrep-config to build_c++.bat, we are essentially appending the option to the list of arguments to base_build.bat. Vrep-config asks the build system to configure the VREP installation to support up to 20 agent ports in a simulation.
 
 ### BUILD SCRIPTS: Java and other options
 
