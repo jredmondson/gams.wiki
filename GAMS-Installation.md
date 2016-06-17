@@ -10,15 +10,14 @@ We do not currently have an automated build system for GAMS packaging, but we do
 
 # Contents
 
-[Linux](#linux)
-
-[Linux Build Scripts](#linux-build-scripts)
+[Linux](#linux)   
+* [Linux Build Scripts](#linux-build-scripts)
 
 [Mac OS X](#mac-os-x)
 
-[Windows](#windows-with-java-without-v-rep)
-
-[Windows Installer](#windows-automated-installer)
+[Windows MPC Build](#windows-with-java-without-v-rep)   
+* [Windows Build Scripts](#windows-build-scripts)   
+* [Windows Installer](#windows-automated-installer)
 
 ***
 
