@@ -13,7 +13,7 @@ We do not currently have an automated build system for GAMS packaging, but we do
 [Linux MPC Build](#linux)   
 * [Linux Build Scripts](#linux-build-scripts)
 
-[Mac OS X](#mac-os-x)
+[Mac OS X MPC Build](#mac-os-x)
 
 [Windows MPC Build](#windows-with-java-without-v-rep)   
 * [Windows Build Scripts](#windows-build-scripts)   
