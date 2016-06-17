@@ -344,3 +344,13 @@ Compile the Visual Studio solutions in the following order:
 1. %ACE_ROOT%\ace\ace.sln
 2. %MADARA_ROOT%\MADARA.sln
 3. %GAMS_ROOT%\gams.sln
+
+***
+
+# Windows automated installer
+
+This type of installation is typically not recommended by marginally supported. We have uploaded a Windows Nullsoft installer for GAMS, MADARA and ACE installation with Visual Studio 2013 and VREP 3.3.1 linkage. You can find the installer here:
+
+[GAMS 1.0.0 Installer for Visual Studio 2013](https://github.com/jredmondson/gams/blob/installers/gams_1.0.0_installer.exe?raw=true)
+
+In general, if you are a robotics systems developer and you would like to use GAMS on your Windows host environment, it is far more recommended that you use the build scripts from the section of the Wiki above.
