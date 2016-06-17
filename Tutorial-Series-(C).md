@@ -1,4 +1,4 @@
-The following professional tutorial series was produced by the Software Engineering Institute to show new developers how to use GAMS and MADARA to:
+The following professional tutorial series was produced by the Software Engineering Institute at Carnegie Mellon University to show new developers how to use GAMS and MADARA to:
 
 1. [Understand what GAMS and MADARA provide](https://github.com/jredmondson/gams/blob/master/SEI_CPSULS_Tutorial_Day1_02_IntroductionToMadaraAndGams.pptx?raw=true)
 1. [Install GAMS and all pre-requisites](https://github.com/jredmondson/gams/blob/master/SEI_CPSULS_Tutorial_Day1_03_InstallationOfMadaraAndGams.pptx?raw=true)
