@@ -18,6 +18,8 @@ We do not currently have an automated build system for GAMS packaging, but we do
 
 [Windows](#windows-with-java-without-v-rep)
 
+[Windows Installer](#windows-automated-installer)
+
 ***
 
 # Linux
