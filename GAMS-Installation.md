@@ -20,7 +20,7 @@ We do not currently have an automated build system for GAMS packaging, but we do
 **Windows Build Options**
 * [Windows Build Scripts](#windows-build-scripts)   
 * [Windows Installer](#windows-automated-installer)
-* [Windows MPC Build](#windows-with-java-without-v-rep)  
+* [Windows MPC Build](#windows-with-v-rep)  
 
 ***
 
@@ -227,7 +227,7 @@ The build scripts are located in `$GAMS_ROOT/scripts/mac`. Each of the files `bu
 
 ***
 
-# Windows with Java, without V-REP
+# Windows with V-REP
 
 ## Prequisites
 
@@ -242,13 +242,14 @@ We will use %PROJECTS_DIR% to note a root directory for installing ACE, MADARA, 
 
 Please check your Java installation and update the export JAVA_HOME to the location of your Sun/Oracle JDK. Do not use OpenJDK, especially with Android.
 
-## Download ACE, MADARA, GAMS
+## Download ACE, MADARA, GAMS, V-REP
 
 Create three directories inside of %PROJECTS_DIR%: ace, madara, and gams. Right click on each of them and use TortoiseSVN and TortoiseGit to checkout or clone the appropriate repos to the target directories.
 
 * ACE: TortoiseSVN Checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE
 * MADARA: TortoiseGit Clone git://git.code.sf.net/p/madara/code (note that TortoiseGit will try to create a code directory by default. You can force it to not create the code directory by deleting that directory from the TortoiseGit window that comes up when you clone).
 * GAMS: TortoiseGit Clone https://github.com/jredmondson/gams.git (note that TortoiseGit will try to create a gams directory by default. You can force it to not create the gams directory by deleting that directory from the TortoiseGit window that comes up when you clone).
+* VREP: Download VREP from http://www.coppeliarobotics.com/downloads.html.
 
 ## Set Environment Variables
 
@@ -264,6 +265,7 @@ Click the "Environment Variables" button, and then set your environment variable
 * MADARA_ROOT needs to be set to the directory MADARA is downloaded to (e.g., %PROJECTS_DIR%\madara)
 * GAMS_ROOT needs to be set to the directory GAMS is downloaded to (e.g., %PROJECTS_DIR%\gams)
 * PATH will need to have %ACE_ROOT%\lib;%ACE_ROOT%\bin;%MADARA_ROOT%\lib;%GAMS_ROOT%\lib added to it either in User or System
+* VREP_ROOT needs to be set to the directory where you can see the vrep executable
 
 And this is what the resulting Environment Variables dialog might look like:
 
@@ -271,11 +273,28 @@ And this is what the resulting Environment Variables dialog might look like:
 
 **IMPORTANT**: the ACE_ROOT, MADARA_ROOT, and GAMS_ROOT should point to locations that have "lib" directories inside of them. If you do not see a "lib" directory inside of %ACE_ROOT%, %MADARA_ROOT%, or %GAMS_ROOT%, adjust your environment variables to the locations that do have that directory inside of them.
 
+Do remember that if you are including VREP support, then VREP_ROOT will also need to be set appropriately.
+
 ----
 
 ## WINDOWS BUILD SCRIPTS
 
 You can either generate the ACE, MADARA and GAMS projects by hand and compile them, or you can use the provided build scripts in the GAMS repo. Either should work, though the former requires more manual effort. If you would like to do things by hand, go to [Generate Visual Studio Projects](#generate-visual-studio-projects). If you would like to use the scripts, continue reading.
+
+### WINDOWS BUILD SCRIPTS: Prerequisite Downloads
+
+* ACE: TortoiseSVN Checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE
+* MADARA: TortoiseGit Clone git://git.code.sf.net/p/madara/code (note that TortoiseGit will try to create a code directory by default. You can force it to not create the code directory by deleting that directory from the TortoiseGit window that comes up when you clone).
+* GAMS: TortoiseGit Clone https://github.com/jredmondson/gams.git (note that TortoiseGit will try to create a gams directory by default. You can force it to not create the gams directory by deleting that directory from the TortoiseGit window that comes up when you clone).
+* VREP: Download VREP from http://www.coppeliarobotics.com/downloads.html.
+
+### WINDOWS BUILD SCRIPTS: Environment Variables
+
+* ACE_ROOT needs to be set to inside the ACE_wrappers directory where you downloaded ACE to (e.g., %PROJECTS_DIR%\ace\ACE_wrappers)
+* MADARA_ROOT needs to be set to the directory MADARA is downloaded to (e.g., %PROJECTS_DIR%\madara)
+* GAMS_ROOT needs to be set to the directory GAMS is downloaded to (e.g., %PROJECTS_DIR%\gams)
+* PATH will need to have %ACE_ROOT%\lib;%ACE_ROOT%\bin;%MADARA_ROOT%\lib;%GAMS_ROOT%\lib added to it either in User or System
+* VREP_ROOT needs to be set to the directory where you can see the vrep executable
 
 ### WINDOWS BUILD SCRIPTS: How to run the scripts
 
