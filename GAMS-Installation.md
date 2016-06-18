@@ -233,7 +233,7 @@ The build scripts are located in `$GAMS_ROOT/scripts/mac`. Each of the files `bu
 
 * Perl ([ActiveState](https://www.perl.org/get.html#win32))
 * SVN ([TortoiseSVN](http://tortoisesvn.net/downloads.html))
-* Git ([TortoiseGit](http://download.tortoisegit.org/tgit/))
+* Git ([TortoiseGit](http://download.tortoisegit.org/tgit/)), which requires [Git for Windows](https://git-scm.com/download/win)
 * Oracle JDK ([preferably 1.8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html))
 
 ## Notes
