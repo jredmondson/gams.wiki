@@ -1,7 +1,7 @@
 ***
-[Introduction](#introduction)
-[Getting Help](#getting-help)
-[Generating Sims](#generating-sims)
+[Introduction](#introduction)    
+[Getting Help](#getting-help)    
+[Generating Sims](#generating-sims)    
 ***
 
 # Introduction
