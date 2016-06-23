@@ -57,3 +57,35 @@ action.sh vrep sim  # linux
 action.bat vrep sim # windows
 ```
 
+The GPC help has good descriptions of these options, but the following list may help with configuring common simulation options (note the gpc.pl is located inside $GAMS_ROOT/scripts/projects):
+
+```bash
+gpc.pl --min-height 4 --unique          # give all agents unique heights starting at 4m
+gpc.pl --group group.allies             # create a GAMS group called "group.allies" that contains all agents
+gpc.pl --group group.allies --last 3    # create a GAMS group called "group.allies" that contains agent 0-3
+gpc.pl --multicast "239.100.5.40:47000" # all agents should use a multicast transport for collaboration
+gpc.pl --algorithm "debug"              # all agents should use the "debug" algorithm
+gpc.pl --distributed --invert --rotate  # invert and rotate the formation, used in distributed formations
+gpc.pl --platform "vrep-boat"           # use a boat platform in V-REP instead of the vrep-quad
+```
+
+
+***
+
+# Generating New Algorithms
+
+To generate a new algorithm that agents can use in a simulation or real-world test, the --new-algorithm or --na option should be passed with the name of the algorithm. GPC will generate a new algorithm into the src/algorithms directory and create a new custom controller in the src directory. In addition to the new named algorithm, the GPC will also generate an algorithm factory that allows the custom algorithm to be called remotely, at run-time, by users through karl or any interaction with a MADARA KnowledgeBase that has the same network transport configuration.
+
+```bash
+$GAMS_ROOT/scripts/projects/gpc.pl --new-algorithm my_alg
+```
+
+The results of the call will be three files created:
+
+```bash
+src/algorithms/my_alg.h
+src/algorithms/my_alg.cpp
+src/controller.cpp
+```
+
+The my_alg.h|cpp files should then be edited to include the logic necessary for the developer's distributed application. After changes have been made, the new controller can be compiled with either the compile or compile-vrep options.
