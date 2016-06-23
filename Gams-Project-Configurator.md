@@ -24,7 +24,7 @@ $GAMS_ROOT/scripts/projects/gpc.pl --help
 
 GPC generates an Action Script into a project directory to aid the developer with compiling and simulating controllers and distributed algorithms. The Action Script comes in two flavors: Linux .sh and Windows .bat. The Linux Action Script can be ran from any terminal. The Windows .bat must be ran inside of a Visual Studio Developer Command Prompt in order to use the compile or compile-vrep option.
 
-Examples (Linux)
+Examples (Linux and Windows, .sh and .bat, respectively)
 ```bash
 action.sh|.bat help                   # get help and usage information
 action.sh|.bat compile-vrep           # compile the project to include V-REP support
