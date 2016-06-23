@@ -2,6 +2,7 @@
 [Introduction](#introduction)    
 [Getting Help](#getting-help)    
 [Generating Sims](#generating-sims)    
+[Generating Algorithms](#generating-new-algorithms)
 ***
 
 # Introduction
