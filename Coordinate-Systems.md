@@ -4,7 +4,9 @@ The basic coordinate types, Location, Rotation, and Pose (which combines Locatio
 
 # Reference Frames
 
-GAMS supports two kinds of reference frames: CartesianFrame, and GPSFrame. The GPSFrame is a simple spherical model. You may construct a GPSFrame using an optional radius parameter to create frames representing bodies other than Earth. GPS_Frame provides constants for Earth, Mars, and the Moon.
+Reference Frame objects represent the various coordinate systems coordinates can belong to. Reference frames can embed within other frames, allowing for transformations between those frames. These reference frame objects must live at least as long as the coordinates that reference it (i.e., not be destructed before them), as well as any other reference frames embedded in them.
+
+GAMS supports two kinds of reference frames: CartesianFrame, and GPSFrame. The GPSFrame is a simple spherical model. You may construct a GPSFrame using an optional radius parameter to create frames representing bodies other than Earth. GPSFrame provides constants for Earth, Mars, and the Moon.
 
 A reference frame may be constructed simply as follows:
 
@@ -16,7 +18,7 @@ or
 
 The above frames would be parentless. A frame may have a parent, by specifying an origin point within another frame. By creating frame objects with parents, coordinates can easily convert between any frames in the resulting tree. For example:
 
-    GPSFrame earth_frame; // Latitude/Longitude frame representing planet Earth
+    ReferenceFrame earth_frame; // Latitude/Longitude frame representing planet Earth
 
     // Cartesian frame representing a house, at the given Longitude and Latitude
     CartesianFrame house_frame(Location(earth_frame,-79.9500588, 40.4464481));
@@ -85,3 +87,28 @@ GAMS provides the following methods on all coordinates (Location, Rotations, and
 `distance_to` finds the distance between the two coordinates. For Location and Pose, this is the number of meters between them. For Rotation, this is the number of degrees between them. Note that the coordinates need not be in the same reference frame, but they must be transformable to a common reference frame. Rotation and Pose also provide `angle_to`. For Rotation, this is synonymous with `distance_to`. For Poses, this finds the degrees between the Rotation parts of the Poses.
 
     room_loc.distance_to(earth_loc); // returns sqrt(5)
+
+# Platform Frames
+
+In GAMS, every platform belongs to a reference frame. By default, this frame is the Earth GPS-based frame. In most cases, you will manipulate coordinates belonging to this frame, or to frames embedded in it. For example:
+
+    class MyAlgorithm : public BaseAlgorithm {
+      ...
+      /* Note: BaseAlgorithm provides:
+         protected: BasePlatform *platform_; */
+
+      void execute() {
+        const ReferenceFrame &platform_frame = platform_->get_frame();
+        Location platform_location = platform_->get_location();
+        CartesianFrame local_frame(platform_location)
+        Pose target(local_frame, 5, 0); /* location 5 meters east of current location */
+        Pose target_gps(platform_frame, target); /* converts to platform's frame (GPS) */
+        platform_->move(target); /* conversion to platform's frame is automatic;
+                                    equivalent to platform_->move(target_gps); */
+
+        double distance = target.distance_to(platform_location); /* distance == 5 */
+      }
+      ...
+    }
+
+Additionally, platforms which target the VREP simulator (derived from VREPBase) provide a get_vrep_frame() method which returns a CartesianFrame, embedded within the platform's GPSFrame, which corresponds to the reference frame inside VREP.
