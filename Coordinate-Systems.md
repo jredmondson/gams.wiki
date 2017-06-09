@@ -1,6 +1,6 @@
 GAMS' coordinate system capabilities, contained within the [`gams::pose`](http://jredmondson.github.io/gams/docs/cpp/d3/d79/namespacegams_1_1pose.html) namespace, are designed to provide easy conversion between different kinds of coordinate reference frames, embedded within each other. For example, you might represent the Earth using a [`GPSFrame`](http://jredmondson.github.io/gams/docs/cpp/d9/d26/classgams_1_1pose_1_1GPSFrame.html) reference frame, and embed a [`CartesianFrame`](http://jredmondson.github.io/gams/docs/cpp/d8/d85/classgams_1_1pose_1_1CartesianFrame.html) within it, with an origin at a given longitude and latitude. This would allow for manipulating positions on a scale of meters near that origin, automatically translating back to latitude and longitudes as needed.
 
-The basic coordinate types, [`Position`](http://jredmondson.github.io/gams/docs/cpp/d6/d4a/classgams_1_1pose_1_1Position.html), [`Orientation`](http://jredmondson.github.io/gams/docs/cpp/d6/d4a/classgams_1_1pose_1_1Position.html), and [`Pose`](http://jredmondson.github.io/gams/docs/cpp/dd/d61/classgams_1_1pose_1_1Pose.html) (which combines position and orientation information into one object) bind to a reference frame. GAMS provides a default Cartesian reference frame, suitable if your application does not require any conversion between reference frames.
+The basic coordinate types, [`Position`](http://jredmondson.github.io/gams/docs/cpp/d6/d4a/classgams_1_1pose_1_1Position.html), [`Orientation`](http://jredmondson.github.io/gams/docs/cpp/d4/d22/classgams_1_1pose_1_1Orientation.html), and [`Pose`](http://jredmondson.github.io/gams/docs/cpp/dd/d61/classgams_1_1pose_1_1Pose.html) (which combines position and orientation information into one object) bind to a reference frame. GAMS provides a default Cartesian reference frame, suitable if your application does not require any conversion between reference frames.
 
 # Reference Frames
 
@@ -33,7 +33,7 @@ GAMS currently does not yet support fully converting from `GPSFrame` to `Cartesi
 
 # Coordinate Types
 
-GAMS supports three coordinate types: [`Position`](http://jredmondson.github.io/gams/docs/cpp/d6/d4a/classgams_1_1pose_1_1Position.html), [`Orientation`](http://jredmondson.github.io/gams/docs/cpp/d6/d4a/classgams_1_1pose_1_1Position.html), and [`Pose`](http://jredmondson.github.io/gams/docs/cpp/dd/d61/classgams_1_1pose_1_1Pose.html). All coordinates bind to a frame (the first argument of any constructor). If you construct a coordinate of any type omitting the frame argument, it will bind to the default reference frame, a Cartesian frame that has no parent.
+GAMS supports three coordinate types: [`Position`](http://jredmondson.github.io/gams/docs/cpp/d6/d4a/classgams_1_1pose_1_1Position.html), [`Orientation`](http://jredmondson.github.io/gams/docs/cpp/d4/d22/classgams_1_1pose_1_1Orientation.html), and [`Pose`](http://jredmondson.github.io/gams/docs/cpp/dd/d61/classgams_1_1pose_1_1Pose.html). All coordinates bind to a frame (the first argument of any constructor). If you construct a coordinate of any type omitting the frame argument, it will bind to the default reference frame, a Cartesian frame that has no parent.
 
 ## Position
 
