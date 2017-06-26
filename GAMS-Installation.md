@@ -130,6 +130,8 @@ For example, to build the android libraries and strip the binaries, execute `./s
 
 # Linux Build Scripts
 
+YOU NO LONGER HAVE TO DO ANYTHING BUT THE FOLLOWING STEPS TO INSTALL GAMS. Any prerequisites are attempted to be done by the scripts.
+
 Do the following to download the GAMS repo.
 
 ```bash
@@ -154,9 +156,22 @@ Build C++ with Tests and Android support
 $GAMS_ROOT/scripts/linux/base_build.sh prereqs ace madara gams vrep tests android
 ```
 
+Build C++ with ROS support
+```bash
+$GAMS_ROOT/scripts/linux/base_build.sh prereqs ace madara gams ros
+```
+
 NOTES: By default, the `base_build.sh` script will download ACE, GAMS, MADARA, and VREP to the directory you are calling `base_build.sh` from. If you want it to rebuild pre-existing installations, then you need to set ACE_ROOT, GAMS_ROOT, MADARA_ROOT, and VREP_ROOT to other locations on your harddrive.
 
 To update an existing installation, you can call the above scripts again with the arguments detailing what you would like to update (e.g. madara for updating MADARA), and the script will only update what you ask it to update.
+
+For instance, if you just want to update GAMS and rebuild it with ROS support, simply do the following:
+
+```bash
+$GAMS_ROOT/scripts/linux/base_build.sh gams ros
+```
+
+This will not attempt to install prereqs or any of the other software (such as ACE or MADARA), but will do a git pull inside of the `$GAMS_ROOT` directory and then remake GAMS with ROS support.
 
 ***
 
