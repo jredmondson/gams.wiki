@@ -8,26 +8,18 @@ Reference Frame objects represent the various coordinate systems coordinates can
 
 GAMS supports two kinds of reference frames: [`CartesianFrame`](http://jredmondson.github.io/gams/docs/cpp/d8/d85/classgams_1_1pose_1_1CartesianFrame.html), and [`GPSFrame`](http://jredmondson.github.io/gams/docs/cpp/d9/d26/classgams_1_1pose_1_1GPSFrame.html). The `GPSFrame` is a simple spherical model. You may construct a `GPSFrame` using an optional radius parameter to create frames representing bodies other than Earth. `GPSFrame` provides constants for Earth, Mars, and the Moon.
 
-A reference frame may be constructed simply as follows:
+There are two default frames available, each accessed through a global function in the pose namespace: default_frame() and gps_frame(). Each returns a const reference to a frame whose lifetime lasts until termination of the program. These frames are parentless, and may serve as roots of a frame tree. A frame may have a parent, by specifying an origin point within another frame. By creating frame objects with parents, coordinates can easily convert between any frames in the resulting tree. For example:
 
     using namespace gams::pose;
-    GPSFrame gps_frame;
-
-or
-
-    CartesianFrame cart_frame;
-
-The above frames would be parentless. A frame may have a parent, by specifying an origin point within another frame. By creating frame objects with parents, coordinates can easily convert between any frames in the resulting tree. For example:
-
-    ReferenceFrame earth_frame; // Latitude/Longitude frame representing planet Earth
+    const ReferenceFrame &earth_frame = gps_frame(); // Latitude/Longitude frame representing planet Earth
 
     // Cartesian frame representing a house, at the given Longitude and Latitude
     CartesianFrame house_frame(Position(earth_frame,-79.9500588, 40.4464481));
 
     // Cartesian frame representing a given room in the house
-    CartesianFrame room_frame(Position(House_Frame, 10, 20));
+    CartesianFrame room_frame(Position(house_frame, 10, 20));
 
-In this example, coordinates within `room_frame` may be converted to coordinates with `earth_frame`. Instead of using `Position`, `Pose` may be used instead to specify frames that are rotated with respect to another.
+In this example, coordinates within `room_frame` may be converted to coordinates with `earth_frame`. Instead of using `Position`, `Pose` may be used instead to specify frames that are rotated with respect to another. Position objects keep a reference to their frame, so you must ensure that a frame object outlives any positions belonging to it.
 
 GAMS currently does not yet support fully converting from `GPSFrame` to `CartesianFrame`; specifically, coordinates within a `GPSFrame` cannot convert to a `CartesianFrame` that is rotated with respect to it.
 
