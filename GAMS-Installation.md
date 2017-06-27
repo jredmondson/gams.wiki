@@ -132,10 +132,11 @@ For example, to build the android libraries and strip the binaries, execute `./s
 
 YOU NO LONGER HAVE TO DO ANYTHING BUT THE FOLLOWING STEPS TO INSTALL GAMS. Any prerequisites are attempted to be done by the scripts.
 
-Do the following to download the GAMS repo.
+Do the following to download the GAMS repo. (note that CORES should ideally be set to the number of CPU cores on your computer). GAMS_ROOT should be set to wherever you would like GAMS to be installed to.
 
 ```bash
-export GAMS_ROOT=<wherever you want GAMS to go>
+export GAMS_ROOT=$HOME/gams
+export CORES=4
 git clone -b master --single-branch https://github.com/jredmondson/gams $GAMS_ROOT
 ```
 
