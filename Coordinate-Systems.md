@@ -8,7 +8,9 @@ Reference Frame objects represent the various coordinate systems coordinates can
 
 GAMS supports two kinds of reference frames: [`CartesianFrame`](http://jredmondson.github.io/gams/docs/cpp/d8/d85/classgams_1_1pose_1_1CartesianFrame.html), and [`GPSFrame`](http://jredmondson.github.io/gams/docs/cpp/d9/d26/classgams_1_1pose_1_1GPSFrame.html). The `GPSFrame` is a simple spherical model. You may construct a `GPSFrame` using an optional radius parameter to create frames representing bodies other than Earth. `GPSFrame` provides constants for Earth, Mars, and the Moon.
 
-There are two default frames available, each accessed through a global function in the pose namespace: default_frame() and gps_frame(). Each returns a const reference to a frame whose lifetime lasts until termination of the program. These frames are parentless, and may serve as roots of a frame tree. A frame may have a parent, by specifying an origin point within another frame. By creating frame objects with parents, coordinates can easily convert between any frames in the resulting tree. For example:
+There are two default frames available, each accessed through a global function in the `pose` namespace: `default_frame()` and `gps_frame()`, a `CartesianFrame` and `GPSFrame` respectively. The former is also the frame used if a coordinate is constructed without one.
+
+Each of these accessor functions returns a const reference to a frame whose lifetime lasts until termination of the program. These frames are parentless, and may serve as roots of a frame tree. A frame may have a parent, by specifying an origin point within another frame. By creating frame objects with parents, coordinates can easily convert between any frames in the resulting tree. For example:
 
     using namespace gams::pose;
     const ReferenceFrame &earth_frame = gps_frame(); // Latitude/Longitude frame representing planet Earth
