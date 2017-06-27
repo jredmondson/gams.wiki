@@ -176,7 +176,7 @@ Help is built-in. To print options, pass in an argument that doesn't exist--such
 
 ```bash
 $GAMS_ROOT/scripts/linux/base_build.sh help
-``
+```
 
 
 ***
