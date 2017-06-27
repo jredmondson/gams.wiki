@@ -231,7 +231,7 @@ export GAMS_ROOT=$PROJECTS_ROOT/gams
 # If you used the copy and paste instructions above, the Oracle VM and JDK should be installed to the following
 export JAVA_HOME=`/usr/libexec/java_home`
 
-export DYLD_LIBRARY_PATH=$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib:$LD_LIBRARY_PATH
 export PATH=$ACE_ROOT/bin:$MADARA_ROOT/bin:$GAMS_ROOT/bin:$PATH
 ################ END ENVIRONMENT VARIABLES. Log out and back in for this to take effect
 ################################################################################################
