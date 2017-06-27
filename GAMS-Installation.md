@@ -1,5 +1,3 @@
-SourceForge is not working right now, so we have temporarily moved MADARA to GitHub. It can be accessed at https://github.com/jredmondson/madara.
-
 ***
 
 # Introduction
