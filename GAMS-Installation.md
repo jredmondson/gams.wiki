@@ -9,7 +9,7 @@ We do not currently have an automated build system for GAMS packaging, but we do
 # Contents
 
 **Linux Build Options**
-* [Linux Build Scripts](#linux-build-scripts)
+* [Linux Build Scripts](#linux-build-scripts)  *preferred!*
 * [Linux MPC Build](#linux)
 
 **Mac Build Options**
