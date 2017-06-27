@@ -172,6 +172,13 @@ $GAMS_ROOT/scripts/linux/base_build.sh gams ros
 
 This will not attempt to install prereqs or any of the other software (such as ACE or MADARA), but will do a git pull inside of the `$GAMS_ROOT` directory and then remake GAMS with ROS support.
 
+Help is built-in. To print options, pass in an argument that doesn't exist--such as "help"
+
+```bash
+$GAMS_ROOT/scripts/linux/base_build.sh help
+``
+
+
 ***
 
 # Mac OS X
