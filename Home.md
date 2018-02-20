@@ -4,7 +4,7 @@
 
 ## Getting Started
 
-Powerpoint Tutorials: [[All tutorials|Tutorial-Series-(C)]]
+Tutorials: [[Powerpoint tutorials|Tutorial-Series-(C)]] | [[Youtube tutorials|https://www.youtube.com/watch?v=Qvl3YriLMYI&list=PLSNlEg26NNpwi4ggcPYU8JvS1aVtV60_z]]
 
 *More Detailed information*:   
 Installation: [[GAMS Installation|GAMS Installation]]  
