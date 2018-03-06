@@ -336,7 +336,7 @@ Open a Visual Studio developer command prompt by going to Start->All programs->V
 The `build_c++.bat` script is itself an alias to a specific argument list call of `base_build.bat`. Specifically, `build_c++.bat` does the following:
 
 ```bash
-%GAMS_ROOT%\scripts\windows\base_build.bat ace madara gams vrep vrep-config %*
+%GAMS_ROOT%\scripts\windows\base_build.bat ace madara gams vrep vrep-config
 ```
 
 So, by passing in tests to build_c++.bat, we are essentially appending the option to the list of arguments to base_build.bat. tests asks the build system to also compile the GAMS and MADARA tests. If we had only specified building GAMS and tests, then the system would have only built the GAMS tests.
