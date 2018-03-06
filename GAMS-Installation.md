@@ -63,6 +63,8 @@ git clone git://git.code.sf.net/p/madara/code $PROJECT_HOME/madara
 git clone https://github.com/jredmondson/gams $PROJECT_HOME/gams
 ```
 
+Please note that there is an alternate MADARA repository on Github that is mirrored as much as possible. If there are any problems accessing the repository at Sourceforge, please try downloading from the Github project here: https://github.com/jredmondson/madara
+
 The Android build requires the [Android NDK](https://developer.android.com/ndk/downloads/index.html). 
 The Linux version is a self-extracting binary. After downloading the binary, do the following in a 
 terminal in the directory with the binary:
