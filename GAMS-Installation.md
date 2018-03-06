@@ -162,7 +162,11 @@ Build C++ with ROS support
 $GAMS_ROOT/scripts/linux/base_build.sh prereqs ace madara gams ros
 ```
 
-NOTES: By default, the `base_build.sh` script will download ACE, GAMS, MADARA, and VREP to the directory you are calling `base_build.sh` from. If you want it to rebuild pre-existing installations, then you need to set ACE_ROOT, GAMS_ROOT, MADARA_ROOT, and VREP_ROOT to other locations on your harddrive.
+NOTES: 
+
+If you have trouble downloading/installing MADARA from Sourceforge, try installing it from the mirrored Github repository instead at https://github.com/jredmondson/madara.
+
+By default, the `base_build.sh` script will download ACE, GAMS, MADARA, and VREP to the directory you are calling `base_build.sh` from. If you want it to rebuild pre-existing installations, then you need to set ACE_ROOT, GAMS_ROOT, MADARA_ROOT, and VREP_ROOT to other locations on your harddrive.
 
 To update an existing installation, you can call the above scripts again with the arguments detailing what you would like to update (e.g. madara for updating MADARA), and the script will only update what you ask it to update.
 
