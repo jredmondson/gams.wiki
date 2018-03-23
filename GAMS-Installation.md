@@ -399,7 +399,7 @@ Compile the Visual Studio solutions in the following order:
 
 # Windows automated installer
 
-This type of installation is typically not recommended by marginally supported. We have uploaded a Windows Nullsoft installer for GAMS, MADARA and ACE installation with Visual Studio 2013 and VREP 3.3.1 linkage. You can find the installer here:
+This type of installation is typically not recommended but marginally supported (and very behind in version). We have uploaded a Windows Nullsoft installer for GAMS, MADARA and ACE installation with Visual Studio 2013 and VREP 3.3.1 linkage. You can find the installer here:
 
 [GAMS 1.0.0 Installer for Visual Studio 2013](https://github.com/jredmondson/gams/blob/installers/gams_1.0.0_installer.exe?raw=true)
 
