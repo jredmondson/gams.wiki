@@ -49,7 +49,7 @@ After opening the Visual Studio project, compile the project with the settings u
 
 Generating/compiling project in Linux terminal
 ```bash
-cd %PROGRAM_LOCATION%
+cd $PROGRAM_LOCATION
 mwc.pl -type gnuace workspace.mwc
 make
 ```
