@@ -35,8 +35,8 @@ Each of these have `agent.{.id}.` as a prefix.
 | command       | String            | Command for the agent to execute                               |
 | command.size  | Integer           | Number of arguments passed to the command                       |
 | command.{i}   | Multi-Type Array  | Arguments for the command. `i` goes from 0 to `command.size`    |
-| source        | Double[2]         | Location that agent is moving from                             |
-| dest          | Double[2]         | Location that agent is moving towards                          |
-| home          | Double[2]         | Home location for the agent                                    |
+| source        | Double[3]         | Location that agent is moving from                             |
+| dest          | Double[3]         | Location that agent is moving towards                          |
+| home          | Double[3]         | Home location for the agent                                    |
 | location      | Double[3]         | Last known location of agent                                   |
 | mobile        | Integer           | Set to 1 if agent is mobile                                    |
