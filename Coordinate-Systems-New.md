@@ -1,3 +1,5 @@
+### This document is for the frame_tree_feature branch.
+
 GAMS' coordinate system capabilities, contained within the
 [`gams::pose`](http://jredmondson.github.io/gams/docs/cpp/d3/d79/namespacegams_1_1pose.html)
 namespace, are designed to provide easy conversion between different kinds of
