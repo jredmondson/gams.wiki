@@ -68,6 +68,12 @@ specify frames that are rotated with respect to another. Position objects keep a
 reference to their frame, so you must ensure that a frame object outlives any
 positions belonging to it.
 
+There are additional reference frame related types, including `ReferenceFrameVersion`,
+`ReferenceFrameIdentity`, and `ReferenceFrameType`. These are implementation details,
+hidden behind the `ReferenceFrame` facade. Users should not reference these directly,
+except to compare the return value of `ReferenceFrame::type()` to either `pose::Cartesian`
+or `pose::GPS`.
+
 # Coordinate Types
 
 GAMS supports seven coordinate types; three base:
@@ -77,14 +83,17 @@ and
 [`Pose`](http://jredmondson.github.io/gams/docs/cpp/dd/d61/classgams_1_1pose_1_1Pose.html).
 
 And two levels of derivatives:
-[`Velocity`](http://jredmondson.github.io/gams/docs/cpp/d6/d4a/classgams_1_1pose_1_1Velocity.html)
-[`Acceleration`](http://jredmondson.github.io/gams/docs/cpp/d6/d4a/classgams_1_1pose_1_1Acceleration.html)
-[`AngularVelocity`](http://jredmondson.github.io/gams/docs/cpp/d6/d4a/classgams_1_1pose_1_1AngularVelocity.html)
-[`AngularAcceleration`](http://jredmondson.github.io/gams/docs/cpp/d6/d4a/classgams_1_1pose_1_1AngularAcceleration.html)
+[`Velocity`](http://jredmondson.github.io/gams/docs/cpp/dc/d74/classgams_1_1pose_1_1Velocity.html)
+[`Acceleration`](http://jredmondson.github.io/gams/docs/cpp/d8/d9b/classgams_1_1pose_1_1Acceleration.html)
+[`AngularVelocity`](http://jredmondson.github.io/gams/docs/cpp/d7/d98/classgams_1_1pose_1_1AngularVelocity.html)
+[`AngularAcceleration`](http://jredmondson.github.io/gams/docs/cpp/dc/d8c/classgams_1_1pose_1_1AngularAcceleration.html)
 
 All coordinates bind to a frame (the first argument of any constructor). If you
 construct a coordinate of any type omitting the frame argument, it will bind to
 the default reference frame, a Cartesian frame that has no parent.
+
+There a few base classes that the above types inherit from. These are implementation
+details, and are not relevant to most users of GAMS directly.
 
 ## Position
 
