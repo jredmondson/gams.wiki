@@ -55,8 +55,8 @@ any frames in the resulting tree. For example:
     // Latitude/Longitude frame representing planet Earth
     const ReferenceFrame &earth_frame = gps_frame();
 
-    // Cartesian frame representing a house, at the given Longitude and Latitude
-    CartesianFrame house_frame("House", Position(earth_frame,-79.9500588, 40.4464481));
+    // Cartesian frame representing a house, at the given Latitude and Longitude
+    CartesianFrame house_frame("House", Position(earth_frame, 40.4464481, -79.9500588));
 
     // Cartesian frame representing a given room in the house, centered at
     // 10 meters East and 20 meters North of the above point
@@ -102,7 +102,7 @@ any type of 3-dimensional coordinate system (there aren't separate classes for
 GPS vs Cartesian coordinates). `Position` provides methods for accessing those
 coordinates according to various naming conventions:
 
-    Position earth_loc(earth_frame, -79.9494575, 40.4465197);
+    Position earth_loc(earth_frame, 40.4465197, -79.9494575);
     earth_loc.lat(); // Latitude (40.4465197)
     earth_loc.lng(); // Longitude (-79.9494575)
     earth_loc.alt(); // altitude (0 meters above surface, the default)
