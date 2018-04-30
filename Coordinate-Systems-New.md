@@ -30,6 +30,14 @@ belong to. Reference frames can embed within other frames, allowing for
 transformations between those frames. ReferenceFrames are reference counted
 to ensure they live as long as any child frames, or coordinates using them.
 
+A `ReferenceFrame` has an ID. This ID can be specified at time of creation;
+otherwise, it will receive a random unique ID. Either way, this ID should be
+unique across all `KnowledgeBase`s a process might save `ReferenceFrame`s to.
+Random IDs are generated lazily, as needed. This saves the cost of generating
+one for short lived temporary frames. Call the `has_id()` method to determine
+if a `ReferenceFrame` already has an ID; calling `id()` will generate one
+automatically.
+
 GAMS supports two kinds of reference frames: Cartesian, and GPS. Cartesian
 is the default, and will be used if no other kind is specified.
 
@@ -289,6 +297,13 @@ structures. They have no connection to a `KnowledgeBase`. You can use the
 will be stored based on its ID and version for later lookup with `load`, which
 loads a given `ReferenceFrame`. For example:
 
+    // These functions not provided by GAMS
+    double get_sensed_x();
+    double get_sensed_x();
+    uint64_t get_timestamp();
+
+    ...
+
     double x = get_sensed_x(), y = get_sensed_y();
     uint64_t time = get_timestamp();
     ReferenceFrame sensor_frame("Sensor", Position(x, y), time);
@@ -321,3 +336,37 @@ If `load_tree` cannot find a consistent tree which satisfies the timestamp
 given, or if the frames given are not part of the same frame tree (no path
 through parent frames can transform between them), or if any of the IDs given
 do not exist in the knowledge base, the returned vector will be empty.
+
+Nte that `save` only saves a single frame, not an entire tree. Ensure you are
+saving the entire ancestry of frames you need.
+
+The `gps_frame()` and `default_frame()` frames are not saved by default.
+You will need to save them yourself, if they are in the ancestry of any
+frames you wish to save, to each `KnowledgeBase` where you wish to save
+such frames. This should typically be done at the start of your controller.
+
+# Producing Frames
+
+Some threads might only need to produce `ReferenceFrame` objects and store
+them to the `KnowledgeBase`, such as a sensor polling thread. Such threads
+do not need to load any frames from the `KnowledgeBase`. You still need
+to specify the correct parent frame when saving a frame, though, but this
+parent frame need only have the correct ID. For example, suppose an encoder
+for a wheel sensor produces the frame id "LeftFrontWheel", with parent frame
+"LeftFrontAxle":
+
+    // These functions not provided by GAMS
+    double get_left front encoder();
+    uint64_t get_timestamp();
+
+    ...
+
+    double angle = get_left_front_encoder();
+    uint64_t time = get_timestamp();
+    ReferenceFrame parent("LeftFrontAxle", Pose()); // fake parent frame
+    ReferenceFrame me(parent, "LeftFrontWheel", Orientation(0, 0, angle), time);
+    me.save();
+
+It doesn't matter what the parent's frame actual ancestry is, or what its
+timestamp is, or its relationship to its parent, as long as you don't need
+to save the parent itself.
