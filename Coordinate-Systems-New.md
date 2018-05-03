@@ -364,7 +364,7 @@ for a wheel sensor produces the frame id "LeftFrontWheel", with parent frame
     double angle = get_left_front_encoder();
     uint64_t time = get_timestamp();
     ReferenceFrame parent("LeftFrontAxle", Pose()); // fake parent frame
-    ReferenceFrame me(parent, "LeftFrontWheel", Orientation(0, 0, angle), time);
+    ReferenceFrame me("LeftFrontWheel", Orientation(parent, 0, 0, angle), time);
     me.save();
 
 It doesn't matter what the parent's frame actual ancestry is, or what its
