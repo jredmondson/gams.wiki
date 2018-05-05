@@ -16,7 +16,7 @@ GAMS Agents are composed of a Controller, one or more high-level algorithms, and
 
 The BaseController controls the execution of algorithms, platforms, network operations, and knowledge checkpointing. The process of managing algorithms, platforms, network transports, and checkpointing is shown below. Checkpointing can be done as full context saves in individual files based on a monotonic, incrementing counter on send or loop hertz, or it can be the diff of changed knowledge since the last checkpoint.
 
-![Agent Controller Management](https://imgur.com/NsG7rwA.png)
+![Agent Controller Management](https://imgur.com/LB5k511.png)
 
 An algorithm tends to be a high-level operation, e.g., explore a 2D map, that is decoupled from platforms. GAMS includes many high-level algorithms that may be useful while developing your own robotics platforms.
 
