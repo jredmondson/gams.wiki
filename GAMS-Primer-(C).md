@@ -8,123 +8,40 @@ The Group Autonomy for Mobile Systems (GAMS) project is intended to provide port
 Collaboration amongst agents is facilitated via the [MADARA project](https://sourceforge.net/projects/madara/), which provides portable threading, networking, and knowledge and reasoning services for C++, Java, and Python (we hope to support Python via MADARA once the C++ and Java libraries are solid). MADARA supports Intel and ARM architectures as well as operating systems like Windows, Linux, Android, Mac, etc. For networking, it provides several stock transports like UDP unicast, broadcast and multicast as well as two vendor implementations of the OMG DDS standard (namely [PrismTech's](http://www.prismtech.com/dds-community) and [RTTI's](http://www.rti.com/products/dds/) implementations).
 
 ***
-# Agent Model
+# Agent Model and Standard GAMS Paradigms
 
-The execution of agent logic in the GAMS middleware is based on the IBM MAPE-K loop construct. In MAPE-K, an agent's internal logic is broken down into a Monitor, Analyze, Plan and Execute phase (MAPE), guided by and while interacting with a knowledge base (K). Any information a developer feels is necessary for the agent's logic is typically stored in this knowledge base in whatever form is appropriate--e.g., strings, doubles, integers, binary files, images, etc. This information is used by the agent or other agents who have been informed of knowledge to help with responding to the environment, planning future steps, avoiding danger areas, etc.
+GAMS Agents are composed of a Controller, one or more high-level algorithms, and a platform driver. High-level algorithms are executed by the Agent in a Monitor, Analyze, Plan, Execute loop, known as the IBM MAPE-K loop. All entities in the GAMS agent interact with each other and with other agents through the MADARA [KnowledgeBase](http://jredmondson.github.io/madara/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html).
 
-![GAMS Architecture](http://i.imgur.com/uLB6xv0.png)
+![Base Paradigm](https://imgur.com/ZcFN8jR.png)
 
-The most common interaction with GAMS is via creating a custom platform to be used by stock GAMS algorithms like area coverage, force protection, and formation movement. Another intended interaction is the creation of custom GAMS algorithms that may work with stock GAMS platforms like VREP simulation quadcopters and other types of simulated and real robotics systems.
+The BaseController controls the execution of algorithms, platforms, network operations, and knowledge checkpointing. The process of managing algorithms, platforms, network transports, and checkpointing is shown below. Checkpointing can be done as full context saves in individual files based on a monotonic, incrementing counter on send or loop hertz, or it can be the diff of changed knowledge since the last checkpoint.
 
-***
-# Creating Custom Platforms
+![Agent Controller Management](https://imgur.com/NsG7rwA.png)
 
-To create your own custom robotics, simulation or software agent platform, you need to extend the [BasePlatform](http://jredmondson.github.io/gams/docs/cpp/d0/df3/classgams_1_1platforms_1_1BasePlatform.html) class. The Base_Platform class provides an interface that must be implemented by the platform as well as useful variables for keeping track of common state information in the knowledge base.
+An algorithm tends to be a high-level operation, e.g., explore a 2D map, that is decoupled from platforms. GAMS includes many high-level algorithms that may be useful while developing your own robotics platforms.
 
-All abstract methods must be implemented but may be left empty for null operations. For instance, robotics platforms are unlikely to implement any useful actions in the `takeoff` or `land` methods. Once you have implemented all of the methods in your derived class, you are now ready to create an instance of the class and pass it to the GAMS controller for usage with any supported algorithm.
+Each platform has a threader that manages its own threads through the MADARA [Threader](http://jredmondson.github.io/madara/d8/de5/classmadara_1_1threads_1_1Threader.html), which provides a handle to the KnowledgeBase and also a deterministic thread hertz. Blasting (e.g, running at infinite hertz) is allowed but discouraged. The design process for GAMS focuses on control, timing, and ultimately verifiability.
 
-***
-# Creating Custom Algorithms
+![Platform Thread Management](https://imgur.com/tggulCx.png)
 
-To create your own custom algorithm for simulations or real-world robotics, you need to extend the [BaseAlgorithm](http://jredmondson.github.io/gams/docs/cpp/d1/dbe/classgams_1_1algorithms_1_1BaseAlgorithm.html) class. The Base_Algorithm class provides an interface that must be implemented by the algorithm as well as useful variables for keeping track of common algorithm state in the knowledge base.
+Typical platform threads may include a local planner, global planner, camera analyzer, map builder, and state estimator. Each thread communicates with each other over the thread-safe KnowledgeBase.
 
-Unlike BasePlatform which has many functions, algorithms derived from BaseAlgorithm only require the implementation of the appropriate MAPE-K methods, namely _analyze_, _plan_ and _execute_.
+It is possible to also provide a Threader to a high-level algorithm. This is useful if a high-level algorithm has a long-running task, such as an A* search through a large state space. Such a thread-enabled paradigm for algorithms is depicted in the following.
 
-***
-# Debugging Your Work
+![Threaded Algorithm Paradigm](https://imgur.com/pi9Sl7c.png)
 
-GAMS provides several features for debugging custom platforms and algorithms. The most straight-forward debugging features are [DebugAlgorithm](http://jredmondson.github.io/gams/docs/cpp/d6/d58/classgams_1_1algorithms_1_1DebugAlgorithm.html) and [DebugPlatform](http://jredmondson.github.io/gams/docs/cpp/d7/df2/classgams_1_1platforms_1_1DebugPlatform.html). These implementations of BaseAlgorithm and BasePlatform print the execution trace of the MAPE-K operations. The printouts include the ids of the agents along with the number of algorithm executes called up to the point of the printout.
+The Agent model can be extended further with thread-enabled Agent Controllers. This is useful if there is a need to augment the default GAMS controller execution model with a smarter or mission-enabled execution model. Typically, this is done by extending BaseController and overriding the system_analyze function with new logic. By default, the system_analyze function checks for new user requests for high-level algorithms, changes to logging levels, hertz rates, or other flags/statuses in the KnowledgeBase.
 
-In the following code block, a custom platform called Custom_Platform is paired with the Debug_Algorithm (initialized in this case with the named platform "debug").
+The Agent Controller could be further extended with threads to allow for analytics that analyze state over a longer period of time. If this state is platform-specific, then the thread should probably be put in the Platform instead of the Agent  Controller. Threads on the Agent Controller should be high-level, controller-specific threads. This will result in cleaner code that other developers can more easily debug and understand.
 
-```java
-// include relevant GAMS headers
-#include "gams/controllers/BaseController.h"
-
-// create shortcuts to MADARA classes and namespaces
-namespace engine = madara::knowledge;
-namespace controllers = gams::controllers;
-
-// perform main logic of program
-int main (int argc, char ** argv)
-{
-  // create knowledge base and a control loop
-  engine::KnowledgeBase knowledge;
-  controllers::Base loop (knowledge);
-
-  /**
-   * initialize variables for platforms and algorithms.
-   * We give our agent id 0 and indicate that up to 4 agents
-   * are participating.
-   **/
-  loop.init_vars (0, 4);
-  
-  // initialize the platform and algorithm
-  loop.init_algorithm ("debug");
-  loop.init_platform (new Custom_Platform ());
-
-  // run the MAPE-K loop at 1hz for 50s
-  loop.run_hz (1.0, 50.0);
-
-  // print all knowledge values
-  knowledge.print ();
-
-  return 0;
-}
-```
-Another debugging feature is shown in the above code snippet. ``knowledge.print()`` prints all knowledge in the knowledge base. You can use this throughout your algorithm or platform classes to check to see what modifications are happening.
-
-If you are looking for printing features for knowledge coming in and out of agents, you can use Knowledge filters on receive, send, or rebroadcast. The MADARA guide series presents examples of how to see what is being sent and received in the [Aggregate Record Filters section](http://sourceforge.net/p/madara/wiki/InteractingWithTheTransport/#4b-aggregate-record-filters)
+![Threaded Controller Paradigm](https://imgur.com/7UQkm1i.png)
 
 ***
-# Connecting Agents Together
+# Blocking Operations
 
-Connecting agents together in GAMS is done via networking knowledge bases together. To network knowledge bases, developers must pass in a transport settings class into the knowledge base before creating the GAMS controller. We extend the earlier example to simply connect the agent to any other MADARA-enabled agents via IP multicast at 239.255.0.1 and port 4150.
+The Algorithm analyze, plan, and execute and the Platform sense methods should not block the caller for any reason. These functions should be implemented minimally. If anything must run for a long time, then a thread should be created that extends the MADARA BaseThread, and this thread should be attached to an appropriate GAMS Agent entity (e.g., Platform, Algorithm, or Controller).
 
-
-```java
-// include relevant GAMS headers
-#include "gams/controllers/BaseController.h"
-
-// create shortcuts to MADARA classes and namespaces
-namespace engine = madara::knowledge;
-namespace transport = madara::transport;
-namespace controllers = gams::controllers;
-
-// perform main logic of program
-int main (int argc, char ** argv)
-{
-  // Define network transport settings for multicast
-  transport::QoSTransportSettings settings;
-  settings.hosts.push_back ("239.255.0.1:4150");
-  settings.type = madara::transport::MULTICAST;
-
-  // create knowledge base and a control loop
-  engine::KnowledgeBase knowledge ("", settings);
-  controllers::Base loop (knowledge);
-
-  /**
-   * initialize variables for platforms and algorithms.
-   * We give our agent id 0 and indicate that up to 4 agents
-   * are participating.
-   **/
-  loop.init_vars (0, 4);
-  
-  // initialize the platform and algorithm
-  loop.init_algorithm ("debug");
-  loop.init_platform (new CustomPlatform ());
-
-  // run the MAPE-K loop at 1hz for 50s
-  loop.run_hz (1.0, 50.0);
-
-  // print all knowledge values
-  knowledge.print ();
-
-  return 0;
-}
-```
-
-A more realistic test would use command line arguments to set the id and processes (what we pass into init_vars). We leave that as an exercise to the reader.
+If you do take too long inside of sense, analyze, plan, execute, or system_analyze, then you will also block the Controller's ability to send knowledge over the network or to save checkpoints. This will result in running the controller at a lower loop_hertz and send_hertz that specified by the user, which is discouraged.
 
 ***
 C++ Guides: **GAMS Primer** | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]] | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]   
