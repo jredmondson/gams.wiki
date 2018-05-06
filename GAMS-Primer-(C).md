@@ -44,4 +44,11 @@ The Algorithm analyze, plan, and execute and the Platform sense methods should n
 If you do take too long inside of sense, analyze, plan, execute, or system_analyze, then you will also block the Controller's ability to send knowledge over the network or to save checkpoints. This will result in running the controller at a lower loop_hertz and send_hertz that specified by the user, which is discouraged.
 
 ***
+# Youtube Tutorial Series
+
+We have worked with the Software Engineering Institute at Carnegie Mellon University to produce a Youtube series on creating distributed artificial intelligence with the GAMS. It walks developers through creating their own high-level algorithms for formations that work in simulations and in the real-world. You will be able to program your own demo at the conclusion.
+
+[Youtube Tutorial Series](https://www.youtube.com/watch?v=Qvl3YriLMYI&list=PLSNlEg26NNpwi4ggcPYU8JvS1aVtV60_z)
+
+***
 C++ Guides: **GAMS Primer** | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]] | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]   
