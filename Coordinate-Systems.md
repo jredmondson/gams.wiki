@@ -1,3 +1,5 @@
+### This document is for the frame_tree_feature branch.
+
 GAMS' coordinate system capabilities, contained within the
 [`gams::pose`](http://jredmondson.github.io/gams/docs/cpp/d3/d79/namespacegams_1_1pose.html)
 namespace, are designed to provide easy conversion between different kinds of
@@ -362,8 +364,8 @@ for a wheel sensor produces the frame id "LeftFrontWheel", with parent frame
     double angle = get_left_front_encoder();
     uint64_t time = get_timestamp();
     ReferenceFrame parent("LeftFrontAxle", Pose()); // fake parent frame
-    ReferenceFrame me(parent, "LeftFrontWheel", Orientation(0, 0, angle), time);
-    me.save();
+    ReferenceFrame me("LeftFrontWheel", Orientation(parent, 0, 0, angle), time);
+    me.save(kb);
 
 It doesn't matter what the parent's frame actual ancestry is, or what its
 timestamp is, or its relationship to its parent, as long as you don't need

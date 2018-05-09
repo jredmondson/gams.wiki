@@ -6,6 +6,43 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Alg
 GAMS provides many debugging features. The most powerful of these is a configurable logging system based on the [MADARA Logger](http://madara.sourceforge.net/docs/cpp/de/de4/classmadara_1_1logger_1_1Logger.html). Additionally, GAMS exposes a [KnowledgeBase](http://madara.sourceforge.net/docs/cpp/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html) and special status variables and containers that track interactions between algorithms and platforms.
 
 ***
+# Checkpointing
+
+Checkpointing is the practice of saving a KnowledgeBase so that it may be used or referred to later. Example applications include forensic analysis, replay, and even rollbacks to previous state. Ultimately, the GAMS features are a direct correlation to MADARA's [checkpointing features](https://sourceforge.net/p/madara/wiki/Checkpointing/). However, the integration into the Agent BaseController is very specific. So, we'll briefly discuss this.
+
+The BaseController checkpointing features require settings [ControllerSettings](http://jredmondson.github.io/gams/docs/cpp/d0/dc2/classgams_1_1controllers_1_1ControllerSettings.html) that enable checkpointing be done in a certain way. There are two class members that you may find useful, and they interplay with the send_hertz and loop_hertz variables.
+
+The first useful variable is `checkpoint_prefix`, which specifies where in the filesystem and any additional filename prefixes that you want checkpoints to be saved to. It is common to create a directory in the current directory where you are running a custom controller and include the directory, at the least, in the `checkpoint_prefix` variable.
+
+The second useful variable is the `checkpoint_strategy`, which is a bitmask that contains one or more of the CheckpointStrategies enums. The enums possible are the following:
+
+```java
+CHECKPOINT_NONE = 0,
+CHECKPOINT_EVERY_LOOP = 1,
+CHECKPOINT_EVERY_SEND = 2,
+CHECKPOINT_SAVE_DIFFS = 4,
+CHECKPOINT_SAVE_FULL_CONTEXTS = 8,
+CHECKPOINT_SAVE_ONE_FILE = 16
+```
+`checkpoint_strategy` requires at least CHECKPOINT_EVERY_LOOP or CHECKPOINT_EVERY_SEND to be enabled for any checkpoints to be saved by the Agent Controller. The different strategies should be logically or'd together with the pipe (|). For instance, if you would like a diff-based checkpoint to be saved and layered onto the same file every loop, you could do something like this:
+
+```java
+settings.checkpoint_strategy = CHECKPOINT_EVERY_LOOP | CHECKPOINT_SAVE_DIFFS | CHECKPOINT_SAVE_ONE_FILE = 16;
+
+// note that there are convenience enums that will help accomplish the same thing
+settings.checkpoint_strategy = CHECKPOINT_EVERY_LOOP | CHECKPOINT_SAVE_DIFFS_IN_ONE_FILE;
+```
+
+To print out the contents of a checkpoint, it is easiest to probably use the karl interpreter that comes with MADARA. For instance, if you have a checkpoint at `my_checkpoint_0.kb`, you can load and print it out with the following:
+
+```java
+$MADARA_ROOT/bin/karl -0b my_checkpoint_0.kb -k
+```
+
+You can find out more useful checkpointing tidbits on the MADARA [Checkpointing Wiki](https://sourceforge.net/p/madara/wiki/Checkpointing/)
+
+
+***
 # Logging
 
 Logging is the practice of printing messages to an output sink, usually to help with tracing execution of software. GAMS supports logging internal messages to any combination of terminal windows, system loggers, and files.
