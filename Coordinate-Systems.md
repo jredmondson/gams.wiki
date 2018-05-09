@@ -345,6 +345,32 @@ You will need to save them yourself, if they are in the ancestry of any
 frames you wish to save, to each `KnowledgeBase` where you wish to save
 such frames. This should typically be done at the start of your controller.
 
+# Frame Expiration
+
+By default, all saved frames with all timestamps are stored in the
+`KnowledgeBase` indefinitely. By setting frame expiry, old frames will be
+cleaned out as new ones are saved. You can set expiry in three ways:
+
+1. Pass the expiry age as a second parameter to `ReferenceFrame::save()`
+2. Set the expiry age for a frame ID, by calling `ReferenceFrame::expiry()`
+on a frame of that ID.
+3. Set a global default expiry, by calling `ReferenceFrame::default_expiry()`.
+This global default will apply to all new frame IDs, but not those that already
+exist.
+
+When an expiry applies to a save operation, from any of the above (precedence
+going to first on the list), any frames older than the given age relative
+to the frame being saved will be removed from the `KnowledgeBase`. An expiry
+of -1, the default, will not expire any frames. If a frame is saved with
+timestamp -1, and expiry other than -1, all other copies of that frame ID will
+be deleted.
+
+Note that deleting entries from the `KnowledgeBase` can be dangerous. The
+`ReferenceFrame` interface provided by GAMS ensures safety for accesses through
+itself, but if you access the variables directly vi Madara, be sure no
+outstanding `VariableReference` or `Madara` containers exist that reference the
+underlying Madara variables of the expiring `ReferenceFrame`.
+
 # Producing Frames
 
 Some threads might only need to produce `ReferenceFrame` objects and store
