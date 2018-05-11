@@ -335,13 +335,26 @@ given, or if the frames given are not part of the same frame tree (no path
 through parent frames can transform between them), or if any of the IDs given
 do not exist in the knowledge base, the returned vector will be empty.
 
-Nte that `save` only saves a single frame, not an entire tree. Ensure you are
+Note that `save` only saves a single frame, not an entire tree. Ensure you are
 saving the entire ancestry of frames you need.
 
 The `gps_frame()` and `default_frame()` frames are not saved by default.
 You will need to save them yourself, if they are in the ancestry of any
 frames you wish to save, to each `KnowledgeBase` where you wish to save
 such frames. This should typically be done at the start of your controller.
+
+# Frame Storage Location
+
+By default, all frames are stored with a `".gams.frames"` prefix in the
+`KnowledgeBase`. This keeps them in a well-known location for later
+loading. This prefix also implies that frames are kept local, and not
+sent to other agents. To override this prefix, each load and save function
+can take a `prefix` argument as final argument. You must pass the same
+prefix to `save` and `load`/`load_tree`. Load operations will only look at
+a single prefix, so each prefix must hold complete trees, including any
+default frames, to be useful. If you save frames without a "." at that start,
+the frame data will be sent to other agents, if the `KnowledgeBase` is configured
+with transports appropriately.
 
 # Frame Expiration
 
