@@ -382,6 +382,14 @@ itself, but if you access the variables directly vi Madara, be sure no
 outstanding `VariableReference` or `Madara` containers exist that reference the
 underlying Madara variables of the expiring `ReferenceFrame`.
 
+# FrameStore
+
+The `FrameStore` object encapsulates the information needed to load and store
+frames, providing a minimal interface, in-place of the direct KnowledgeBase
+used in the interface described above. It is constructed with a KnowledgeBase
+value, optional prefix, and optional expiry. Call `load`/`load_tree`/`save` on
+the FrameStore object to use the saved values.
+
 # Producing Frames
 
 Some threads might only need to produce `ReferenceFrame` objects and store
