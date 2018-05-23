@@ -16,6 +16,8 @@ The conversion process is defined in a mapfile which assigns a madara variable n
 
   [-m|--map-file file]                 File with filter and mapping information
 
+  [-y|--frequency hz]                  Checkpoint frequency (default: checkpoint with each message in the bagfile [= checkpoint with each lamportclock tick])
+
 ## Mapfile
 The mapfile defines the conversion process and selects the topics which should be converted.
 It consists of two components. The first component is the definition of the handling of the transform tree. To do so the `world_frame:` and `base_frame:` have to be defined. These frames are used to calculate the agents location and orientation (`agents.[id].location` and `agents.[id].orientation`). In addition to that the topic `/tf` has to be enabled for conversion.
