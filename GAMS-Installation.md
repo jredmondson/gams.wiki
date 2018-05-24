@@ -92,10 +92,6 @@ default JDK with this:
 sudo apt-get install oracle-java7-set-default
 ```
 
-#ROS Support
-If you are intending to build GAMS to work with or along side a ROS based system, please be aware that GAMS is at the moment targeted to support *ROS Kame Kinetic*. It may work with other versions but support and development is targeted towards ROS Kinetic platforms. The base_build.sh script handles all dependencies that GAMS requires for ROS and manual effort is not required here. To see how to invoke a GAMS build w/ ROS enabled, continue reading.
-
-
 After following these instructions, the following values should be in your `.bashrc` file, an example is shown below:
 ```bash
 ############### ENVIRONMENT VARIABLES. FEEL FREE TO COPY THIS TO YOUR .BASHRC FILE ########################
@@ -165,6 +161,10 @@ Build C++ with ROS support
 ```bash
 $GAMS_ROOT/scripts/linux/base_build.sh prereqs ace madara gams ros
 ```
+
+### Notes on ROS Support:
+If you are intending to build GAMS to work with or along side a ROS based system, please be aware that GAMS is at the moment targeted to support *ROS Kame Kinetic*. It may work with other versions but support and development is targeted towards ROS Kinetic platforms. The above base_build.sh script handles all dependencies that GAMS requires for ROS if this is the case.
+
 
 NOTES: 
 
