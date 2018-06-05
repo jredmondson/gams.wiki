@@ -15,7 +15,7 @@ We do not currently have an automated build system for GAMS packaging, but we do
 * [Mac Build Scripts](#mac-os-x)
 
 **Windows Build Options**
-* [Windows MPC Build](#windows-with-v-rep)  
+* [Windows MPC Build](#windows)  
 
 ***
 
