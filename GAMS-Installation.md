@@ -53,11 +53,7 @@ Build C++ with ROS support
 $GAMS_ROOT/scripts/linux/base_build.sh prereqs ace madara gams ros
 ```
 
-### Notes on ROS Support:
-If you are intending to build GAMS to work with or along side a ROS based system, please be aware that GAMS is at the moment targeted to support *ROS Kame Kinetic*. It may work with other versions but support and development is targeted towards ROS Kinetic platforms. The above base_build.sh script handles all dependencies that GAMS requires for ROS if this is the case. Because of such ROS versioning, it is recommended that you stick to Ubuntu 16.04, not 18.
-
-
-NOTES: 
+### NOTES: 
 
 By default, the `base_build.sh` script will download GAMS, MADARA, and VREP to the directory you are calling `base_build.sh` from. If you want it to rebuild pre-existing installations, then you need to set GAMS_ROOT, MADARA_ROOT, and VREP_ROOT to other locations on your harddrive.
 
@@ -76,6 +72,10 @@ Help is built-in. To print options, pass in an argument that doesn't exist--such
 ```bash
 $GAMS_ROOT/scripts/linux/base_build.sh help
 ```
+
+### Notes on ROS Support:
+If you are intending to build GAMS to work with or along side a ROS based system, please be aware that GAMS is at the moment targeted to support *ROS Kame Kinetic*. It may work with other versions but support and development is targeted towards ROS Kinetic platforms. The above base_build.sh script handles all dependencies that GAMS requires for ROS if this is the case. Because of such ROS versioning, it is recommended that you stick to Ubuntu 16.04, not 18.
+
 
 
 ***
