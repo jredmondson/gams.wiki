@@ -148,54 +148,6 @@ The build scripts are located in `$GAMS_ROOT/scripts/mac`. Each of the files `bu
 
 # Windows
 
-## Prequisites
-
-* Perl ([ActiveState](https://www.perl.org/get.html#win32))
-* SVN ([TortoiseSVN](http://tortoisesvn.net/downloads.html))
-* Git ([TortoiseGit](http://download.tortoisegit.org/tgit/)), which requires [Git for Windows](https://git-scm.com/download/win)
-* Oracle JDK ([preferably 1.8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html))
-
-## Notes
-
-We will use %PROJECTS_DIR% to note a root directory for installing ACE, MADARA, and GAMS softwares into. This is for simplifying the explanation, and you can change the %PROJECTS_DIR% pointer to anywhere you like. In fact, you can download each wherever you want, as long as you update ACE_ROOT, MADARA_ROOT, and GAMS_ROOT environment variables appropriately.
-
-Please check your Java installation and update the export JAVA_HOME to the location of your Sun/Oracle JDK. Do not use OpenJDK, especially with Android.
-
-## Download ACE, MADARA, GAMS, V-REP
-
-Create three directories inside of %PROJECTS_DIR%: ace, madara, and gams. Right click on each of them and use TortoiseSVN and TortoiseGit to checkout or clone the appropriate repos to the target directories.
-
-* ACE: TortoiseSVN Checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE
-* MADARA: TortoiseGit Clone git://git.code.sf.net/p/madara/code (note that TortoiseGit will try to create a code directory by default. You can force it to not create the code directory by deleting that directory from the TortoiseGit window that comes up when you clone).
-* GAMS: TortoiseGit Clone https://github.com/jredmondson/gams.git (note that TortoiseGit will try to create a gams directory by default. You can force it to not create the gams directory by deleting that directory from the TortoiseGit window that comes up when you clone).
-* VREP: Download VREP from http://www.coppeliarobotics.com/downloads.html.
-
-## Set Environment Variables
-
-You're going to want to set a few environment variables in order to refer to ACE, MADARA, and GAMS in your installation. Most of them are required for your installation and programs to function correctly.
-
-On Windows, to change environment variables, you need to do the following. First, click your Start Menu, right click on "Computer", and then right click "Properties". This is shown in the image below.
-
-![Click Properties from your Computer](http://i.imgur.com/fXDJVpP.png)
-
-Click the "Environment Variables" button, and then set your environment variables in the User section. You can set them in the System section if you want other users to be able to develop GAMS applications. Here are the variables you need to setup.
-
-* ACE_ROOT needs to be set to inside the ACE_wrappers directory where you downloaded ACE to (e.g., %PROJECTS_DIR%\ace\ACE_wrappers)
-* MADARA_ROOT needs to be set to the directory MADARA is downloaded to (e.g., %PROJECTS_DIR%\madara)
-* GAMS_ROOT needs to be set to the directory GAMS is downloaded to (e.g., %PROJECTS_DIR%\gams)
-* PATH will need to have %ACE_ROOT%\lib;%ACE_ROOT%\bin;%MADARA_ROOT%\lib;%GAMS_ROOT%\lib added to it either in User or System
-* VREP_ROOT needs to be set to the directory where you can see the vrep executable
-
-And this is what the resulting Environment Variables dialog might look like:
-
-![Example Environment Variables setup](http://i.imgur.com/574VCbg.png)
-
-**IMPORTANT**: the ACE_ROOT, MADARA_ROOT, and GAMS_ROOT should point to locations that have "lib" directories inside of them. If you do not see a "lib" directory inside of %ACE_ROOT%, %MADARA_ROOT%, or %GAMS_ROOT%, adjust your environment variables to the locations that do have that directory inside of them.
-
-Do remember that if you are including VREP support, then VREP_ROOT will also need to be set appropriately.
-
-----
-
 To install on Windows in the current aceless branch (should be rolled into master soon), you should understand that the old build instructions at Sourceforge are slightly wrong. We are moving away from ACE (from the CORBA/ACE+TAO world) and are instead using STL and Boost where possible for threading, OS functionality, etc. The new requirements for installing base MADARA on Windows are the following:
 
 ***
@@ -262,5 +214,28 @@ gams.sln
 :: and that you build all tests for Release. All projects should likely be 64 bit on the target. Building for 32 bit
 :: will require setting %BOOST_ARCH% to x32 on the command line BEFORE you call mwc.pl above.
 ```
+
+## Set Environment Variables
+
+You're going to want to set a few environment variables in order to refer to ACE, MADARA, and GAMS in your installation. Most of them are required for your installation and programs to function correctly.
+
+On Windows, to change environment variables, you need to do the following. First, click your Start Menu, right click on "Computer", and then right click "Properties". This is shown in the image below.
+
+![Click Properties from your Computer](http://i.imgur.com/fXDJVpP.png)
+
+Click the "Environment Variables" button, and then set your environment variables in the User section. You can set them in the System section if you want other users to be able to develop GAMS applications. Here are the variables you need to setup.
+
+* MADARA_ROOT needs to be set to the directory MADARA is downloaded to (e.g., %PROJECTS_DIR%\madara)
+* GAMS_ROOT needs to be set to the directory GAMS is downloaded to (e.g., %PROJECTS_DIR%\gams)
+* PATH will need to have %ACE_ROOT%\lib;%ACE_ROOT%\bin;%MADARA_ROOT%\lib;%GAMS_ROOT%\lib added to it either in User or System
+* VREP_ROOT needs to be set to the directory where you can see the vrep executable
+
+And this is what the resulting Environment Variables dialog might look like:
+
+![Example Environment Variables setup](http://i.imgur.com/574VCbg.png)
+
+**IMPORTANT**: the MADARA_ROOT and GAMS_ROOT should point to locations that have "lib" directories inside of them. If you do not see a "lib" directory inside of %MADARA_ROOT% or %GAMS_ROOT%, adjust your environment variables to the locations that do have that directory inside of them.
+
+Do remember that if you are including VREP support, then VREP_ROOT will also need to be set appropriately.
 
 
