@@ -184,6 +184,8 @@ set GAMS_ROOT=%PROJECTS_ROOT%\gams
 set MPC_ROOT=%PROJECTS_ROOT%\MPC
 set PATH=%PATH%:%BOOST_ROOT%/stage/lib:%MADARA_ROOT%/lib:%GAMS_ROOT%/lib
 
+:: if building for VS 2015, also set the following:
+set BOOST_TOOLSET=vc140
 
 :: Download MPC (the build system we're currently using for MADARA)
 git clone https://github.com/DOCGroup/MPC.git %PROJECTS_ROOT%\MPC
@@ -239,5 +241,3 @@ And this is what the resulting Environment Variables dialog might look like:
 **IMPORTANT**: the MADARA_ROOT and GAMS_ROOT should point to locations that have "lib" directories inside of them. If you do not see a "lib" directory inside of %MADARA_ROOT% or %GAMS_ROOT%, adjust your environment variables to the locations that do have that directory inside of them.
 
 Do remember that if you are including VREP support, then VREP_ROOT will also need to be set appropriately.
-
-
