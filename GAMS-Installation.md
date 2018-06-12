@@ -40,17 +40,17 @@ $GAMS_ROOT/scripts/linux/base_build.sh prereqs madara gams vrep tests
 
 Build C++ with Tests and Java support
 ```bash
-$GAMS_ROOT/scripts/linux/base_build.sh prereqs ace madara gams vrep tests java
+$GAMS_ROOT/scripts/linux/base_build.sh prereqs madara gams vrep tests java
 ```
 
 Build C++ with Tests and Android support
 ```bash
-$GAMS_ROOT/scripts/linux/base_build.sh prereqs ace madara gams vrep tests android
+$GAMS_ROOT/scripts/linux/base_build.sh prereqs madara gams vrep tests android
 ```
 
 Build C++ with ROS support
 ```bash
-$GAMS_ROOT/scripts/linux/base_build.sh prereqs ace madara gams ros
+$GAMS_ROOT/scripts/linux/base_build.sh prereqs madara gams ros
 ```
 
 ### General Linux Build Notes: 
