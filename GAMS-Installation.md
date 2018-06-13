@@ -28,7 +28,7 @@ sudo apt-get update
 sudo apt-get install git-core
 export GAMS_ROOT=$HOME/gams
 export CORES=4
-git clone -b aceless --single-branch https://github.com/jredmondson/gams $GAMS_ROOT
+git clone -b master --single-branch --depth 1 https://github.com/jredmondson/gams $GAMS_ROOT
 ```
 
 After you've downloaded GAMS via the above, you have a lot of choices. You can run any of the following scripts at any time. If you have already built GAMS once, calling these again will upgrade from repository to latest version. Note that when upgrading, you can choose which upgrades you want to do. For instance, if you want to only upgrade GAMS, you can call `base_build.sh` with no options. However, tests will be required to build GAMS and MADARA tests.
@@ -148,7 +148,7 @@ The build scripts are located in `$GAMS_ROOT/scripts/mac`. Each of the files `bu
 
 # Windows
 
-To install on Windows in the current aceless branch (should be rolled into master soon), you should understand that the old build instructions at Sourceforge are slightly wrong. We are moving away from ACE (from the CORBA/ACE+TAO world) and are instead using STL and Boost where possible for threading, OS functionality, etc. The new requirements for installing base MADARA on Windows are the following:
+To install on Windows, you should understand that the old build instructions at Sourceforge are slightly wrong. We are moving away from ACE (from the CORBA/ACE+TAO world) and are instead using STL and Boost where possible for threading, OS functionality, etc. The new requirements for installing base MADARA on Windows are the following:
 
 ***
 
