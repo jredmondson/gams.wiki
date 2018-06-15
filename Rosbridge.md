@@ -1,6 +1,6 @@
 # Rosbridge
 
-The rosbridge transprots allows the connection of a madara/gams system to a running ROS master.
+The rosbridge transport allows the connection of a madara/gams system to a running ROS master.
 It provides communication in both directions - so ROS messages are subscribed and the results are added to the knowledgebase as well as changes to the knowledgebase result in the publication of ROS messages.
 
 ## How to configure a rosbridge
