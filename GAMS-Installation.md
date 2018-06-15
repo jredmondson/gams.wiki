@@ -182,17 +182,19 @@ set PROJECTS_ROOT=C:\code
 set MADARA_ROOT=%PROJECTS_ROOT%\madara
 set GAMS_ROOT=%PROJECTS_ROOT%\gams
 set MPC_ROOT=%PROJECTS_ROOT%\MPC
+set EIGEN_ROOT=%PROJECTS_ROOT%\eigen
 set PATH=%PATH%:%BOOST_ROOT%/stage/lib:%MADARA_ROOT%/lib:%GAMS_ROOT%/lib
 
 :: if building for VS 2015, also set the following:
 set BOOST_TOOLSET=vc140
 
 :: Download MPC (the build system we're currently using for MADARA)
-git clone https://github.com/DOCGroup/MPC.git %PROJECTS_ROOT%\MPC
+git clone https://github.com/DOCGroup/MPC.git %MPC_ROOT%
+git clone https://github.com/eigenteam/eigen-git-mirror.git %EIGEN_ROOT%
 
 :: Do a git clone of MADARA into a directory you want MADARA installed into
-git clone -b master https://github.com/jredmondson/madara %PROJECTS_ROOT%\madara
-git clone -b master https://github.com/jredmondson/gams %PROJECTS_ROOT%\gams
+git clone -b master https://github.com/jredmondson/madara %MADARA_ROOT%
+git clone -b master https://github.com/jredmondson/gams %GAMS_ROOT%
 
 :: Generate MADARA build files with whatever features you want for the toolset you want to build with
 :: toolset recommendations: vs2017 or vc14 (VS 2015)
