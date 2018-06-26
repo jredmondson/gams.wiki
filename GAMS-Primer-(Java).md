@@ -141,4 +141,4 @@ A more realistic test would use command line arguments to set the id and process
 
 ***
 
-Java Guides: **GAMS Primer** | [[Creating Algorithms|Creating-Algorithms-(Java)]] | [[Creating Platforms|Creating-Platforms-(Java)]] 
+Java Guides: **GAMS Primer** | [[Creating Algorithms|Creating-Algorithms-(Java)]] | [[Creating Platforms|Creating-Platforms-(Java)]] | [[Debugging|Debugging-(Java)]]  
