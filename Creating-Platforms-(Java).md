@@ -4,13 +4,13 @@ Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating
 
 ## Introduction
 
-GAMS provides an extensible platforms infrastructure for encoding robotics platforms, simulated agents, or software agents. The platforms interface is reasonably expressive, though the more extensible aspects are centered around movement rather than grabbing with arms, kicking, etc. In this wiki, we take a look at how to extend the [BasePlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/platforms/BasePlatform.java) class and the features that GAMS provides to platform developers.
+GAMS provides an extensible platforms infrastructure for encoding robotics platforms, simulated agents, or software agents. The platforms interface is reasonably expressive, though the more extensible aspects are centered around movement rather than grabbing with arms, kicking, etc. In this wiki, we take a look at how to extend the [BasePlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/platforms/BasePlatform.java) class and the features that GAMS provides to platform developers.
 
 ***
 
 ## Methods
 
-The GAMS controller directly calls two platform method during normal execution (_sense_ and _analyze_) and these are the first two methods called at the top of the MAPE-K loop. The majority of calls to platform methods are actually made by algorithms during their analyze and execute phases. Developers will need to provide implementations of each of the methods in the [BasePlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/platforms/BasePlatform.java) base class, and the intentions of these methods are the following:
+The GAMS controller directly calls two platform method during normal execution (_sense_ and _analyze_) and these are the first two methods called at the top of the MAPE-K loop. The majority of calls to platform methods are actually made by algorithms during their analyze and execute phases. Developers will need to provide implementations of each of the methods in the [BasePlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/platforms/BasePlatform.java) base class, and the intentions of these methods are the following:
 
 1. _analyze_: Analyzes the state of the platform
 1. _home_: Returns to a home location
@@ -40,14 +40,14 @@ For instance, if you already have a ``move`` function for your robotic platform 
 
 ## Provided Variables
 
-GAMS provides pre-configured variables based on the invocation of [initVars](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/controllers/BaseController.java#L224) on the [BaseController](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/controllers/BaseController.java). The init_vars function provides the id of the agent along with the estimated number of processes, and this information is used to populate a set of variables in the knowledge base for usage in algorithms and platforms.
+GAMS provides pre-configured variables based on the invocation of [initVars](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/controllers/BaseController.java#L224) on the [BaseController](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/controllers/BaseController.java). The init_vars function provides the id of the agent along with the estimated number of processes, and this information is used to populate a set of variables in the knowledge base for usage in algorithms and platforms.
 
 The key variables you should know about are the following:
 
-* ``self_``: the [Self](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/variables/Self.java) class is a self-referencing variable based on the id of the agent. ``self_->device`` is a container for all variables that begin with ``device.{.id}`` in the knowledge base (where ``.id`` is the id passed in through init_vars). ``self_->id`` is an Integer container that directly maps to ``.id`` in the knowledge base.
-* ``status_``: [PlatformStatus](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/variables/PlatformStatus.java) is a set of flags that may be useful for algorithms, especially ones implemented as finite state machines. There are flags here that may be enabled to let other agents know you are deadlocked, waiting, ok, etc.
-* ``sensors_``: [SensorMap](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/variables/SensorMap.java) is a map of sensor names to [Sensor](https://github.com/jredmondson/gams/blob/master/src/gams/variables/Sensor.h) objects. Sensor objects are facades for representing sensor readings, typically over a geographic area. Sensors can be configured with ranges to aid with discretization of search spaces, for instance.
+* ``self_``: the [Self](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/variables/Self.java) class is a self-referencing variable based on the id of the agent. ``self_->device`` is a container for all variables that begin with ``device.{.id}`` in the knowledge base (where ``.id`` is the id passed in through init_vars). ``self_->id`` is an Integer container that directly maps to ``.id`` in the knowledge base.
+* ``status_``: [PlatformStatus](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/variables/PlatformStatus.java) is a set of flags that may be useful for algorithms, especially ones implemented as finite state machines. There are flags here that may be enabled to let other agents know you are deadlocked, waiting, ok, etc.
+* ``sensors_``: [SensorMap](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/variables/SensorMap.java) is a map of sensor names to [Sensor](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/variables/Sensor.java) objects. Sensor objects are facades for representing sensor readings, typically over a geographic area. Sensors can be configured with ranges to aid with discretization of search spaces, for instance.
 
 ***
 
-Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating-Algorithms-(Java)]] | **Creating Platforms**
+Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating-Algorithms-(Java)]] | **Creating Platforms** | [[Debugging|Debugging-(Java)]]  
