@@ -13,7 +13,7 @@ GAMS provides an extensible algorithms infrastructure for encoding distributed a
 The GAMS controller directly calls three algorithm methods during normal execution: analyze, plan, and execute, in that order. Developers will need to provide implementations of each of these methods, and the intentions of these methods are the following:
 
 1. _analyze_: Analyzes the state of the algorithm, the platform, sensor readings, knowledge, or the interactions amongst agents. Usually the results of this analysis are used to either effect better plans or to produce results that a human or another agent might find useful.  
-2. _plan_: Plans the next step or a sequence of next steps. Most algorithms provided by GAMS only plan one movement at a time. However, more extensive plans are certainly possible, and we do provide some examples of this, e.g., [Snake Area Coverage](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/area_coverage/SnakeAreaCoverage.cpp)--so named because the pathing looks serpentine.
+2. _plan_: Plans the next step or a sequence of next steps. Most algorithms provided by GAMS only plan one movement at a time. However, more extensive plans are certainly possible, and we do provide some examples of this, e.g., [SnakeAreaCoverage](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/area_coverage/SnakeAreaCoverage.cpp)--so named because the pathing looks serpentine.
 3. _execute_: Executes the next planned action.
 
 ***
