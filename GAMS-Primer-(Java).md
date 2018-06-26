@@ -33,9 +33,9 @@ Unlike Base_Platform which has many functions, algorithms derived from Base_Algo
 ***
 # Debugging Your Work
 
-GAMS provides several features for debugging custom platforms and algorithms. The most straight-forward debugging features are [DebugAlgorithm](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/algorithms/DebugAlgorithm.java) and [DebugPlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/platforms/DebugPlatform.java). These implementations of Base_Algorithm and Base_Platform print the execution trace of the MAPE-K operations. The printouts include the ids of the agents along with the number of algorithm executes called up to the point of the printout.
+GAMS provides several features for debugging custom platforms and algorithms. The most straight-forward debugging features are [DebugAlgorithm](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/algorithms/DebuggerAlgorithm.java) and [DebugPlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/platforms/DebuggerPlatform.java). These implementations of Base_Algorithm and Base_Platform print the execution trace of the MAPE-K operations. The printouts include the ids of the agents along with the number of algorithm executes called up to the point of the printout.
 
-In the following code block, a custom platform called Custom_Platform is paired with the Debug_Algorithm (initialized in this case with the named platform "debug").
+In the following code block, a custom platform called CustomPlatform is paired with the DebuggerAlgorithm (initialized in this case with the named platform "debug").
 
 ```java
 import ai.madara.knowledge.KnowledgeBase;
