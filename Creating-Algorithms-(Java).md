@@ -37,4 +37,4 @@ The key variables you should know about are the following:
 
 ***
 
-Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(Java)]] 
+Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(Java)]] | [[Debugging|Debugging-(Java)]] 
