@@ -3,7 +3,7 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating-
 ***
 # Introduction
 
-GAMS provides many debugging features. The most powerful of these is a configurable logging system based on the [MADARA Logger](http://madara.sourceforge.net/docs/java/com/madara/logger/Logger.html). Additionally, GAMS exposes a [KnowledgeBase](http://madara.sourceforge.net/docs/java/com/madara/KnowledgeBase.html) and special status variables and containers that track interactions between algorithms and platforms.
+GAMS provides many debugging features. The most powerful of these is a configurable logging system based on the [MADARA Logger](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/logger/Logger.html). Additionally, GAMS exposes a [KnowledgeBase](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/knowledge/KnowledgeBase.html) and special status variables and containers that track interactions between algorithms and platforms.
 
 ***
 # Logging
@@ -13,7 +13,7 @@ Logging is the practice of printing messages to an output sink, usually to help 
 ***
 ## Logging Targets
 
-Targets for GAMS logging are set in the same way that they are set for any [MADARA Logger](http://madara.sourceforge.net/docs/java/com/madara/logger/Logger.html).
+Targets for GAMS logging are set in the same way that they are set for any [MADARA Logger](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/logger/Logger.html).
 
 All MADARA loggers start with an output target of stderr. To add or remove targets, you can use any of the functions on the `com.gams.logger.GlobalLogger` instance.
 
@@ -32,7 +32,7 @@ GlobalLogger.add_term ();
 ***
 ## Logging Levels
 
-MADARA loggers allow you to set a logging level that generally goes from high priority (0) to low priority (6+). This is an inverted scale of priority that has helpful enums already setup in the [LogLevels](http://jredmondson.github.io/gams/docs/java/com/gams/logger/LogLevels.html) namespace. The GAMS levels in [LogLevels](http://jredmondson.github.io/gams/docs/java/com/gams/logger/LogLevels.html) are the following:
+MADARA loggers allow you to set a logging level that generally goes from high priority (0) to low priority (6+). This is an inverted scale of priority that has helpful enums already setup in the [LogLevels](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/logger/LogLevels.html) namespace. The GAMS levels in [LogLevels](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/logger/LogLevels.html) are the following:
 
 ```java
 LOG_NOTHING   // (-1) log messages start at level 0. Setting to -1 means nothing logs.
@@ -83,7 +83,7 @@ com.madara.logger.GlobalLogger.addFile("gams.txt");
 
 Developers can create their own MADARA loggers with their own custom log levels. Creating such a custom logger in no way interferes with the GAMS or MADARA loggers, so developers are free to have multiple levels of simultaneous logging for MADARA, GAMS and custom loggers.
 
-To create your own MADARA logger, you simply create an instance of the [MADARA Logger](http://madara.sourceforge.net/docs/java/com/madara/logger/Logger.html) class. For instance, if you wanted to create a logger for a custom algorithm and a separate logger for a custom platform, you could do so like this:
+To create your own MADARA logger, you simply create an instance of the [MADARA Logger](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/logger/Logger.html) class. For instance, if you wanted to create a logger for a custom algorithm and a separate logger for a custom platform, you could do so like this:
 
 ```java
 import com.gams.logger.GlobalLogger;
