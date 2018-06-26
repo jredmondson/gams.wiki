@@ -26,7 +26,7 @@ All methods should be non-blocking to allow for platform.sense (), platform.anal
 
 ## Provided Variables and Platform Handle
 
-GAMS provides pre-configured variables based on the invocation of [initVars](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/controllers/BaseController.java#L146) on the [BaseController](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/controllers/BaseController.java). The initVars function provides the id of the agent along with the estimated number of processes, and this information is used to populate a set of variables in the knowledge base for usage in algorithms and platforms.
+GAMS provides pre-configured variables based on the invocation of [initVars](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/controllers/BaseController.java#L244) on the [BaseController](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/controllers/BaseController.java). The initVars function provides the id of the agent along with the estimated number of processes, and this information is used to populate a set of variables in the knowledge base for usage in algorithms and platforms.
 
 The key variables you should know about are the following:
 
