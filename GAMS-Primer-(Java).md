@@ -19,32 +19,32 @@ The most common interaction with GAMS is via creating a custom platform to be us
 ***
 # Creating Custom Platforms
 
-To create your own custom robotics, simulation or software agent platform, you need to extend the [BasePlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/platforms/BasePlatform.java) class. The Base_Platform class provides an interface that must be implemented by the platform as well as useful variables for keeping track of common state information in the knowledge base.
+To create your own custom robotics, simulation or software agent platform, you need to extend the [BasePlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/ai/gams/platforms/BasePlatform.java) class. The Base_Platform class provides an interface that must be implemented by the platform as well as useful variables for keeping track of common state information in the knowledge base.
 
 All abstract methods must be implemented but may be left empty for null operations. For instance, robotics platforms are unlikely to implement any useful actions in the `takeoff` or `land` methods. Once you have implemented all of the methods in your derived class, you are now ready to create an instance of the class and pass it to the GAMS controller for usage with any supported algorithm.
 
 ***
 # Creating Custom Algorithms
 
-To create your own custom algorithm for simulations or real-world robotics, you need to extend the [BaseAlgorithm](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/algorithms/BaseAlgorithm.java) class. The Base_Algorithm class provides an interface that must be implemented by the algorithm as well as useful variables for keeping track of common algorithm state in the knowledge base.
+To create your own custom algorithm for simulations or real-world robotics, you need to extend the [BaseAlgorithm](https://github.com/jredmondson/gams/blob/master/port/java/src/ai/gams/algorithms/BaseAlgorithm.java) class. The Base_Algorithm class provides an interface that must be implemented by the algorithm as well as useful variables for keeping track of common algorithm state in the knowledge base.
 
 Unlike Base_Platform which has many functions, algorithms derived from Base_Algorithm only require the implementation of the appropriate MAPE-K methods, namely _analyze_, _plan_ and _execute_.
 
 ***
 # Debugging Your Work
 
-GAMS provides several features for debugging custom platforms and algorithms. The most straight-forward debugging features are [DebugAlgorithm](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/algorithms/DebugAlgorithm.java) and [DebugPlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/platforms/DebugPlatform.java). These implementations of Base_Algorithm and Base_Platform print the execution trace of the MAPE-K operations. The printouts include the ids of the agents along with the number of algorithm executes called up to the point of the printout.
+GAMS provides several features for debugging custom platforms and algorithms. The most straight-forward debugging features are [DebugAlgorithm](https://github.com/jredmondson/gams/blob/master/port/java/src/ai/gams/algorithms/DebugAlgorithm.java) and [DebugPlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/ai/gams/platforms/DebugPlatform.java). These implementations of Base_Algorithm and Base_Platform print the execution trace of the MAPE-K operations. The printouts include the ids of the agents along with the number of algorithm executes called up to the point of the printout.
 
 In the following code block, a custom platform called Custom_Platform is paired with the Debug_Algorithm (initialized in this case with the named platform "debug").
 
 ```java
-import com.madara.KnowledgeBase;
-import com.madara.transport.QoSTransportSettings;
-import com.madara.transport.TransportType;
-import com.gams.controllers.BaseController;
-import com.gams.utility.Logging;
-import com.gams.platforms.DebuggerPlatform;
-import com.gams.algorithms.DebuggerAlgorithm;
+import ai.madara.knowledge.KnowledgeBase;
+import ai.madara.transport.QoSTransportSettings;
+import ai.madara.transport.TransportType;
+import ai.gams.controllers.BaseController;
+import ai.gams.utility.Logging;
+import ai.gams.platforms.DebuggerPlatform;
+import ai.gams.algorithms.DebuggerAlgorithm;
 
 public class TestDebuggerLoop
 { 
@@ -88,13 +88,13 @@ If you are looking for printing features for knowledge coming in and out of agen
 Connecting agents together in GAMS is done via networking knowledge bases together. To network knowledge bases, developers must pass in a transport settings class into the knowledge base before creating the GAMS controller. We extend the earlier example to simply connect the agent to any other MADARA-enabled agents via IP multicast at 239.255.0.1 and port 4150.
 
 ```java
-import com.madara.KnowledgeBase;
-import com.madara.transport.QoSTransportSettings;
-import com.madara.transport.TransportType;
-import com.gams.controllers.BaseController;
-import com.gams.utility.Logging;
-import com.gams.platforms.DebuggerPlatform;
-import com.gams.algorithms.DebuggerAlgorithm;
+import ai.madara.knowledge.KnowledgeBase;
+import ai.madara.transport.QoSTransportSettings;
+import ai.madara.transport.TransportType;
+import ai.gams.controllers.BaseController;
+import ai.gams.utility.Logging;
+import ai.gams.platforms.DebuggerPlatform;
+import ai.gams.algorithms.DebuggerAlgorithm;
 
 public class TestDebuggerLoop
 { 
