@@ -7,8 +7,8 @@ Logging provides a way to track the execution state of GAMS during and after exe
 # Log Levels
 
 The log level is used for specifying the level of information desired in the log output. Several 
-values are defined in the Log_Levels enum in C++ at [Global_Logger.h:16](https://github.com/jredmondson/gams/blob/master/src/gams/loggers/Global_Logger.h#L16)
-and in the LogLevel enum in Java at [Logging.java:56](https://github.com/jredmondson/gams/blob/master/port/java/src/com/gams/utility/Logging.java#L56).
+values are defined in the Log_Levels enum in C++ at [Global_Logger.h](http://gams.readthedocs.io/en/latest/d9/ddd/GlobalLogger_8h_source.html)
+and in the LogLevel enum in Java at [Logging.java](https://static.javadoc.io/ai.gams/gams/1.2.0/ai/gams/utility/Logging.LogLevel.html).
 
 | Enum          | Value |
 |:-------------:|:-----:|
@@ -60,7 +60,7 @@ madara_logger_ptr_log (gams::loggers::global_logger.get (),
   " error creating algorithm\n");
 ```
 
-This example from [Uniform_Random_Edge_Coverage.cpp:135](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/area_coverage/Uniform_Random_Edge_Coverage.cpp#L135)
+This example from [Uniform_Random_Edge_Coverage.cpp:188](https://github.com/jredmondson/gams/blob/master/src/gams/algorithms/area_coverage/UniformRandomEdgeCoverage.cpp#L188)
 helps debugging algorithm creation. The first argument is the pointer to the logger to use. The 
 second argument is the level for the logging statement. If the log level is greater than the level 
 used here, then the output will be performed, otherwise it is ignored. The third argument is the 
