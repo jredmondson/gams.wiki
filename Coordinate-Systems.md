@@ -1,5 +1,5 @@
 GAMS' coordinate system capabilities, contained within the
-[`gams::pose`](http://jredmondson.github.io/gams/docs/cpp/d3/d79/namespacegams_1_1pose.html)
+[`gams::pose`](http://gams.readthedocs.io/en/latest/d3/d79/namespacegams_1_1pose.html)
 namespace, are designed to provide easy conversion between different kinds of
 coordinate reference frames, embedded within each other. For example, you can
 represent the Earth using a GPS reference frame, and embed Cartesian frames
@@ -13,10 +13,10 @@ In addition, Cartesian frames can embed within each other, forming trees of
 reference frames, equivalent to transform trees in ROS.
 
 The basic coordinate types,
-[`Position`](http://jredmondson.github.io/gams/docs/cpp/d6/d4a/classgams_1_1pose_1_1Position.html),
-[`Orientation`](http://jredmondson.github.io/gams/docs/cpp/d4/d22/classgams_1_1pose_1_1Orientation.html),
+`Position`,
+`Orientation`,
 and
-[`Pose`](http://jredmondson.github.io/gams/docs/cpp/dd/d61/classgams_1_1pose_1_1Pose.html)
+[`Pose`](http://gams.readthedocs.io/en/latest/dd/d61/classgams_1_1pose_1_1Pose.html)
 (which combines position and orientation information into one object) bind to a
 reference frame. GAMS provides a default Cartesian reference frame, suitable if
 your application does not require any conversion between reference frames.
@@ -83,16 +83,16 @@ or `pose::GPS`.
 # Coordinate Types
 
 GAMS supports seven coordinate types; three base:
-[`Position`](http://jredmondson.github.io/gams/docs/cpp/d6/d4a/classgams_1_1pose_1_1Position.html),
-[`Orientation`](http://jredmondson.github.io/gams/docs/cpp/d4/d22/classgams_1_1pose_1_1Orientation.html),
+`Position`,
+`Orientation`,
 and
-[`Pose`](http://jredmondson.github.io/gams/docs/cpp/dd/d61/classgams_1_1pose_1_1Pose.html).
+[`Pose`](http://gams.readthedocs.io/en/latest/dd/d61/classgams_1_1pose_1_1Pose.html).
 
 And two levels of derivatives:
-[`Velocity`](http://jredmondson.github.io/gams/docs/cpp/dc/d74/classgams_1_1pose_1_1Velocity.html)
-[`Acceleration`](http://jredmondson.github.io/gams/docs/cpp/d8/d9b/classgams_1_1pose_1_1Acceleration.html)
-[`AngularVelocity`](http://jredmondson.github.io/gams/docs/cpp/d7/d98/classgams_1_1pose_1_1AngularVelocity.html)
-[`AngularAcceleration`](http://jredmondson.github.io/gams/docs/cpp/dc/d8c/classgams_1_1pose_1_1AngularAcceleration.html)
+`Velocity`
+`Acceleration`
+`AngularVelocity`
+`AngularAcceleration`
 
 All coordinates bind to a frame (the first argument of any constructor). If you
 construct a coordinate of any type omitting the frame argument, it will bind to
