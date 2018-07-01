@@ -85,7 +85,7 @@ on other agents who are waiting for conditions to be true or false before starti
 | algorithm.args.store_result | store result of evaluation into another variable |
 | algorithm.args.wait_time | time to wait for evaluation to be non-true |
 
-`logic` is stated in KaRL, a real-time scripting language made available in MADARA (http://madara.sourceforge.net/).
+`logic` is stated in KaRL, a real-time scripting language made available in MADARA (http://madara.ai/).
 `store_result` is a convenience argument to allow for wrapping the logic in another variable assignment. For instance,
 if `store_result` is "result" and `logic` is set to `40 * 25` then this would be the equivalent of making a logic of
 `result = 40 * 25`. `Wait_time` is the time, in seconds, that the algorithm should wait and re-execute until the result
