@@ -7,9 +7,9 @@ used in defining areas: Regions, Prioritized Regions, and Search Areas.
 
 # Regions
 
-[C++ API](http://jredmondson.github.io/gams/docs/cpp/da/db7/classgams_1_1utility_1_1Region.html)
+[C++ API](http://gams.readthedocs.io/en/latest/d3/dcb/classgams_1_1pose_1_1Region.html)
 
-[Java API](http://jredmondson.github.io/gams/docs/java/index.html?com/gams/utility/Region.html)
+[Java API](https://static.javadoc.io/ai.gams/gams/1.2.0/ai/gams/utility/Region.html)
 
 Regions are the base of the rest of the area entities. They are defined by a sequence of points. 
 The points are interpreted based on the type of the region. The only implemented type so far is 
@@ -73,7 +73,7 @@ is the altitude, which defaults to 0.
 
 # Prioritized Regions
 
-[C++ API](http://jredmondson.github.io/gams/docs/cpp/dc/d0c/classgams_1_1utility_1_1Prioritized__Region.html)
+[C++ API](https://static.javadoc.io/ai.gams/gams/1.2.0/ai/gams/utility/PrioritizedRegion.html)
 
 [Java API](http://jredmondson.github.io/gams/docs/java/index.html?com/gams/utility/PrioritizedRegion.html)
 
@@ -140,9 +140,9 @@ type or a valid conversion type. Prioritized_Region objects have `object_type` o
 
 # Search Area
 
-[C++ API](http://jredmondson.github.io/gams/docs/cpp/d5/d9f/classgams_1_1utility_1_1Search__Area.html)
+[C++ API](http://gams.readthedocs.io/en/latest/d1/d9e/classgams_1_1pose_1_1SearchArea.html)
 
-[Java API](http://jredmondson.github.io/gams/docs/java/index.html?com/gams/utility/SearchArea.html)
+[Java API](https://static.javadoc.io/ai.gams/gams/1.2.0/ai/gams/utility/SearchArea.html)
 
 A Search Area is a collection of Prioritized_Region objects. 
 
