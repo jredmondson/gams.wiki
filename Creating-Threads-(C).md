@@ -3,7 +3,7 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Alg
 ***
 ## Introduction
 
-Threading in GAMS can be done in a variety of ways including boost threads, stl threads, and various other libraries. However, we recommend and support the usage of the portable, knowledge-centered MADARA [Threader](http://madara.sourceforge.net/docs/cpp/d8/de5/classmadara_1_1threads_1_1Threader.html) class and extensions of the [BaseThread](http://madara.sourceforge.net/docs/cpp/de/dcd/classmadara_1_1threads_1_1BaseThread.html) class. For anyone who has worked with threads, the MADARA threads should feel familiar with its run method implementation. However, MADARA also provides access to a data plane (the knowledge base of which GAMS uses) and a controllable hertz rate.
+Threading in GAMS can be done in a variety of ways including boost threads, stl threads, and various other libraries. However, we recommend and support the usage of the portable, knowledge-centered MADARA [Threader](http://madara.readthedocs.io/en/latest/d8/de5/classmadara_1_1threads_1_1Threader.html) class and extensions of the [BaseThread](http://madara.readthedocs.io/en/latest/de/dcd/classmadara_1_1threads_1_1BaseThread.html) class. For anyone who has worked with threads, the MADARA threads should feel familiar with its run method implementation. However, MADARA also provides access to a data plane (the knowledge base of which GAMS uses) and a controllable hertz rate.
 
 To simplify the thread creation process, we have written a script called `gpc.pl` that allows quick creation and configuration of not only new user threads but also custom controllers that utilize your threads. In this wiki, we'll walk through the process of creating and maintaining new threads.
 ***
@@ -34,7 +34,7 @@ PROGRAM_LOCATION/src/threads/my_thread.cpp
 PROGRAM_LOCATION/src/controller.cpp
 ```
 
-The `my_thread` class is found in the `my_thread.h|cpp` files. By default this class is a null implementation of the MADARA [BaseThread](http://madara.sourceforge.net/docs/cpp/de/dcd/classmadara_1_1threads_1_1BaseThread.html) class with stubs for the run method and initialization method. This is going to be where your thread execution logic will be implemented
+The `my_thread` class is found in the `my_thread.h|cpp` files. By default this class is a null implementation of the MADARA [BaseThread](http://madara.readthedocs.io/en/latest/de/dcd/classmadara_1_1threads_1_1BaseThread.html) class with stubs for the run method and initialization method. This is going to be where your thread execution logic will be implemented
 
 The `controller.cpp` file contains a custom GAMS controller that initializes your thread along with any other threads you want to add (you can chain together new thread creations in one command line via chaining together -new-thread or -nt with the names of the threads). However, the controller.cpp will probably need to be edited to include the correct hertz rates for each thread. To find this hertz rate, open src/controller.cpp with your favorite editor and look for the text "begin thread creation". You should see text like the following (which is creating and running your thread at 1hz).
 
@@ -44,7 +44,7 @@ The `controller.cpp` file contains a custom GAMS controller that initializes you
   // end thread creation
 ```
 
-If this is too slow, and you would like to run your thread at 5hz or 100hz, simply change the first parameter of threader.run to be the hertz rate you need. The MADARA threader can be instructed to run a thread at an infinite hertz by providing it a zero hertz rate (0.0). A negative hertz rate indicates that the thread should only be run once. See documentation for [Threader](http://madara.sourceforge.net/docs/cpp/d8/de5/classmadara_1_1threads_1_1Threader.html) for more information.
+If this is too slow, and you would like to run your thread at 5hz or 100hz, simply change the first parameter of threader.run to be the hertz rate you need. The MADARA threader can be instructed to run a thread at an infinite hertz by providing it a zero hertz rate (0.0). A negative hertz rate indicates that the thread should only be run once. See documentation for [Threader](http://madara.readthedocs.io/en/latest/d8/de5/classmadara_1_1threads_1_1Threader.html) for more information.
 
 Generating/compiling project in Windows command shell (`cmd` in Start->Run)
 ```bash
