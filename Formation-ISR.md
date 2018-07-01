@@ -1,7 +1,6 @@
 # Prerequisites
 
 [[Algorithms|Algorithms]]
-[[Regions|Regions]]
 
 # About Formation ISR
 
