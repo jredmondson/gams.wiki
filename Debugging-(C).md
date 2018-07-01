@@ -3,14 +3,14 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Alg
 ***
 # Introduction
 
-GAMS provides many debugging features. The most powerful of these is a configurable logging system based on the [MADARA Logger](http://madara.sourceforge.net/docs/cpp/de/de4/classmadara_1_1logger_1_1Logger.html). Additionally, GAMS exposes a [KnowledgeBase](http://madara.sourceforge.net/docs/cpp/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html) and special status variables and containers that track interactions between algorithms and platforms.
+GAMS provides many debugging features. The most powerful of these is a configurable logging system based on the [MADARA Logger](http://madara.readthedocs.io/en/latest/de/de4/classmadara_1_1logger_1_1Logger.html). Additionally, GAMS exposes a [KnowledgeBase](http://madara.readthedocs.io/en/latest/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html) and special status variables and containers that track interactions between algorithms and platforms.
 
 ***
 # Checkpointing
 
 Checkpointing is the practice of saving a KnowledgeBase so that it may be used or referred to later. Example applications include forensic analysis, replay, and even rollbacks to previous state. Ultimately, the GAMS features are a direct correlation to MADARA's [checkpointing features](https://sourceforge.net/p/madara/wiki/Checkpointing/). However, the integration into the Agent BaseController is very specific. So, we'll briefly discuss this.
 
-The BaseController checkpointing features require settings [ControllerSettings](http://jredmondson.github.io/gams/docs/cpp/d0/dc2/classgams_1_1controllers_1_1ControllerSettings.html) that enable checkpointing be done in a certain way. There are two class members that you may find useful, and they interplay with the send_hertz and loop_hertz variables.
+The BaseController checkpointing features require settings [ControllerSettings](http://gams.readthedocs.io/en/latest/d0/dc2/classgams_1_1controllers_1_1ControllerSettings.html) that enable checkpointing be done in a certain way. There are two class members that you may find useful, and they interplay with the send_hertz and loop_hertz variables.
 
 The first useful variable is `checkpoint_prefix`, which specifies where in the filesystem and any additional filename prefixes that you want checkpoints to be saved to. It is common to create a directory in the current directory where you are running a custom controller and include the directory, at the least, in the `checkpoint_prefix` variable.
 
@@ -50,7 +50,7 @@ Logging is the practice of printing messages to an output sink, usually to help 
 ***
 ## Logging Targets
 
-Targets for GAMS logging are set in the same way that they are set for any [MADARA Logger](http://madara.sourceforge.net/docs/cpp/de/de4/classmadara_1_1logger_1_1Logger.html).
+Targets for GAMS logging are set in the same way that they are set for any [MADARA Logger](http://madara.readthedocs.io/en/latest/de/de4/classmadara_1_1logger_1_1Logger.html).
 
 All MADARA loggers start with an output target of stderr. To add or remove targets, you can use any of the functions on the `gams::loggers::global_logger` instance.
 
@@ -67,7 +67,7 @@ gams::loggers::global_logger->add_term ();
 ***
 ## Logging Levels
 
-MADARA loggers allow you to set a logging level that generally goes from high priority (0) to low priority (6+). This is an inverted scale of priority that has helpful enums already setup in the [gams::loggers](http://jredmondson.github.io/gams/docs/cpp/d1/d78/namespacegams_1_1loggers.html) namespace. The GAMS levels in gams::loggers are the following:
+MADARA loggers allow you to set a logging level that generally goes from high priority (0) to low priority (6+). This is an inverted scale of priority that has helpful enums already setup in the [gams::loggers](http://gams.readthedocs.io/en/latest/d1/d78/namespacegams_1_1loggers.html) namespace. The GAMS levels in gams::loggers are the following:
 
 ```java
 LOG_EMERGENCY // (0) use this log level if someone is an emergency
@@ -114,7 +114,7 @@ gams::loggers::global_logger->add_file ("gams.txt");
 
 Developers can create their own MADARA loggers with their own custom log levels. Creating such a custom logger in no way interferes with the GAMS or MADARA loggers, so developers are free to have multiple levels of simultaneous logging for MADARA, GAMS and custom loggers.
 
-To create your own MADARA logger, you simply create an instance of the [madara::logger::Logger](http://madara.sourceforge.net/docs/cpp/de/de4/classmadara_1_1logger_1_1Logger.html) class. For instance, if you wanted to create a logger for a custom algorithm and a separate logger for a custom platform, you could do so like this:
+To create your own MADARA logger, you simply create an instance of the [madara::logger::Logger](http://madara.readthedocs.io/en/latest/de/de4/classmadara_1_1logger_1_1Logger.html) class. For instance, if you wanted to create a logger for a custom algorithm and a separate logger for a custom platform, you could do so like this:
 
 ```java
 #include "madara/logger/Logger.h"
