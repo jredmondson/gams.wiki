@@ -13,8 +13,8 @@ In addition, Cartesian frames can embed within each other, forming trees of
 reference frames, equivalent to transform trees in ROS.
 
 The basic coordinate types,
-`Position`,
-`Orientation`,
+[`Position`](https://gams.readthedocs.io/en/latest/d6/d4a/classgams_1_1pose_1_1Position.html),
+[`Orientation`](https://gams.readthedocs.io/en/latest/d4/d22/classgams_1_1pose_1_1Orientation.html),
 and
 [`Pose`](http://gams.readthedocs.io/en/latest/dd/d61/classgams_1_1pose_1_1Pose.html)
 (which combines position and orientation information into one object) bind to a
@@ -23,7 +23,7 @@ your application does not require any conversion between reference frames.
 
 # Reference Frames
 
-`ReferenceFrame` objects represent the various coordinate systems coordinates can
+[`ReferenceFrame`](https://gams.readthedocs.io/en/latest/d3/d24/classgams_1_1pose_1_1ReferenceFrame.html) objects represent the various coordinate systems coordinates can
 belong to. Reference frames can embed within other frames, allowing for
 transformations between those frames. ReferenceFrames are reference counted
 to ensure they live as long as any child frames, or coordinates using them.
@@ -62,11 +62,11 @@ any frames in the resulting tree. For example:
     const ReferenceFrame &earth_frame = gps_frame();
 
     // Cartesian frame representing a house, at the given Latitude and Longitude
-    CartesianFrame house_frame("House", Position(earth_frame, 40.4464481, -79.9500588));
+    ReferenceFrame house_frame("House", Position(earth_frame, 40.4464481, -79.9500588));
 
     // Cartesian frame representing a given room in the house, centered at
     // 10 meters East and 20 meters North of the above point
-    CartesianFrame room_frame("Room", Position(house_frame, 10, 20));
+    ReferenceFrame room_frame("Room", Position(house_frame, 10, 20));
 
 In this example, coordinates within `room_frame` may be converted to coordinates
 with `earth_frame`. Instead of using `Position`, `Pose` may be used instead to
@@ -82,21 +82,25 @@ or `pose::GPS`.
 
 # Coordinate Types
 
-GAMS supports seven coordinate types; three base:
-`Position`,
-`Orientation`,
+GAMS supports nine coordinate types; three fixed vector:
+[`Position`](https://gams.readthedocs.io/en/latest/d6/d4a/classgams_1_1pose_1_1Position.html),
+[`Orientation`](https://gams.readthedocs.io/en/latest/d4/d22/classgams_1_1pose_1_1Orientation.html),
 and
 [`Pose`](http://gams.readthedocs.io/en/latest/dd/d61/classgams_1_1pose_1_1Pose.html).
 
-And two levels of derivatives:
-`Velocity`
-`Acceleration`
-`AngularVelocity`
-`AngularAcceleration`
+And two kinds of free vectors, with three levels of derivatives each:
+[`Displacement`](https://gams.readthedocs.io/en/latest/db/df7/classgams_1_1pose_1_1Displacement.html),
+[`Velocity`](https://gams.readthedocs.io/en/latest/dc/d74/classgams_1_1pose_1_1Velocity.html), and
+[`Acceleration`](https://gams.readthedocs.io/en/latest/da/d33/classgams_1_1pose_1_1Accleration.html);
+[`Rotation`](https://gams.readthedocs.io/en/latest/d2/da9/classgams_1_1pose_1_1Rotation.html),
+[`AngularVelocity`](https://gams.readthedocs.io/en/latest/d7/d98/classgams_1_1pose_1_1AngularVelocity.html), and
+[`AngularAcceleration`](https://gams.readthedocs.io/en/latest/d5/dbf/classgams_1_1pose_1_1AngularAccleration.html).
 
-All coordinates bind to a frame (the first argument of any constructor). If you
+All the above coordinates bind to a frame (the first argument of any constructor). If you
 construct a coordinate of any type omitting the frame argument, it will bind to
 the default reference frame, a Cartesian frame that has no parent.
+
+There are frame-less versions of the above, which have the same name, but appended with `Vector`, i.e., [`PositionVector`](https://gams.readthedocs.io/en/latest/db/ddd/classgams_1_1pose_1_1PositionVector.html). If a framed coordinate is constructed from a frame-less coordinate, the frame-less one is treated as though it already belongs to the framed coordinate's own frame.
 
 There a few base classes that the above types inherit from. These are implementation
 details, and are not relevant to most users of GAMS directly.
