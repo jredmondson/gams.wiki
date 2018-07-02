@@ -5,18 +5,19 @@ Each message in the rosbag will increase the lamport clock and result in a new c
 The conversion process is defined in a mapfile which assigns a madara variable name to each rostopic.
 
 ## Commandline arguments
-
+```
   [-r|--rosbag file]                        Path to the rosbag file
-
-  [-rp|--ros-robot-prefix prfx]        Topic prefix of each robot if multiple robots are used in the bagfile (default: '/robot_')
-
   [-scp|--save-checkpoint-prefix prfx] prefix of knowledge to save in checkpoint
-
   [-sb|--save-binary]                  save the resulting knowledge base as a binary checkpoint
-
+  [-sk|--save-karl]                    save the resulting knowledge base as a karl checkpoint
+  [-sj|--save-json]                    save the resulting knowledge base as a json checkpoint
   [-m|--map-file file]                 File with filter and mapping information
-
   [-y|--frequency hz]                  Checkpoint frequency (default: checkpoint with each message in the bagfile [= checkpoint with each lamportclock tick])
+```
+## Output format
+ros2gams supports three output formats - binary, karl and json. It is possible to convert to a single or multiple formats in one run. Simply add the corresponding commandline arguments (`-sb`, `-sk`, `-sj`).
+If no output format is specified the file is stored in the karl-format by default.
+
 
 ## Mapfile
 The mapfile defines the conversion process and selects the topics which should be converted.
