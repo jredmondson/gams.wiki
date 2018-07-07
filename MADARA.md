@@ -6,6 +6,15 @@ this wiki.
 
 ***
 
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Syntax](#syntax)
+   * [See Also](#see-also)
+
+***
+
 # Syntax
 
 The wiki pages discussing algorithms and platforms will often show something like the following:
