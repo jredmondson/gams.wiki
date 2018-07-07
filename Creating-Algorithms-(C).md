@@ -1,14 +1,27 @@
 C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | **Creating Algorithms** | [[Creating Platforms|Creating-Platforms-(C)]] | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]   
 
 ***
-## Introduction
+# Introduction
 
 GAMS provides an extensible algorithms infrastructure for encoding distributed artificial intelligence. The expressiveness of the algorithm infrastructure is limited only by the functionality of the platforms that the developer has access to. In this wiki, we take a look at how to extend the [BaseAlgorithm](http://gams.readthedocs.io/en/latest/d1/dbe/classgams_1_1algorithms_1_1BaseAlgorithm.html) class, the features that GAMS provides to algorithm developers, and the interactions between algorithms and platforms.
 
 To simplify the algorithm creation process, we have written a script called `gpc.pl` that allows quick creation and configuration of not only new user algorithms but also custom controllers that utilize your algorithms. In this wiki, we'll walk through the process of creating and maintaining new algorithms.
+
 ***
 
-## Creating a new algorithm with the GAMS Project Configurator (gpc.pl)
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Creating a new algorithm with the GAMS Project Configurator (gpc.pl)](#creating-a-new-algorithm-with-the-gams-project-configurator-gpcpl)
+   * [Methods](#methods)
+   * [Method implementations: Blocking vs. Non-Blocking](#method-implementations-blocking-vs-non-blocking)
+   * [Provided Variables and Platform Handle](#provided-variables-and-platform-handle)
+   * [Algorithm Factory](#algorithm-factory)
+
+***
+
+# Creating a new algorithm with the GAMS Project Configurator (gpc.pl)
 
 Creating a new algorithm can be greatly simplified by using the `gpc.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gpc.pl script to run it.
 
@@ -58,7 +71,7 @@ You can speed up compilation by call make with -j <NUMCORES>, where NUMCORES is 
 Believe it or not, you have already just generated and compiled a GAMS algorithm with a custom controller!
 ***
 
-## Methods
+# Methods
 
 The GAMS controller directly calls three algorithm methods during normal execution: analyze, plan, and execute, in that order. Developers will need to provide implementations of each of these methods, and the intentions of these methods are the following:
 
@@ -68,13 +81,13 @@ The GAMS controller directly calls three algorithm methods during normal executi
 
 ***
 
-## Method implementations: Blocking vs. Non-Blocking
+# Method implementations: Blocking vs. Non-Blocking
 
 All methods should be non-blocking to allow for platform.sense (), platform.analyze (), and algorithm.analyze () to be called frequently and for updates to the knowledge base to be sent out to other agents or human overseers. If you must use blocking calls, the best way to support them is to create a polling class/infrastructure that launches a thread for the blocking operation and provides a polling mechanism for checking if the blocking operation has completed. 
 
 ***
 
-## Provided Variables and Platform Handle
+# Provided Variables and Platform Handle
 
 GAMS provides pre-configured variables based on the invocation of [init_vars](http://gams.readthedocs.io/en/latest/df/d21/classgams_1_1controllers_1_1BaseController.html) on the [BaseController](http://gams.readthedocs.io/en/latest/df/d21/classgams_1_1controllers_1_1BaseController.html). The init_vars function provides the id of the agent along with the estimated number of processes, and this information is used to populate a set of variables in the knowledge base for usage in algorithms and platforms.
 
@@ -87,7 +100,7 @@ The key variables you should know about are the following:
 
 ***
 
-## Algorithm Factory
+# Algorithm Factory
 
 A factory class must be added for each new algorithm. This class must inherit from 
 [AlgorithmFactory](http://gams.readthedocs.io/en/latest/d7/d5c/classgams_1_1algorithms_1_1AlgorithmFactory.html). 
