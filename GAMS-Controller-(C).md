@@ -6,6 +6,36 @@ interaction methods and arguments for the controller.
 
 ***
 
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Interaction](#interaction)
+      * [Changing the Algorithm](#changing-the-algorithm)
+   * [Arguments](#arguments)
+         * [-A | --algorithm ](#-a----algorithm-)
+         * [-a | --accent ](#-a----accent-)
+         * [-b | --broadcast ip:port](#-b----broadcast-ipport)
+         * [-d | --domain ](#-d----domain-)
+         * [-e | --rebroadcasts ](#-e----rebroadcasts-)
+         * [-f | --logfile ](#-f----logfile-)
+         * [-i | --id ](#-i----id-)
+         * [--madara-level ](#--madara-level-)
+         * [--gams-level ](#--gams-level-)
+         * [-L | --loop-time ](#-l----loop-time-)
+         * [-m | --multicast ip:port](#-m----multicast-ipport)
+         * [-M | --madara-file   ...](#-m----madara-file---)
+         * [-n | --num_agents ](#-n----num_agents-)
+         * [-o | --host ](#-o----host-)
+         * [-p | --platform ](#-p----platform-)
+         * [-P | --period ](#-p----period-)
+         * [-q | --queue-length ](#-q----queue-length-)
+         * [-r | --reduced](#-r----reduced)
+         * [-t | --target ](#-t----target-)
+         * [-u | --udp ip:port](#-u----udp-ipport)
+
+***
+
 # Interaction
 
 Developers interact with the controller through the knowledge base. Updates to the knowledge base 
