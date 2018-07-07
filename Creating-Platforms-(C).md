@@ -2,14 +2,29 @@ C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Alg
 
 ***
 
-## Introduction
+# Introduction
 
 GAMS provides an extensible platforms infrastructure for encoding robotics platforms, simulated agents, or software agents. The platforms interface is reasonably expressive, though the more extensible aspects are centered around movement rather than grabbing with arms, kicking, etc. In this wiki, we take a look at how to extend the [BasePlatform](http://gams.readthedocs.io/en/latest/d0/df3/classgams_1_1platforms_1_1BasePlatform.html) class and the features that GAMS provides to platform developers.
 
 To simplify the platform creation process, we have written a script called `gpc.pl` that allows quick creation and configuration of not only new user platforms but also custom controllers that utilize your platforms. In this wiki, we'll walk through the process of creating and maintaining new platforms.
+
 ***
 
-## Creating a new platform with the GAMS Project Configurator (gpc.pl)
+Table of Contents
+=================
+
+      * [Introduction](#introduction)
+      * [Creating a new platform with the GAMS Project Configurator (gpc.pl)](#creating-a-new-platform-with-the-gams-project-configurator-gpcpl)
+      * [Methods](#methods)
+         * [<em>analyze</em>](#analyze)
+         * [<em>move</em>](#move)
+      * [Method implementations: Blocking vs. Non-Blocking](#method-implementations-blocking-vs-non-blocking)
+      * [Provided Variables](#provided-variables)
+      * [Controller Platform Factory](#controller-platform-factory)
+
+***
+
+# Creating a new platform with the GAMS Project Configurator (gpc.pl)
 
 Creating a new platform can be greatly simplified by using the `gpc.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gams_sim_conf.pl script to run it.
 
@@ -60,7 +75,7 @@ Believe it or not, you have already just generated and compiled a GAMS platform 
 
 ***
 
-## Methods
+# Methods
 
 The GAMS controller directly calls two platform method during normal execution (_sense_ and _analyze_) and these are the first two methods called at the top of the MAPE-K loop. The majority of calls to platform methods are actually made by algorithms during their analyze and execute phases. Developers will need to provide implementations of each of the methods in the [BasePlatform](http://gams.readthedocs.io/en/latest/d0/df3/classgams_1_1platforms_1_1BasePlatform.html) base class, and the intentions of these methods are the following:
 
@@ -80,11 +95,11 @@ The GAMS controller directly calls two platform method during normal execution (
 1. _stop_move_: Cancels an ongoing movement
 1. _takeoff_: Lifts the platform into the air. Can be left stubbed for vehicles incapable of lifting off.
 
-### _analyze_
+## _analyze_
 
 Analyze inspects the raw data available and generates higher-level information. An example of this is settings a low battery flag. 
 
-### _move_
+## _move_
 
 _move_ must be non-blocking. Platforms must be resilient to multiple successive calls to _move_ with the same 
 arguments. One way to do this is to launch a thread in the platform constructor that can be queried for current 
@@ -92,7 +107,7 @@ movement status and ordered a new movement location.
 
 ***
 
-## Method implementations: Blocking vs. Non-Blocking
+# Method implementations: Blocking vs. Non-Blocking
 
 All methods should be non-blocking to allow for platform.sense (), platform.analyze (), and algorithm.analyze () to be called frequently and for updates to the knowledge base to be sent out to other agents or human overseers. If you must use blocking calls, the best way to support them is to create a polling class/infrastructure that launches a thread for the blocking operation and provides a polling mechanism for checking if the blocking operation has completed.
 
@@ -100,7 +115,7 @@ For instance, if you already have a ``move`` function for your robotic platform 
 
 ***
 
-## Provided Variables
+# Provided Variables
 
 GAMS provides pre-configured variables based on the invocation of [init_vars](http://gams.readthedocs.io/en/latest/df/d21/classgams_1_1controllers_1_1BaseController.html) on the [BaseController](http://gams.readthedocs.io/en/latest/df/d21/classgams_1_1controllers_1_1BaseController.html). The init_vars function provides the id of the agent along with the estimated number of processes, and this information is used to populate a set of variables in the knowledge base for usage in algorithms and platforms.
 
@@ -112,7 +127,7 @@ The key variables you should know about are the following:
 
 ***
 
-## Controller Platform Factory
+# Controller Platform Factory
 
 A factory class must be added for each new platform. This class must inherit from 
 [PlatformFactory](http://gams.readthedocs.io/en/latest/d5/d99/classgams_1_1platforms_1_1PlatformFactory.html). 
