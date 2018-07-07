@@ -1,14 +1,24 @@
 C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]] | **Creating Threads** | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]   
 
 ***
-## Introduction
+
+# Introduction
 
 Threading in GAMS can be done in a variety of ways including boost threads, stl threads, and various other libraries. However, we recommend and support the usage of the portable, knowledge-centered MADARA [Threader](http://madara.readthedocs.io/en/latest/d8/de5/classmadara_1_1threads_1_1Threader.html) class and extensions of the [BaseThread](http://madara.readthedocs.io/en/latest/de/dcd/classmadara_1_1threads_1_1BaseThread.html) class. For anyone who has worked with threads, the MADARA threads should feel familiar with its run method implementation. However, MADARA also provides access to a data plane (the knowledge base of which GAMS uses) and a controllable hertz rate.
 
 To simplify the thread creation process, we have written a script called `gpc.pl` that allows quick creation and configuration of not only new user threads but also custom controllers that utilize your threads. In this wiki, we'll walk through the process of creating and maintaining new threads.
+
 ***
 
-## Creating a new algorithm with the GAMS Project Configurator (gpc.pl)
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Creating a new algorithm with the GAMS Project Configurator (gpc.pl)](#creating-a-new-algorithm-with-the-gams-project-configurator-gpcpl)
+
+***
+
+# Creating a new algorithm with the GAMS Project Configurator (gpc.pl)
 
 Creating a new algorithm can be greatly simplified by using the `gpc.pl` tool. To use the tool, decide where you want a custom project to be located. We'll refer to this as a PROGRAM_LOCATION environment variable. A good place for this might be in a folder in your home directory, say HOME/gams_examples. The following examples assume perl is installed on your computer and available in the PATH variable. If perl is installed but not in PATH, you will want to call perl on the gpc.pl script to run it.
 
