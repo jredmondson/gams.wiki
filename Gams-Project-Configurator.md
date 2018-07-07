@@ -1,13 +1,17 @@
-***
-[Introduction](#introduction)    
-[Getting Help](#getting-help)    
-[Generating Sims](#generating-sims)    
-[Generating Algorithms](#generating-new-algorithms)
-***
-
 # Introduction
 
 Shortly before the release of version 1.0.0, a tool called the GAMS Project Configurator (GPC) was released into the master branch. The GPC is a dynamic code and project generation tool that helps developers generate new agent controllers and features like algorithms, platforms, transports, transport filters, and threads. In this wiki page, we will describe the major features of this powerful tool.
+
+***
+
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Getting Help](#getting-help)
+   * [The Action Script](#the-action-script)
+   * [Generating Sims](#generating-sims)
+   * [Generating New Algorithms](#generating-new-algorithms)
 
 ***
 
