@@ -13,14 +13,14 @@ To simplify the platform creation process, we have written a script called `gpc.
 Table of Contents
 =================
 
-      * [Introduction](#introduction)
-      * [Creating a new platform with the GAMS Project Configurator (gpc.pl)](#creating-a-new-platform-with-the-gams-project-configurator-gpcpl)
-      * [Methods](#methods)
-         * [<em>analyze</em>](#analyze)
-         * [<em>move</em>](#move)
-      * [Method implementations: Blocking vs. Non-Blocking](#method-implementations-blocking-vs-non-blocking)
-      * [Provided Variables](#provided-variables)
-      * [Controller Platform Factory](#controller-platform-factory)
+   * [Introduction](#introduction)
+   * [Creating a new platform with the GAMS Project Configurator (gpc.pl)](#creating-a-new-platform-with-the-gams-project-configurator-gpcpl)
+   * [Methods](#methods)
+      * [<em>analyze</em>](#analyze)
+      * [<em>move</em>](#move)
+   * [Method implementations: Blocking vs. Non-Blocking](#method-implementations-blocking-vs-non-blocking)
+   * [Provided Variables](#provided-variables)
+   * [Controller Platform Factory](#controller-platform-factory)
 
 ***
 
