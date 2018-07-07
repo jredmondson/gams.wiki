@@ -2,6 +2,14 @@ C++ Guides: **GAMS Primer** | [[Creating Algorithms|Creating-Algorithms-(C)]] | 
 
 ***
 
+# Introduction
+
+The Group Autonomy for Mobile Systems (GAMS) project is intended to provide portable algorithms and platforms for AI research into robotic, simulation and software agents. GAMS is provided as middleware for C++ and Java developers to build solutions on top of and is meant to facilitate portable interactions between heterogeneous agents in the most challenging real-world environments (including frequently disconnected environments).
+
+Collaboration amongst agents is facilitated via the [MADARA project](https://sourceforge.net/projects/madara/), which provides portable threading, networking, and knowledge and reasoning services for C++, Java, and Python (we hope to support Python via MADARA once the C++ and Java libraries are solid). MADARA supports Intel and ARM architectures as well as operating systems like Windows, Linux, Android, Mac, etc. For networking, it provides several stock transports like UDP unicast, broadcast and multicast as well as two vendor implementations of the OMG DDS standard (namely [PrismTech's](http://www.prismtech.com/dds-community) and [RTTI's](http://www.rti.com/products/dds/) implementations).
+
+***
+
 Table of Contents
 =================
 
@@ -12,13 +20,6 @@ Table of Contents
 
 ***
 
-# Introduction
-
-The Group Autonomy for Mobile Systems (GAMS) project is intended to provide portable algorithms and platforms for AI research into robotic, simulation and software agents. GAMS is provided as middleware for C++ and Java developers to build solutions on top of and is meant to facilitate portable interactions between heterogeneous agents in the most challenging real-world environments (including frequently disconnected environments).
-
-Collaboration amongst agents is facilitated via the [MADARA project](https://sourceforge.net/projects/madara/), which provides portable threading, networking, and knowledge and reasoning services for C++, Java, and Python (we hope to support Python via MADARA once the C++ and Java libraries are solid). MADARA supports Intel and ARM architectures as well as operating systems like Windows, Linux, Android, Mac, etc. For networking, it provides several stock transports like UDP unicast, broadcast and multicast as well as two vendor implementations of the OMG DDS standard (namely [PrismTech's](http://www.prismtech.com/dds-community) and [RTTI's](http://www.rti.com/products/dds/) implementations).
-
-***
 # Agent Model and Standard GAMS Paradigms
 
 GAMS Agents are composed of a Controller, one or more high-level algorithms, and a platform driver. High-level algorithms are executed by the Agent in a Monitor, Analyze, Plan, Execute loop, known as the IBM MAPE-K loop. All entities in the GAMS agent interact with each other and with other agents through the MADARA [KnowledgeBase](http://jredmondson.github.io/madara/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html).
