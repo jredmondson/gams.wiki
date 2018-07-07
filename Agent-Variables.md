@@ -1,6 +1,6 @@
 ***
 
-## Introduction
+# Introduction
 
 To aid platform and algorithm developers with agent-specific knowledge tracking, GAMS provides interfaces to track common agent/agent variables like battery, location in a 3D coordinate plane, algorithms, and movement vector information. In this wiki page, we cover the agent-specific variables, what they are meant to track and where to find them in the Knowledge Base, a platform or an algorithm.
 
@@ -9,14 +9,14 @@ To aid platform and algorithm developers with agent-specific knowledge tracking,
 Table of Contents
 =================
 
-      * [Introduction](#introduction)
-      * [algorithm Variables (Algorithms)](#algorithm-variables-algorithms)
-      * [Status Variables](#status-variables)
-      * [Feedback Variables](#feedback-variables)
+* [Introduction](#introduction)
+* [algorithm Variables (Algorithms)](#algorithm-variables-algorithms)
+* [Status Variables](#status-variables)
+* [Feedback Variables](#feedback-variables)
 
 ***
 
-## algorithm Variables (Algorithms)
+# algorithm Variables (Algorithms)
 
 Algorithms in GAMS can be instantiated in one of two ways: 1) by directly initializing an algorithm in a program or 2) changing MADARA variables from a remote application over a network. The first option is the most likely for custom algorithms and platforms. However, the second option, via algorithm variables on the agent, is a very effective and versatile option for starting GAMS provided algorithms.
 
@@ -90,7 +90,7 @@ The above assumes region.0 has been set. See [[Regions|Regions]] wiki for more i
 
 ***
 
-## Status Variables
+# Status Variables
 
 1. Battery life is stored in `agent.{.id}.battery` as an integer  
 2. Location is stored in `agent.{.id}.location` as an array of 3 doubles [x, y, z]  
@@ -102,7 +102,7 @@ The above assumes region.0 has been set. See [[Regions|Regions]] wiki for more i
 
 ***
 
-## Feedback Variables
+# Feedback Variables
 
 Several variables within `agent.{.id}` are special and are mini-algorithms for managing what the agent does. The following table details the feedback variables for changing specific agent characteristics at runtime (i.e., after they are running).
 
