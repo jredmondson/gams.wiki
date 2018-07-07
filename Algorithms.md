@@ -14,6 +14,22 @@ name and is a shortened form of the full algorithm.
 
 ***
 
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Area Coverage](#area-coverage)
+   * [Formation](#formation)
+   * [Follow Algorithm](#follow-algorithm)
+   * [KaRL Algorithm](#karl-algorithm)
+   * [Move Algorithm](#move-algorithm)
+   * [Perimeter Patrol (pp)](#perimeter-patrol-pp)
+   * [Wait Algorithm](#wait-algorithm)
+   * [Formation Sync Algorithm](#formation-sync-algorithm)
+   * [Executor Algorithm](#executor-algorithm)
+
+***
+
 # Area Coverage
 
 Area Coverage algorithms instruct a group of drones to surveil a region or search area. The behavior can determined by a random distribution, sensor data from the swarm, or precomputed before beginning the coverage. More information about these algorithms is on the [[Area Coverage|area-coverage]] page.
