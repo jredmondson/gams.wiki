@@ -2,9 +2,22 @@
 
 Defense algorithms are a special set of algorithm implementations that try to protect or defend important areas or agents. In this wiki page, we'll highlight some of the defense algorithms provided in the GAMS repository.
 
+***
+
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Shield](#shield)
+   * [Zone Coverage](#zone-coverage)
+
+***
+
 # Shield
 
 This algorithm is under review. When we have an implementation appropriate for groups, we will outline its usage here.
+
+***
 
 # Zone Coverage
 
