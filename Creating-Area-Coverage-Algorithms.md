@@ -19,6 +19,28 @@ tutorial can be found in [gams::algorithms::area_coverage::PerimeterPatrol](../b
 
 ***
 
+Table of Contents
+=================
+
+   * [Prerequisites](#prerequisites)
+   * [Introduction](#introduction)
+   * [Base Area Coverage Class](#base-area-coverage-class)
+      * [Analyze](#analyze)
+      * [Plan](#plan)
+      * [Generate New Position](#generate-new-position)
+      * [Execute](#execute)
+   * [Perimeter Patrol](#perimeter-patrol)
+      * [Initialization](#initialization)
+      * [Analyze](#analyze-1)
+      * [Plan](#plan-1)
+      * [Generate New Position](#generate-new-position-1)
+      * [Execute](#execute-1)
+   * [Algorithm Factory](#algorithm-factory)
+   * [Creating a Simulation](#creating-a-simulation)
+   * [See Also](#see-also)
+
+***
+
 # Base Area Coverage Class
 
 `area_coverage::Base` provides definitions for the `analyze`, `plan`, and `execute` functions 
