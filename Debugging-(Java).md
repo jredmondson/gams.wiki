@@ -1,11 +1,25 @@
 C++ Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating-Algorithms-(Java)]] | [[Creating Platforms|Creating-Platforms-(Java)]] | **Debugging** 
 
 ***
+
 # Introduction
 
 GAMS provides many debugging features. The most powerful of these is a configurable logging system based on the [MADARA Logger](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/logger/Logger.html). Additionally, GAMS exposes a [KnowledgeBase](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/knowledge/KnowledgeBase.html) and special status variables and containers that track interactions between algorithms and platforms.
 
 ***
+
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Logging](#logging)
+      * [Logging Targets](#logging-targets)
+      * [Logging Levels](#logging-levels)
+      * [MADARA Logger](#madara-logger)
+      * [Custom Loggers](#custom-loggers)
+
+***
+
 # Logging
 
 Logging is the practice of printing messages to an output sink, usually to help with tracing execution of software. GAMS supports logging internal messages to any combination of terminal windows, system loggers, and files.
@@ -29,7 +43,9 @@ GlobalLogger.add_file ("some_file.txt");
 // Add the terminal back to logging targets
 GlobalLogger.add_term ();
 ```
+
 ***
+
 ## Logging Levels
 
 MADARA loggers allow you to set a logging level that generally goes from high priority (0) to low priority (6+). This is an inverted scale of priority that has helpful enums already setup in the [LogLevels](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/logger/LogLevels.html) namespace. The GAMS levels in [LogLevels](https://static.javadoc.io/ai.madara/madara/3.2.0/ai/madara/logger/LogLevels.html) are the following:
@@ -54,6 +70,7 @@ GlobalLogger.setLevel (com.gams.loggers.LogLevels.LOG_MAJOR.value());
 ```
 
 ***
+
 ## MADARA Logger
 
 In addition to GAMS logging, MADARA logging is also available. This logger is separate from the GAMS logger and has more fine-grained logging information available, including network transport related logging, knowledge retrieval and container usage. The MADARA logger, by default, is located at `com.madara.logger.GlobalLogger`.
@@ -79,6 +96,7 @@ com.madara.logger.GlobalLogger.addFile("gams.txt");
 ```
 
 ***
+
 ## Custom Loggers
 
 Developers can create their own MADARA loggers with their own custom log levels. Creating such a custom logger in no way interferes with the GAMS or MADARA loggers, so developers are free to have multiple levels of simultaneous logging for MADARA, GAMS and custom loggers.
