@@ -4,7 +4,9 @@ ros2gams is a tool which converts rosbag files to madara checkpoints.
 Each message in the rosbag will increase the lamport clock and result in a new checkpoint.
 The conversion process is defined in a mapfile which assigns a madara variable name to each rostopic.
 
-## Commandline arguments
+***
+
+# Commandline arguments
 ```
   [-r|--rosbag file]                        Path to the rosbag file
   [-scp|--save-checkpoint-prefix prfx] prefix of knowledge to save in checkpoint
@@ -14,12 +16,17 @@ The conversion process is defined in a mapfile which assigns a madara variable n
   [-m|--map-file file]                 File with filter and mapping information
   [-y|--frequency hz]                  Checkpoint frequency (default: checkpoint with each message in the bagfile [= checkpoint with each lamportclock tick])
 ```
-## Output format
+
+***
+
+# Output format
+
 ros2gams supports three output formats - binary, karl and json. It is possible to convert to a single or multiple formats in one run. Simply add the corresponding commandline arguments (`-sb`, `-sk`, `-sj`).
 If no output format is specified the file is stored in the karl-format by default.
 
+***
 
-## Mapfile
+# Mapfile
 The mapfile defines the conversion process and selects the topics which should be converted.
 It consists of two components. The first component is the definition of the handling of the transform tree. To do so the `world_frame:` and `base_frame:` have to be defined. These frames are used to calculate the agents location and orientation (`agents.[id].location` and `agents.[id].orientation`). In addition to that the topic `/tf` has to be enabled for conversion.
 See the following example for the transform tree conversion. In this case the agent's pose is defined by the transform between the ROS frames `p1/base_link` and `geo`.
