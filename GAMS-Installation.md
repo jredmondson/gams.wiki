@@ -6,16 +6,19 @@ We do not currently have an automated build system for GAMS packaging, but we do
 
 ***
 
-# Contents
+Table of Contents
+=================
 
-**Linux Build Options**
-* [Linux Build Scripts](#linux)
-
-**Mac Build Options**
-* [Mac Build Scripts](#mac-os-x)
-
-**Windows Build Options**
-* [Windows MPC Build](#windows)  
+   * [Introduction](#introduction)
+   * [Contents](#contents)
+   * [Linux](#linux)
+         * [General Linux Build Notes:](#general-linux-build-notes)
+         * [Notes on ROS Support:](#notes-on-ros-support)
+   * [Mac OS X](#mac-os-x)
+   * [Windows](#windows)
+      * [Windows Prerequisites](#windows-prerequisites)
+      * [Windows Build](#windows-build)
+      * [Set Environment Variables](#set-environment-variables)
 
 ***
 
