@@ -7,6 +7,27 @@ with `.id` of 1.
 
 ***
 
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Common Characteristics](#common-characteristics)
+   * [Random Coverages](#random-coverages)
+      * [Uniform Random Area Coverage (urac)](#uniform-random-area-coverage-urac)
+      * [Uniform Random Edge Coverage (urec)](#uniform-random-edge-coverage-urec)
+      * [Priority Weighted Random Area Coverage (pwrac)](#priority-weighted-random-area-coverage-pwrac)
+   * [Computed Coverages](#computed-coverages)
+      * [Snake Area Coverage (sac)](#snake-area-coverage-sac)
+      * [Perimeter Patrol (ppac)](#perimeter-patrol-ppac)
+      * [Waypoints Coverage (waypoints)](#waypoints-coverage-waypoints)
+   * [Sensor Coverages](#sensor-coverages)
+      * [Local Pheremone Coverage (lpac)](#local-pheremone-coverage-lpac)
+      * [Min Time Coverage (mtac)](#min-time-coverage-mtac)
+      * [Prioritized Min Time Coverage (pmtac)](#prioritized-min-time-coverage-pmtac)
+   * [Formation Coverage](#formation-coverage)
+
+***
+
 # Common Characteristics
 
 Each algorithm is initiated with a different algorithm (`agent.{.id}.algorithm`). The area to cover is 
