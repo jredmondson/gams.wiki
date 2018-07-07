@@ -5,6 +5,19 @@ used in defining areas: Regions, Prioritized Regions, and Search Areas.
 
 ***
 
+Table of Contents
+=================
+
+   * [Defining Areas](#defining-areas)
+   * [Regions](#regions)
+      * [C   Example](#c-example)
+   * [Prioritized Regions](#prioritized-regions)
+      * [C   Example](#c-example-1)
+   * [Search Area](#search-area)
+      * [C   Example](#c-example-2)
+
+***
+
 # Regions
 
 [C++ API](http://gams.readthedocs.io/en/latest/d3/dcb/classgams_1_1pose_1_1Region.html)
