@@ -6,6 +6,16 @@ To aid platform and algorithm developers with agent-specific knowledge tracking,
 
 ***
 
+Table of Contents
+=================
+
+      * [Introduction](#introduction)
+      * [algorithm Variables (Algorithms)](#algorithm-variables-algorithms)
+      * [Status Variables](#status-variables)
+      * [Feedback Variables](#feedback-variables)
+
+***
+
 ## algorithm Variables (Algorithms)
 
 Algorithms in GAMS can be instantiated in one of two ways: 1) by directly initializing an algorithm in a program or 2) changing MADARA variables from a remote application over a network. The first option is the most likely for custom algorithms and platforms. However, the second option, via algorithm variables on the agent, is a very effective and versatile option for starting GAMS provided algorithms.
