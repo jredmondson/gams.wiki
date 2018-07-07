@@ -2,13 +2,23 @@ Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating
 
 ***
 
-## Introduction
+# Introduction
 
 GAMS provides an extensible platforms infrastructure for encoding robotics platforms, simulated agents, or software agents. The platforms interface is reasonably expressive, though the more extensible aspects are centered around movement rather than grabbing with arms, kicking, etc. In this wiki, we take a look at how to extend the [BasePlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/platforms/BasePlatform.java) class and the features that GAMS provides to platform developers.
 
 ***
 
-## Methods
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Methods](#methods)
+   * [Method implementations: Blocking vs. Non-Blocking](#method-implementations-blocking-vs-non-blocking)
+   * [Provided Variables](#provided-variables)
+
+***
+
+# Methods
 
 The GAMS controller directly calls two platform method during normal execution (_sense_ and _analyze_) and these are the first two methods called at the top of the MAPE-K loop. The majority of calls to platform methods are actually made by algorithms during their analyze and execute phases. Developers will need to provide implementations of each of the methods in the [BasePlatform](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/platforms/BasePlatform.java) base class, and the intentions of these methods are the following:
 
@@ -30,7 +40,7 @@ The GAMS controller directly calls two platform method during normal execution (
 
 ***
 
-## Method implementations: Blocking vs. Non-Blocking
+# Method implementations: Blocking vs. Non-Blocking
 
 All methods should be non-blocking to allow for platform.sense (), platform.analyze (), and algorithm.analyze () to be called frequently and for updates to the knowledge base to be sent out to other agents or human overseers. If you must use blocking calls, the best way to support them is to create a polling class/infrastructure that launches a thread for the blocking operation and provides a polling mechanism for checking if the blocking operation has completed.
 
@@ -38,7 +48,7 @@ For instance, if you already have a ``move`` function for your robotic platform 
 
 ***
 
-## Provided Variables
+# Provided Variables
 
 GAMS provides pre-configured variables based on the invocation of [initVars](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/controllers/BaseController.java#L244) on the [BaseController](https://github.com/jredmondson/gams/blob/master/port/java/src/main/java/ai/gams/controllers/BaseController.java). The init_vars function provides the id of the agent along with the estimated number of processes, and this information is used to populate a set of variables in the knowledge base for usage in algorithms and platforms.
 
