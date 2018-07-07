@@ -1,11 +1,26 @@
 C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]] | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | **Debugging** 
 
 ***
+
 # Introduction
 
 GAMS provides many debugging features. The most powerful of these is a configurable logging system based on the [MADARA Logger](http://madara.readthedocs.io/en/latest/de/de4/classmadara_1_1logger_1_1Logger.html). Additionally, GAMS exposes a [KnowledgeBase](http://madara.readthedocs.io/en/latest/da/d1c/classmadara_1_1knowledge_1_1KnowledgeBase.html) and special status variables and containers that track interactions between algorithms and platforms.
 
 ***
+
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Checkpointing](#checkpointing)
+   * [Logging](#logging)
+      * [Logging Targets](#logging-targets)
+      * [Logging Levels](#logging-levels)
+      * [MADARA Logger](#madara-logger)
+      * [Custom Loggers](#custom-loggers)
+
+***
+
 # Checkpointing
 
 Checkpointing is the practice of saving a KnowledgeBase so that it may be used or referred to later. Example applications include forensic analysis, replay, and even rollbacks to previous state. Ultimately, the GAMS features are a direct correlation to MADARA's [checkpointing features](https://sourceforge.net/p/madara/wiki/Checkpointing/). However, the integration into the Agent BaseController is very specific. So, we'll briefly discuss this.
@@ -43,11 +58,13 @@ You can find out more useful checkpointing tidbits on the MADARA [Checkpointing 
 
 
 ***
+
 # Logging
 
 Logging is the practice of printing messages to an output sink, usually to help with tracing execution of software. GAMS supports logging internal messages to any combination of terminal windows, system loggers, and files.
 
 ***
+
 ## Logging Targets
 
 Targets for GAMS logging are set in the same way that they are set for any [MADARA Logger](http://madara.readthedocs.io/en/latest/de/de4/classmadara_1_1logger_1_1Logger.html).
@@ -64,7 +81,9 @@ gams::loggers::global_logger->add_file ("some_file.txt");
 // Add the terminal back to logging targets
 gams::loggers::global_logger->add_term ();
 ```
+
 ***
+
 ## Logging Levels
 
 MADARA loggers allow you to set a logging level that generally goes from high priority (0) to low priority (6+). This is an inverted scale of priority that has helpful enums already setup in the [gams::loggers](http://gams.readthedocs.io/en/latest/d1/d78/namespacegams_1_1loggers.html) namespace. The GAMS levels in gams::loggers are the following:
@@ -110,6 +129,7 @@ gams::loggers::global_logger->add_file ("gams.txt");
 ```
 
 ***
+
 ## Custom Loggers
 
 Developers can create their own MADARA loggers with their own custom log levels. Creating such a custom logger in no way interferes with the GAMS or MADARA loggers, so developers are free to have multiple levels of simultaneous logging for MADARA, GAMS and custom loggers.
