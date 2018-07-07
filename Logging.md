@@ -4,6 +4,16 @@ Logging provides a way to track the execution state of GAMS during and after exe
 
 ***
 
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Log Levels](#log-levels)
+   * [Turning on Logging](#turning-on-logging)
+   * [GAMS Logging in C  ](#gams-logging-in-c)
+
+***
+
 # Log Levels
 
 The log level is used for specifying the level of information desired in the log output. Several 
