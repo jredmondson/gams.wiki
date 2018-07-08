@@ -3,6 +3,16 @@
 The rosbridge transport allows the connection of a madara/gams system to a running ROS master.
 It provides communication in both directions - so ROS messages are subscribed and the results are added to the knowledgebase as well as changes to the knowledgebase result in the publication of ROS messages.
 
+***
+
+Table of Contents
+=================
+
+   * [Rosbridge](#rosbridge)
+      * [How to configure a rosbridge](#how-to-configure-a-rosbridge)
+
+***
+
 ## How to configure a rosbridge
 Since the rosbridge is based on the `madara::transport` protocol you simply have to add the bridge to you knowledgebase. To do so you also have to define the mapping. This declares which ros topic is mapped to which madara variable name as well as which ros message type shall be used for publication.
 
