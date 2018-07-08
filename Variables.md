@@ -6,6 +6,16 @@ article.
 
 ***
 
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Local](#local)
+   * [Prefixes](#prefixes)
+   * [Device Specific Variables](#device-specific-variables)
+
+***
+
 # Local
 
 | Variable    | Type    | Purpose                                                         |
