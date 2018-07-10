@@ -1,23 +1,3 @@
-Table of Contents
-=================
-
-   * [Introduction](#introduction)
-   * [Reference Frames](#reference-frames)
-   * [Coordinate Types](#coordinate-types)
-      * [Position](#position)
-      * [Orientation](#orientation)
-      * [Pose](#pose)
-   * [Stamped Coordinates](#stamped-coordinates)
-   * [Coordinate Operations](#coordinate-operations)
-   * [Platform Frames](#platform-frames)
-   * [Frame Timestamping](#frame-timestamping)
-   * [Frame Tree Storage/Buffering](#frame-tree-storagebuffering)
-   * [Frame Storage Location](#frame-storage-location)
-   * [Frame Expiration](#frame-expiration)
-   * [FrameStore](#framestore)
-   * [Producing Frames](#producing-frames)
-
-***
 
 # Introduction
 
@@ -43,6 +23,27 @@ and
 (which combines position and orientation information into one object) bind to a
 reference frame. GAMS provides a default Cartesian reference frame, suitable if
 your application does not require any conversion between reference frames.
+
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Reference Frames](#reference-frames)
+   * [Coordinate Types](#coordinate-types)
+      * [Position](#position)
+      * [Orientation](#orientation)
+      * [Pose](#pose)
+   * [Stamped Coordinates](#stamped-coordinates)
+   * [Coordinate Operations](#coordinate-operations)
+   * [Platform Frames](#platform-frames)
+   * [Frame Timestamping](#frame-timestamping)
+   * [Frame Tree Storage/Buffering](#frame-tree-storagebuffering)
+   * [Frame Storage Location](#frame-storage-location)
+   * [Frame Expiration](#frame-expiration)
+   * [FrameStore](#framestore)
+   * [Producing Frames](#producing-frames)
+
+***
 
 # Reference Frames
 
