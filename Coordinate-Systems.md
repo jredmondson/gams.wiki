@@ -8,6 +8,7 @@ Table of Contents
       * [Orientation](#orientation)
       * [Pose](#pose)
    * [Coordinate Operations](#coordinate-operations)
+   * [Stamped Coordinates](#stamped-coordinates)
    * [Platform Frames](#platform-frames)
    * [Frame Timestamping](#frame-timestamping)
    * [Frame Tree Storage/Buffering](#frame-tree-storagebuffering)
@@ -122,7 +123,7 @@ All the above coordinates bind to a frame (the first argument of any constructor
 construct a coordinate of any type omitting the frame argument, it will bind to
 the default reference frame, a Cartesian frame that has no parent.
 
-There are frame-less versions of the above, which have the same name, but appended with `Vector`, i.e., [`PositionVector`](https://gams.readthedocs.io/en/latest/db/ddd/classgams_1_1pose_1_1PositionVector.html). If a framed coordinate is constructed from a frame-less coordinate, the frame-less one is treated as though it already belongs to the framed coordinate's own frame.
+There are frame-less versions of the above, which have the same name, but appended with `Vector`, e.g., [`PositionVector`](https://gams.readthedocs.io/en/latest/db/ddd/classgams_1_1pose_1_1PositionVector.html). If a framed coordinate is constructed from a frame-less coordinate, the frame-less one is treated as though it already belongs to the framed coordinate's own frame.
 
 There a few base classes that the above types inherit from. These are implementation
 details, and are not relevant to most users of GAMS directly.
@@ -188,6 +189,18 @@ constructed as follows:
 Where the positional 3-vector is specified first, followed by the rotational
 3-vector. A variety of other constructors are avialable (see the Doxygen
 documentation).
+
+# Stamped Coordinates
+
+Each coordinate type has a timestamped version, prefixed with `Stamped`. These
+versions support the same constructors that the un-stamped versions have, but
+with an optional initial timestamp argument, a `std::chrono::time_point`, available
+as `gams::pose::TimeValue`. These types provide three getter/setter pairs, all operating
+on the same internal timestamp, but with different units:
+
+* `time()` gets the current `TimeValue`, `time(TimeValue)` sets it
+* `nanos()` gets the timestamp in nanoseconds, `nanos(uint64_t)` sets it
+* `secs()` gets the timestamp in seconds (as a double), `secs(double)` sets it
 
 # Coordinate Operations
 
