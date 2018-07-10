@@ -147,7 +147,7 @@ coordinates according to various naming conventions:
     room_loc.z(); // z-coordinate (0 meters above origin, the default)
 
 These different functions are for the sake of readable code; there is no
-underlying difference between, for example, `earth_loc.lng()` and
+underlying difference between, for example, `earth_loc.lat()` and
 `earth_loc.x()`.
 
 To set coordinates, simply pass the new value as an argument to the function for
