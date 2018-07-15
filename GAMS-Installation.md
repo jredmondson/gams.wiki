@@ -19,6 +19,7 @@ Table of Contents
       * [Windows Prerequisites](#windows-prerequisites)
       * [Windows Build](#windows-build)
       * [Set Environment Variables](#set-environment-variables)
+   * [Android Build](#android-build)
 
 ***
 
@@ -246,3 +247,32 @@ And this is what the resulting Environment Variables dialog might look like:
 **IMPORTANT**: the MADARA_ROOT and GAMS_ROOT should point to locations that have "lib" directories inside of them. If you do not see a "lib" directory inside of %MADARA_ROOT% or %GAMS_ROOT%, adjust your environment variables to the locations that do have that directory inside of them.
 
 Do remember that if you are including VREP support, then VREP_ROOT will also need to be set appropriately.
+
+
+# Android Build
+
+Currently Android build is supported only on Linux. So the instructions for building `android` version of GAMS & MADARA are similar to that of building them on Linux.
+
+Prerequisites:
+* Linux & corresponding dependencies for GAMS & MADARA as mentioned above.
+* Android NDK  [`r16b` at the time of writing this wiki instruction]. In case NDK is already available set `NDK_ROOT` to avoid downloading it automatically.
+* Boost for Android [`1.65.1` at the time of writing this wiki instruction]. In case Boost for Android libraries are already available, set `BOOST_ANDROID_ROOT` environment variable to point it to the root directory. If you want to build Boost-for-Android manually, check out the repo [here](https://github.com/amsurana/Boost-for-Android)
+
+To cross-compile GAMS & MADARA for android: 
+
+```
+$GAMS_ROOT/scripts/linux/base_build.sh prereqs gams madara android
+```
+
+If `prereqs` option is used with `base_build` the corresponding NDK and Boost for Android libraries are downloaded and installed automatically in the `$INSTALL_DIR` directory. 
+
+By default the build cross-compiles GAMS & MADARA libraries for `armeabi-v7a` architecture. In case different architecture is required, export `ANDROID_ARCH` environment variable. 
+
+The build process generates:
+
+* GAMS Library in $GAMS_ROOT/libGAMS.so
+* MADARA library in $MADARA_ROOT/libMADARA.so
+* A working android demo app in `$GAMS_ROOT/port/android/demo-prj` which can help you get quick started with Android App. 
+
+
+  
