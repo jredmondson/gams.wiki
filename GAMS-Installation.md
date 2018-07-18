@@ -266,7 +266,7 @@ $GAMS_ROOT/scripts/linux/base_build.sh prereqs gams madara android
 
 If `prereqs` option is used with `base_build` the corresponding NDK and Boost for Android libraries are downloaded and installed automatically in the `$INSTALL_DIR` directory. 
 
-By default the build cross-compiles GAMS & MADARA libraries for `armeabi-v7a` architecture. In case different architecture is required, export `ANDROID_ARCH` environment variable. 
+By default the build cross-compiles GAMS & MADARA libraries for `armeabi-v7a` architecture. In case different architecture is required, export `ANDROID_ARCH` environment variable. The `ANDROID_ARCH` variable can be either of `armeabi-v7a`, `arm64`, `x86` or `x86_64`
 
 The build process generates:
 
