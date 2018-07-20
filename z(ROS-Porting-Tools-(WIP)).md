@@ -36,7 +36,7 @@ Located in the gams/src/gams/programs/ directory, this tool will generate a shar
       --output OUTPUT, -o OUTPUT
                             Output directory for the headers and cpp files
 
-### Example:
+### Examples:
 
 Using the example bag provided in this directory (sim_full.launch.bag) which was derived from Carnegie Mellon's RISLab Quadcopter simulation we can demonstrate how to generate and use a .so of all the ROS types inside a GAMS system. Due to the nature of some code bases, you may need to use a combination of this tools options to generate an entire working system. For example:
 
