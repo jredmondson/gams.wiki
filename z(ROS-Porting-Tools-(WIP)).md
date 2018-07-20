@@ -9,6 +9,7 @@ Located in the gams/src/gams/programs/ directory, this tool will generate a shar
 
 - (--live) option to run against a system with a running ROS master. It will look at all of the topics and determine their types. From that it will generate a list of types (includes nested types) that it will generate .h and .cpp files from.
 - (--rosbag) option to pass in a rosbag and doing the same as above.
+- (--all) option to generate all types defined in your ROS package path. It will generate classes for every message type it finds. Useful for developers and getting things started. If you want a high performance system, smaller compile times, and no cycle waste, you will want to use a combination of these options to find all of the types on your ROS system.
 
 ### Usage: 
 
