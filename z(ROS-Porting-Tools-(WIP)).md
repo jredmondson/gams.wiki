@@ -10,6 +10,8 @@ Located in the gams/src/gams/programs/ directory, this tool will generate a shar
 - (--live) option to run against a system with a running ROS master. It will look at all of the topics and determine their types. From that it will generate a list of types (includes nested types) that it will generate .h and .cpp files from.
 - (--rosbag) option to pass in a rosbag and doing the same as above.
 - (--all) option to generate all types defined in your ROS package path. It will generate classes for every message type it finds. Useful for developers and getting things started. If you want a high performance system, smaller compile times, and no cycle waste, you will want to use a combination of these options to find all of the types on your ROS system.
+- (--blacklist) Pass in a list of ROS packages to ignore for datatype generation. Alternatively, a simple 'blacklist' file in the same directory as you are calling the script from will be read as the list of packages to blacklist. You may also use the name of the ROS message to whitelist if you want to select an individual type.
+- (--whitelist) Alternative to blacklist. A list of packages which will ONLY be looked at for type generation. If a whitelist file exists in the current directory as you are running this from. You may also use the name of the ROS message to whitelist if you want to select an individual type.
 
 ### Usage: 
 
@@ -37,7 +39,7 @@ Located in the gams/src/gams/programs/ directory, this tool will generate a shar
       --output OUTPUT, -o OUTPUT
                             Output directory for the headers and cpp files
 
-### Examples:
+### Examples: Generating header and cpp files
 
 Using the example bag provided in this directory (sim_full.launch.bag) which was derived from Carnegie Mellon's RISLab Quadcopter simulation we can demonstrate how to generate and use a .so of all the ROS types inside a GAMS system. Due to the nature of some code bases, you may need to use a combination of this tools options to generate an entire working system. For example:
 
@@ -49,10 +51,20 @@ Generate the .h and .cpp files:
 
 Generating additional .h and .cpp files with whitelisting:
 
-    ./generate_madara_types.py --all --output $YOUR_GAMS_PROJECT/src/datatypes/ --whitelist quadrotor_msgs
+    ./generate_madara_types.py --all --output $YOUR_GAMS_PROJECT/src/datatypes/ --whitelist quadrotor_msgs GetMapActionFeedback
 
 This will generate ONLY types which are listed in the quadrotor_msgs ROS package. This can be useful for various reasons, but mostly in the case of if you know which packages you are porting over and wish to include in your project. If you are moving a high speed vision package over for example, and you wish to move over the messages/types defined in it (e.g inside the msgs/ folder), then the above command can help you. For blacklisting, just use:
 
-    /.generate_madara_types.py --all --output $YOUR_GAMS_PROJECT/src/datatypes/ --blacklist quadrotor_msgs
+    /.generate_madara_types.py --all --output $YOUR_GAMS_PROJECT/src/datatypes/ --blacklist quadrotor_msgs GetMapActionFeedback 
 
 This will tell the script to ignore any types defined inside quadrotor_msgs and it will *not* create and .h or .cpp files for those types. This is useful for when you know which packages you never want to look for types from when generating your project from a massive ROS conversion.
+
+### Examples: Generating a libDATATYPES.so to use or share within your project
+
+Once you have your types generated into your src/datatypes folder using the above tool, you will most likely want to build those files into your project. You can either decide to compile them using a source and header inclusion with your project.mpc, but files are also provided if you want to generate a .so. 
+
+Head to $YOURPROJECTWORKSPACE directory and run:
+
+    ./action.sh datatypes
+
+This will create a .so in the lib/ directory for your project to link against or to share with other programs (e.g if you are linking the types with unreal later, or whatever other simulator you want to link it with)
