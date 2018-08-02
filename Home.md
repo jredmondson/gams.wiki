@@ -4,7 +4,7 @@
 
 ## Getting Started
 
-Tutorials: [[Youtube tutorials|https://www.youtube.com/watch?v=Qvl3YriLMYI&list=PLSNlEg26NNpwi4ggcPYU8JvS1aVtV60_z]] | [[Powerpoint tutorials|Tutorial-Series-(C)]]
+Tutorials: [[Youtube tutorials|https://www.youtube.com/watch?v=Cuaxt0Ow7DI&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3]] | [[Powerpoint tutorials|Tutorial-Series-(C)]]
 
 *More Detailed information*:   
 Installation: [[GAMS Installation|GAMS Installation]] | [Coding Style](https://github.com/jredmondson/madara/wiki/Style-and-Coding-Guide)  
