@@ -10,7 +10,7 @@
 
 ##### App Installation
 
-1. Clone the Android app repo from [here](https://github.com/amsurana/gams-android-maps-demo)
+1. Clone the Android app repo from [here](https://github.com/amsurana/gams-android-app)
 * Start Android Studio, File -> Open, navigate to the cloned repo and click on "Open"
 * The gradle project has packaged all the required dependencies. [MADARA](https://repo1.maven.org/maven2/ai/madara) & [GAMS](https://repo1.maven.org/maven2/ai/gams) Java port files are downloaded from Central Maven repository along with other dependencies
 * Click on Run button on toolbar to run the App either on Phone or Emulator
