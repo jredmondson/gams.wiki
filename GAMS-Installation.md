@@ -274,5 +274,17 @@ The build process generates:
 * MADARA library in $MADARA_ROOT/libMADARA.so
 * A working android demo app in `$GAMS_ROOT/port/android/demo-prj` which can help you get quick started with Android App. 
 
+##### Troubleshooting
+
+In case the compilation fails at `capnpro` stage, comment the `test_capnpc_middleman` lines of code in `$CAPNPRO_ROOT/c++/Makefile`
+
+```
+test_capnpc_middleman: 
+#capnp$(EXEEXT) capnpc-c++$(EXEEXT) $(test_capnpc_inputs)
+#	@$(MKDIR_P) src
+#	echo $^ | (read CAPNP CAPNPC_CXX SOURCES && ./$$CAPNP compile --src-prefix=$(srcdir)/src #-o./$$CAPNPC_CXX:src -I$(srcdir)/src $$SOURCES)
+#touch test_capnpc_middleman
+```
+
 
   
