@@ -8,7 +8,7 @@ The conversion process is defined in a mapfile which assigns a madara variable n
 
 # Commandline arguments
 ```
-  [-r|--rosbag file]                        Path to the rosbag file
+  [-r|--rosbag file]                   Path to the rosbag file
   [-scp|--save-checkpoint-prefix prfx] prefix of knowledge to save in checkpoint
   [-sb|--save-binary]                  save the resulting knowledge base as a binary checkpoint
   [-sk|--save-karl]                    save the resulting knowledge base as a karl checkpoint
