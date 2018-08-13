@@ -35,9 +35,7 @@ This will generate .capnp files for all ROS messages except the sensor_msgs pack
 
 This will generate only types for sensor_msgs and the types that are required to make those (it does it recusrively unless on the blacklist)
 
-- (--no-subtypes)
-
-This will prevent subtypes from being generated and only take into consideration the top level types.
+- (--no-subtypes) This will prevent subtypes from being generated and only take into consideration the top level types.
 
 ### Using the generated types:
 
