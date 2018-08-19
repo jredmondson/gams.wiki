@@ -66,6 +66,10 @@ ROS topics can be mapped to capnproto schemas. To provide ros2gams with the sche
 ### Schema Map
 The schema map defines which ROS message types are mapped to capnproto schemas and stored in `Any` types. The example configuration from above results in checkpoints with all `Odometry`, `Point` and `PoseStamped` messages mapped to capnproto schemas. Please keep in mind that all messages with the specified type will be mapped to the capnproto schema defined in this map.
 
+## TOI
+If you want to use the ros receive time as toi instead of the current madara time you have to compile with the *simtime* parameter enabled. This means you have to build by calling:
+`./scripts/linux/base_build.sh ros gams madara simtime`
+
 ## Known limitations
 - Topic types which are non ROS standard types are converted via topic introspection. Due to limitations in this process the size of arrays for these types is limited to 100 elements. This may change in future.
 - Only capnproto `Any` elements can be stored in `CircularBuffers`
