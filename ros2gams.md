@@ -8,20 +8,36 @@ The conversion process is defined in a mapfile which assigns a madara variable n
 
 # Commandline arguments
 ```
-  [-r|--rosbag file]                   Path to the rosbag file
-  [-scp|--save-checkpoint-prefix prfx] prefix of knowledge to save in checkpoint
-  [-sb|--save-binary]                  save the resulting knowledge base as a binary checkpoint
-  [-sk|--save-karl]                    save the resulting knowledge base as a karl checkpoint
-  [-sj|--save-json]                    save the resulting knowledge base as a json checkpoint
-  [-m|--map-file file]                 File with filter and mapping information
-  [-y|--frequency hz]                  Checkpoint frequency (default: checkpoint with each message in the bagfile [= checkpoint with each lamportclock tick])
+  [-r|--rosbag]                        Path to the rosbag file
+  [-rp|--ros-robot-prefix prfx]        Topic prefix of each robot
+                                       (default: '/robot_')
+  [-scp|--save-checkpoint-prefix prfx] filname prefix to save
+                                       for checkpoint
+  [-sb|--save-binary]                  save the resulting knowledge 
+                                       base as a binary checkpoint
+  [-sj|--save-json]                    save the resulting knowledge 
+                                       base as a json checkpoint
+  [-sk|--save-karl]                    save the resulting knowledge 
+                                       base as a karl checkpoint(default)
+  [-m|--map-file file]                 File with filter information
+  [-y|--frequency hz]                  Checkpoint frequency
+                                       (default:checkpoint with each
+                                        message in the bagfile)
+  [-d|--differential]                  differential checkpoints
+                                       only for binary checkpoints
+  [-c|--continuous]                    differential checkpoints
+                                       continuously stored in the same 
+                                       file - only for binary checkpoints
+  [-ss|--save-size bytes]              size of buffer needed for file saves
+  [-stk|--stream file]                 stream checkpoints to file
+  [-de|--delete-existing]              delete existing output files
 ```
 
 ***
 
 # Output format
 
-ros2gams supports three output formats - binary, karl and json. It is possible to convert to a single or multiple formats in one run. Simply add the corresponding commandline arguments (`-sb`, `-sk`, `-sj`).
+ros2gams supports three output formats - binary, karl and json. It is possible to convert to a single or multiple formats in one run. Simply add the corresponding commandline arguments (`-sb`, `-sk`, `-sj`). On top of the standard checkpoint formats it is also possible to use checkpoint streaming (`-stk`).
 If no output format is specified the file is stored in the karl-format by default.
 
 ***
