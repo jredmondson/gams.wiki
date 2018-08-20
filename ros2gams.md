@@ -91,7 +91,7 @@ name_substitution:
     /angle_min: /a_min
     /angle_max: /a_max
 ```
-This example would result in the members `/angle_min` and `/angle_max` to be renamed to `/a_min` and `/a_max`.
+This example would result in the members `/angle_min` and `/angle_max` of a `sensor_msgs/LaserScan` message to be renamed to `/a_min` and `/a_max`.
 
 ## TOI
 If you want to use the ros receive time as toi instead of the current madara time you have to compile with the *simtime* parameter enabled. This means you have to build by calling:
