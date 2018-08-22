@@ -27,4 +27,4 @@ Logging:  [[Debugging (C)|Debugging-(C)]] | [Quick Guide](Logging)
 
 # Repository Developers
 
-[Developer Guidelines](Developer-Guidelines)
+[Developer Guidelines](https://github.com/jredmondson/madara/wiki/Developer-Guidelines)
