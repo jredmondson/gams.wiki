@@ -21,4 +21,8 @@ Algorithms: [[General|Algorithms]] | [[Area Coverage|Area-Coverage]] | [[Formati
 Variables: [[Agent|Agent-Variables]] | [[Areas|Defining-Areas]]  
 Coordinate Systems: [Overview](Coordinate-Systems)  
 Simulations: [Overview](Simulation)  
+
+# Repository Developers
+
+[Developer Guidelines](Developer-Guidelines)
 Logging:  [[Debugging (C)|Debugging-(C)]] | [Quick Guide](Logging)
