@@ -17,10 +17,10 @@ Library API Documentation: [[Main Site|http://gams.ai]] | [[C++|http://gams.read
 
 ## Learning More
 
-Algorithms: [[General|Algorithms]] | [[Area Coverage|Area-Coverage]] | [[Formation ISR|Formation ISR]]  
-Variables: [[Agent|Agent-Variables]] | [[Areas|Defining-Areas]]  
-Coordinate Systems: [Overview](Coordinate-Systems)  
-Simulations: [Overview](Simulation) 
+Algorithms: [[General|Algorithms]] | [[Area Coverage|Area-Coverage]] | [[Formation ISR|Formation ISR]]  \
+Variables: [[Agent|Agent-Variables]] | [[Areas|Defining-Areas]]  \
+Coordinate Systems: [Overview](Coordinate-Systems)  \
+Simulations: [Overview](Simulation)  \
 Logging:  [[Debugging (C)|Debugging-(C)]] | [Quick Guide](Logging) 
 
 ***
