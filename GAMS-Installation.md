@@ -103,7 +103,7 @@ Download the PRO EDU version of V-REP from [Coppelia Robotics](http://www.coppel
 echo "export VREP_ROOT=\$HOME/V-REP_PRO_EDU_V3_2_1_Mac" >> ~/.profile
 ```
 
-The [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) is required, preferably 1.8. Follow the instructions from Oracle to install Java. 
+The [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) or [OpenJDK](http://openjdk.java.net/install) is required, preferably 1.8. Follow the instructions from Oracle to install Java. 
 
 JAVA_HOME must be set to JDK install directory. Java and Android builds require `JAVA_HOME`, update for your setup. Add this to your `.profile` file with the following command. 
 ```
