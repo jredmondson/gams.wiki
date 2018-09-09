@@ -268,23 +268,8 @@ If `prereqs` option is used with `base_build` the corresponding NDK and Boost fo
 
 By default the build cross-compiles GAMS & MADARA libraries for `armeabi-v7a` architecture. In case different architecture is required, export `ANDROID_ARCH` environment variable. The `ANDROID_ARCH` variable can be either of `armeabi-v7a`, `arm64`, `x86` or `x86_64`
 
-The build process generates:
-
-* GAMS Library in $GAMS_ROOT/libGAMS.so
-* MADARA library in $MADARA_ROOT/libMADARA.so
-* A working android demo app in `$GAMS_ROOT/port/android/demo-prj` which can help you get quick started with Android App. 
-
-##### Android Troubleshooting
-
-In case the compilation fails at `capnpro` stage, comment the `test_capnpc_middleman` lines of code in `$CAPNPRO_ROOT/c++/Makefile` and run the `base_build.sh` again.
-
-```
-test_capnpc_middleman: 
-#capnp$(EXEEXT) capnpc-c++$(EXEEXT) $(test_capnpc_inputs)
-#	@$(MKDIR_P) src
-#	echo $^ | (read CAPNP CAPNPC_CXX SOURCES && ./$$CAPNP compile --src-prefix=$(srcdir)/src #-o./$$CAPNPC_CXX:src -I$(srcdir)/src $$SOURCES)
-#touch test_capnpc_middleman
-```
+##### Android Tests
+Using `android-tests` option with `base_build` will generate and run an Android app on a real android device or an emulator. Connect the device via USB or start an emulator before executing this command. The command will execute instrumentation tests on device/emulator, show the results on command line and remove the instrumentation apps from device/emulator after tests are executed. This command expects `adb` is pre-installed in the system.
 
 
   
