@@ -351,6 +351,9 @@ loads a given `ReferenceFrame`. For example:
 
     ReferenceFrame sensor_frame = ReferenceFrame::load(kb, "Sensor", time);
 
+If the requested frame name, or the requested time, do not exist, `load`
+will throw `ReferenceFrameException`.
+
 Usually, however, you'll want to load an entire consistent tree from the
 `KnowledgeBase`. For this, you can use the `load_tree` method. For example:
 
@@ -373,7 +376,7 @@ as part of the returned vector.
 If `load_tree` cannot find a consistent tree which satisfies the timestamp
 given, or if the frames given are not part of the same frame tree (no path
 through parent frames can transform between them), or if any of the IDs given
-do not exist in the knowledge base, the returned vector will be empty.
+do not exist in the knowledge base, it will throw a `ReferenceFrameException`.
 
 Note that `save` only saves a single frame, not an entire tree. Ensure you are
 saving the entire ancestry of frames you need.
