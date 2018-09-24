@@ -77,7 +77,7 @@ The Threader class now support debug information saved directly to the `Knowledg
 .threader.thread0.start_time=the first timestamp of thread executions
 ```
 
-## Thread Example Usage
+## Thread Debug Example Usage
 
 ```c++
 #include "madara/threads/Threader.h"
