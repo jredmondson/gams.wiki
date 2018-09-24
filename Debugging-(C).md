@@ -12,12 +12,36 @@ Table of Contents
 =================
 
    * [Introduction](#introduction)
+   * [Transports](#transports)
+   * [Threads](#threads)
    * [Checkpointing](#checkpointing)
    * [Logging](#logging)
       * [Logging Targets](#logging-targets)
       * [Logging Levels](#logging-levels)
       * [MADARA Logger](#madara-logger)
       * [Custom Loggers](#custom-loggers)
+
+***
+
+# Transports
+
+Transports now support debug information saved directly to the `KnowledgeBase` with the `debug_to_kb (prefix)` function. By default, with an empty function call, this will enable saving to `.transport.*`. With a user-specified prefix, you can save the information anywhere in a `KnowledgeBase`.
+
+**Debug Information**
+```c++
+
+```
+
+***
+
+# Threads
+
+The Threader class now support debug information saved directly to the `KnowledgeBase` with the `debug_to_kb (prefix)` function. By default, with an empty function call, this will enable saving to `.threader.*`. With a user-specified prefix, you can save the information anywhere in a `KnowledgeBase`.
+
+**Debug Information**
+```c++
+
+```
 
 ***
 
