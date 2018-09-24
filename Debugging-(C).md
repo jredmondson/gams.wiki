@@ -13,7 +13,11 @@ Table of Contents
 
    * [Introduction](#introduction)
    * [Transports](#transports)
+      * [Transport Debug Information](#transport-debug-information)
+      * [Transport Example Usage](#transport-example-usage)
    * [Threads](#threads)
+      * [Thread Debug Information](#thread-debug-information)
+      * [Thread Example Usage](#thread-example-usage)
    * [Checkpointing](#checkpointing)
    * [Logging](#logging)
       * [Logging Targets](#logging-targets)
@@ -27,7 +31,7 @@ Table of Contents
 
 Transports now support debug information saved directly to the `KnowledgeBase` with the `debug_to_kb (prefix)` function. By default, with an empty function call, this will enable saving to `.transport.*`. With a user-specified prefix, you can save the information anywhere in a `KnowledgeBase`.
 
-## Saved Information
+## Transport Debug Information
 
 ```
 .transport.failed_receives=receives that did not return packets
@@ -42,7 +46,7 @@ Transports now support debug information saved directly to the `KnowledgeBase` w
 .transport.sent_packets=number of sent packets
 ```
 
-## Example Usage
+## Transport Debug Example Usage
 
 ```c++
 #include "madara/transports/TransportSettings.h"
@@ -60,7 +64,7 @@ madara::knowledge::KnowledgeBase kb ("agent0", settings);
 
 The Threader class now support debug information saved directly to the `KnowledgeBase` with the `debug_to_kb (prefix)` function. By default, with an empty function call, this will enable saving to `.threader.*`. With a user-specified prefix, you can save the information anywhere in a `KnowledgeBase`.
 
-## Debug Information
+## Thread Debug Information
 
 ```c++
 .threader.hertz=intended thread hertz rate
@@ -73,7 +77,7 @@ The Threader class now support debug information saved directly to the `Knowledg
 .threader.thread0.start_time=the first timestamp of thread executions
 ```
 
-## Example Usage
+## Thread Example Usage
 
 ```c++
 #include "madara/threads/Threader.h"
