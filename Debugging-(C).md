@@ -27,8 +27,9 @@ Table of Contents
 
 Transports now support debug information saved directly to the `KnowledgeBase` with the `debug_to_kb (prefix)` function. By default, with an empty function call, this will enable saving to `.transport.*`. With a user-specified prefix, you can save the information anywhere in a `KnowledgeBase`.
 
-**Debug Information**
-```c++
+## Saved Information
+
+```
 .transport.failed_receives=receives that did not return packets
 .transport.failed_sends=sends that did not succeed
 .transport.received_data=amount of data in bytes that have been received
@@ -41,13 +42,26 @@ Transports now support debug information saved directly to the `KnowledgeBase` w
 .transport.sent_packets=number of sent packets
 ```
 
+## Example Usage
+
+```c++
+#include "madara/transports/TransportSettings.h"
+#include "madara/knowledge/KnowledgeBase.h"
+
+madara::transport::TransportSettings settings;
+settings.debug_to_kb (".transport1");
+
+madara::knowledge::KnowledgeBase kb ("agent0", settings);
+```
+
 ***
 
 # Threads
 
 The Threader class now support debug information saved directly to the `KnowledgeBase` with the `debug_to_kb (prefix)` function. By default, with an empty function call, this will enable saving to `.threader.*`. With a user-specified prefix, you can save the information anywhere in a `KnowledgeBase`.
 
-**Debug Information**
+## Debug Information
+
 ```c++
 .threader.hertz=intended thread hertz rate
 .threader.thread0.end_time=last timestamp of the thread executions
@@ -58,6 +72,18 @@ The Threader class now support debug information saved directly to the `Knowledg
 .threader.thread0.min_duration=min run duration of a thread
 .threader.thread0.start_time=the first timestamp of thread executions
 ```
+
+## Example Usage
+
+```c++
+#include "madara/threads/Threader.h"
+
+madara::knowledge::KnowledgeBase kb ("agent0", settings);
+madara::threads::Threader threader (kb);
+threader.debug_to_kb (".threads");
+
+```
+
 
 ***
 
