@@ -29,6 +29,14 @@ Transports now support debug information saved directly to the `KnowledgeBase` w
 
 **Debug Information**
 ```c++
+.threader.hertz=intended thread hertz rate
+.threader.thread0.end_time=last timestamp of the thread executions
+.threader.thread0.executions=number of executions
+.threader.thread0.last_duration=last run duration of a thread
+.threader.thread0.last_start_time=last start timestamp
+.threader.thread0.max_duration=max run duration of a thread
+.threader.thread0.min_duration=min run duration of a thread
+.threader.thread0.start_time=the first timestamp of thread executions
 
 ```
 
