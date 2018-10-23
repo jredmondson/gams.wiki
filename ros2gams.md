@@ -104,3 +104,25 @@ If you want to use the ros receive time as toi instead of the current madara tim
 - Only capnproto `Any` elements can be stored in `CircularBuffers`
 - Name substitution works only for Any types
 - Capnproto schemas need to be in the binary format
+
+# Plugins
+To be able to also handle more complex conversions between ROS messages and madara variables it is possible to develop plugins for ros2gams.
+An example implementation can be found in https://github.com/jredmondson/gams/tree/master/src/gams/plugins/ros2gams
+
+The basic principle for that is to define external C functions which are then callable from ros2gams.
+The function has to have the following signature. The function name is choosable freely.
+```c
+extern "C" void parse(const rosbag::MessageInstance* m,
+  madara::knowledge::KnowledgeBase * kb, 
+  std::string container_name)
+```
+This allows plugin developers to have complete access to the KnowledgeBase as well as the rosbag MessageInstance.
+It is allowed to have multiple different functions in one plugin.
+In the map file the section `plugin_map` can be used to configure plugins:
+```yaml
+plugin_map:
+  sensor_msgs/PointCloud2:
+    lib: "$(GAMS_ROOT)/lib/libpcl_plugin.so"
+    func: "parse"
+```
+This configuration would convert `sensor_msgs/PointCloud2` by calling the function `parse` in the external library.
