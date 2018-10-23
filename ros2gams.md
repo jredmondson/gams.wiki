@@ -109,6 +109,8 @@ If you want to use the ros receive time as toi instead of the current madara tim
 To be able to also handle more complex conversions between ROS messages and madara variables it is possible to develop plugins for ros2gams.
 An example implementation can be found in https://github.com/jredmondson/gams/tree/master/src/gams/plugins/ros2gams
 
+See https://github.com/jredmondson/gams/blob/1e0a0e96c0726e09416740b87ce7d07b4d30b1ee/gams.mpc#L266 for the buildscript.
+
 The basic principle for that is to define external C functions which are then callable from ros2gams.
 The function has to have the following signature. The function name is choosable freely.
 ```c
