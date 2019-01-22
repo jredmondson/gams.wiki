@@ -2,6 +2,8 @@
 
 Lets observing data plots in live mode or from a saved file
 
+Make sure `GAMS` and `MADARA` are built with `python`
+
 Tool is developed in Python and is using 'yaml' file for configs and plotting values
 
 ### Yaml config file
