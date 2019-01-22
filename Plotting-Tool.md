@@ -1,10 +1,8 @@
-# Live Plotting Tool
+# Plotting Tool
 
-Lets observing data plots in live mode or from a saved file
+The MADARA and GAMS middleware provide many tools for data introspection like `karl` and `stk_inspect`, which allow command-line text-based printouts of knowledge within a knowledge base. However, many types of data are harder to understand in only episodic text printouts. To help developers with visuals of how data and knowledge change over time in a robotic system or a group of robotic systems, we have also created a python-based visualization system.
 
-Make sure `GAMS` and `MADARA` are built with `python`
-
-Tool is developed in Python and is using 'yaml' file for configs and plotting values
+The plotter requires that MADARA and GAMS be installed with at least python support (e.g., `base_build.sh gams madara python`). Once python support is compiled into MADARA and GAMS, this plotter then becomes available with either real-time plotting of knowledge over the network or offline plotting of knowledge that has been saved to disk in the serialized temporal knowledge (STK) format.
 
 ---
 
