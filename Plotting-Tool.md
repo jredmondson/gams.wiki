@@ -1,4 +1,4 @@
-## Live Plotting Tool
+# Live Plotting Tool
 
 Lets observing data plots in live mode or from a saved file
 
@@ -6,16 +6,18 @@ Make sure `GAMS` and `MADARA` are built with `python`
 
 Tool is developed in Python and is using 'yaml' file for configs and plotting values
 
-### Yaml config file
+---
+
+# Yaml config file
 
 Create a yaml file to configure the tool. This will be passed to the tool input when starting
 
-#### Specifying data source
+## Specifying data source
 
 Key for data source is `data_source`. There are two types of data sources that can be used in yaml file:
 `stk` files and live plot from a Knowledge Base.
 
-##### Data source is `stk` file
+## Plotting Offline from an `stk` file
 
 Key to specify the file is `stk_file`. Simply path to the stk file needs to be specified
 e.g.
@@ -24,7 +26,7 @@ data_source:
   stk_file: '/path/to/mystk.stk'
   schemas: '/path/to/schemas/folder'
 ```
-##### Data source is Network Transport
+## Plotting Live From a Network Transport
 
 Transport needs to be specified for real knowledge base with the following subkeys in `transport` key
 `transport:`
@@ -45,10 +47,9 @@ data_source:
   schemas: '/path/to/schemas/folder'
 ```
 
-
 in both cases if there is `capnp` data which needs to be plotted its `schemas` folder needs to be specified.
 
-### Specifying keys and subkeys to plot
+## Specifying Variables to Plot
 
 There are 3 types of keys to be specified
 
@@ -59,7 +60,9 @@ Specify name of the key, e.g. `p1_base_link:` and under it `reference_frame:` as
 
 3. Other types can be specified directly without putting under mentioned above keys.
 
-#### For all types of Plots the following keys can be used.
+---
+
+# Additional Notes on Plots
 
 1. `plot_<number>` to specify certain subplots for the given key. For each axes you need to specify also the index and the name, e.g. `0: 'x'` and `1: 'y'` or `0: 'x'` `-1: 'time'` (-1 index means plotting the key against time), here first plots x against y.
 
@@ -72,7 +75,9 @@ Specify name of the key, e.g. `p1_base_link:` and under it `reference_frame:` as
 5. You can also leave the content empty and it will be plotted.
 If you don't mentioned the plot axes, all the keys are being plotted against time.
 
-##### *The below example shows a config file using varous types of keys and configs*
+---
+
+# *Example Config File*
 
 ```
 # config.yaml
@@ -143,7 +148,10 @@ knowledge_record_subkeys:
          pose.position
 
 ```
-### Running the Plotting Tool
+
+---
+
+# Running the Plotting Tool
 
 After configuring the `yaml` file, you can run the plotting tool by calling: `python $GAMS_ROOT/port/python/tools/plotting_sample.py <path_to_config.yaml>` 
 
