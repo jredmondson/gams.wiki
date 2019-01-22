@@ -8,6 +8,21 @@ Tool is developed in Python and is using 'yaml' file for configs and plotting va
 
 ---
 
+Table of Contents
+=================
+
+   * [Live Plotting Tool](#live-plotting-tool)
+   * [Yaml config file](#yaml-config-file)
+      * [Specifying data source](#specifying-data-source)
+      * [Plotting Offline from an stk file](#plotting-offline-from-an-stk-file)
+      * [Plotting Live From a Network Transport](#plotting-live-from-a-network-transport)
+      * [Specifying Variables to Plot](#specifying-variables-to-plot)
+   * [Additional Notes on Plots](#additional-notes-on-plots)
+   * [Example Config File](#example-config-file)
+   * [Running the Plotting Tool](#running-the-plotting-tool)
+
+---
+
 # Yaml config file
 
 Create a yaml file to configure the tool. This will be passed to the tool input when starting
