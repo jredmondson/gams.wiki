@@ -24,13 +24,14 @@ data_source:
   stk_file: '/path/to/mystk.stk'
   schemas: '/path/to/schemas/folder'
 ```
-##### Data source is actual Knowledge Base
+##### Data source is Network Transport
+
 Transport needs to be specified for real knowledge base with the following subkeys in `transport` key
 `transport:`
   `transport_type:` specifies transport type and can be `ZMQ` or `UDP` or `MULTICAST` or `BROADCAST`.
 Currently only `ZMQ` and UDP were tested.
 
-  `hosts:` specifies KB hosts with ports, `queue_length:` transport queue lenght, `read_threads:` reading threads, `read_thread_hertz:` thread reading frequency, `kb_name:` name for knowledge base.
+  `hosts:` specifies KB hosts with ports, `queue_length:` transport queue length, `read_threads:` reading threads, `read_thread_hertz:` thread reading frequency, `kb_name:` name for knowledge base.
 e.g.
 ```
 data_source:
@@ -143,6 +144,7 @@ knowledge_record_subkeys:
 
 ```
 ### Running the Plotting Tool
+
 After configuring the `yaml` file, you can run the plotting tool by calling: `python $GAMS_ROOT/port/python/tools/plotting_sample.py <path_to_config.yaml>` 
 
 
