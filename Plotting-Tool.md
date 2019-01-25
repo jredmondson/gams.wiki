@@ -63,14 +63,16 @@ data_source:
 
 ## Specifying Variables to Plot
 
-There are 3 types of keys to be specified
+The plotter supports most common MADARA types in one, two, and three dimensional plots. However, it also supports complex type aggregatation from multiple variables. 
 
-1. If you want `Reference Frames` to be plotted, you need to specify them under `frame_types` key.
-Specify name of the key, e.g. `p1_base_link:` and under it `reference_frame:` as an array, e.g. `['p1_odom', 'p1_base_link']`
+There are 3 useful types of knowledge variables and key aggregations you can specify.
 
-2. If you want to 'Any' types to be plotted, use `any_types` key. They are usually used for `capnp` types and are  in maps.
+1. The most powerful is the aggregation of variables into a new reference frame. If you want a composite graph to be plotted, you can specify it under the `frame_types` key.
+Specify name of the key, e.g. `p1_base_link:` and under it `reference_frame:` as an array, e.g. `['p1_odom', 'p1_base_link']`. See the example below for how this can be used.
 
-3. Other types can be specified directly without putting under mentioned above keys.
+2. If you want an 'Any' type to be plotted, use the `any_types` key. Any types are typically capnp types. The plotter is powerful enough to look into a capnp type to retrieve subkeys of custom types.
+
+3. Native MADARA types on an x or y axis. These can be specified in a direct manner with an entry for the name of the graph and then how the types map to 
 
 ---
 
