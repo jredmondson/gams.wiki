@@ -23,17 +23,20 @@ Table of Contents
 
 # Yaml config file
 
-Create a yaml file to configure the tool. This will be passed to the tool input when starting
+The plotting tool is configured from a [yaml](https://yaml.org/) file. Yaml is an open specification that is meant to be human-readable and extensible.
 
 ## Specifying data source
 
-Key for data source is `data_source`. There are two types of data sources that can be used in yaml file:
-`stk` files and live plot from a Knowledge Base.
+The plotter works off a data source, which can be an offline or online knowledge base. An offline knowledge base is a serialized temporal knowledge (STK) file that has been saved by tools like karl or by simply saving checkpoints to a file. An online knowledge base is a MADARA knowledge base that is currently being modified by logics or external data sources.
+
+Each option for plotting requires the specification of a `schemas` directory if custom data types are used.
 
 ## Plotting Offline from an `stk` file
 
-Key to specify the file is `stk_file`. Simply path to the stk file needs to be specified
-e.g.
+To plot from a saved knowledge base, the yaml file needs to be configured with the location of the stk file with `stk_file`.
+
+The following example shows a yaml seciton for an offline STK file.
+
 ```
 data_source:
   stk_file: '/path/to/mystk.stk'
@@ -41,13 +44,10 @@ data_source:
 ```
 ## Plotting Live From a Network Transport
 
-Transport needs to be specified for real knowledge base with the following subkeys in `transport` key
-`transport:`
-  `transport_type:` specifies transport type and can be `ZMQ` or `UDP` or `MULTICAST` or `BROADCAST`.
-Currently only `ZMQ` and UDP were tested.
+To plot an active knowledge base, the yaml file needs to be configured with a `transport` entry that includes keys like `transport_type`. `transport_type:` specifies MADARA transport type and can be `ZMQ`, `UDP`, `MULTICAST` or `BROADCAST`. `hosts:` specifies KB hosts with ports, `queue_length:` indicates the transport queue length in bytes, `read_threads:` is the number of read threads to launch for the transport, `read_thread_hertz:` is the maximum read thread poll frequency, and `kb_name:` is the kb host name for knowledge base (this is the unique identifier for the kb, which shouldn't conflict with anything else).
 
-  `hosts:` specifies KB hosts with ports, `queue_length:` transport queue length, `read_threads:` reading threads, `read_thread_hertz:` thread reading frequency, `kb_name:` name for knowledge base.
-e.g.
+The following shows an example configuration in YAML.
+
 ```
 data_source:
   transport:
@@ -60,7 +60,6 @@ data_source:
   schemas: '/path/to/schemas/folder'
 ```
 
-in both cases if there is `capnp` data which needs to be plotted its `schemas` folder needs to be specified.
 
 ## Specifying Variables to Plot
 
