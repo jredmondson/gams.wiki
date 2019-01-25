@@ -15,7 +15,7 @@ Table of Contents
       * [Plotting Offline from an stk file](#plotting-offline-from-an-stk-file)
       * [Plotting Live From a Network Transport](#plotting-live-from-a-network-transport)
       * [Specifying Variables to Plot](#specifying-variables-to-plot)
-   * [Additional Notes on Plots](#additional-notes-on-plots)
+   * [Shaping Plots into Useful Graphs](#shaping-plots-into-useful-graphs)
    * [Example Config File](#example-config-file)
    * [Running the Plotting Tool](#running-the-plotting-tool)
 
@@ -76,7 +76,7 @@ Specify name of the key, e.g. `p1_base_link:` and under it `reference_frame:` as
 
 ---
 
-# Additional Notes on Plots
+# Shaping Plots into Useful Graphs
 
 1. `plot_<number>` to specify certain subplots for the given key. For each axes you need to specify also the index and the name, e.g. `0: 'x'` and `1: 'y'` or `0: 'x'` `-1: 'time'` (-1 index means plotting the key against time), here first plots x against y.
 
