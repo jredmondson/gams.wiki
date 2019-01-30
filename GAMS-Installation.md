@@ -20,6 +20,7 @@ Table of Contents
       * [Windows Build](#windows-build)
       * [Set Environment Variables](#set-environment-variables)
    * [Android Build](#android-build)
+   * [Unreal](#unreal)
 
 ***
 
@@ -271,5 +272,12 @@ By default the build cross-compiles GAMS & MADARA libraries for `armeabi-v7a` ar
 ##### Android Tests
 Using `android-tests` option with `base_build` will generate and run an Android app on a real android device or an emulator. Connect the device via USB or start an emulator before executing this command. The command will execute instrumentation tests on device/emulator, show the results on command line and remove the instrumentation apps from device/emulator after tests are executed. This command expects `adb` is pre-installed in the system.
 
+# Unreal
 
-  
+## Install Simbotic
+- Follow the install guide for Unreal and setup guide for Simbotic from https://github.com/VertexStudio/Simbotic
+- Install simbotic-gams from https://github.com/VertexStudio/simbotic-gams
+
+## Run Simbotic Demo
+- Launch Simbotic by calling `./run.sh` (as described in https://github.com/VertexStudio/Simbotic)
+- Run `./waypoints.sh` inside the Docker container from simbotic-gams
