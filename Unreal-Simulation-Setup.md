@@ -82,7 +82,7 @@ Launch Simbotic and press play inside the Unreal Editor.
 ```
 $GAMS_ROOT/scripts/simulation/waypoints/waypoints.pl
 ```
-# Configuring Additional Demos
+# Configuring The Waypoints Demo
 
 If you are using Option 1 (AirSim directly) you may wish to try other demos out. These are all experimental at the moment and are currently pending bug fixes and on-going development. However, you may:
 
