@@ -106,3 +106,12 @@ If you are using Option 1 (AirSim directly) you may wish to try other demos out.
 }
 ```
 
+Adding more statements of agents with the vehicle name following the pattern of agent.XX (agent.1,... agent.2 etc) will tell AirSim to load in more agents with that vehicle name. These vehicle names are important as that is what the AirLib compiled GAMS controller will use to associate what commands to the respective robot over AirLib's RPC API.
+
+2. Modify the MADARA files (*.mf) inside of $GAMS_ROOT/scripts/simulation/
+
+After adding more agents to the above .json, we must now configure the simulation files to reflect that there are more agents. In this example, we will add more agents to the waypoints.pl scripts.
+
+2.1 Adding more agents to waypoints.pl
+
+
