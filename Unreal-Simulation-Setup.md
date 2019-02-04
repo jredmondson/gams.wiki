@@ -12,7 +12,7 @@ cd UnrealEngine
 make
 ```
 
-## Using Simbotic instead of AirSim (These are alternative/pending instructions, see "Current Instructions" below)
+## (Option 1, in development) Using Simbotic instead of AirSim 
 
 ```
 git clone --recursive git@github.com:VertexStudio/Simbotic.git
@@ -40,22 +40,10 @@ Run sim:
 ```
 **Important:** After launching Simbotic by calling run.sh you have to press play inside the running Unreal editor.
 
-# MADARA and GAMS
-```
-git clone -b gpc-unreal git@github.com:jredmondson/gams.git
-export UNREAL_ROOT=/path/to/unreal
-export SIMBOTIC_ROOT=/path/to/Simbotic
-export SIMBOTIC_UE4=/path/to/unreal
-```
-## Build 
-```
-./scripts/linux/base_build.sh madara gams airlib clang
-```
-**Important:** Add the environment variables which are printed by the base_build script to your .bashrc or activation script.
 
-## Current Instructions (Using AirSim directly)
+## (Option 2) Using AirSim directly (instructions found here from https://microsoft.github.io/AirSim/docs/build_linux/)
 
-**Important:** If you are using the most recent gpc-unreal branch (as per the clone above), your "using_airlib.mpb" file will be pointing to $(AIRSIM_ROOT) rather than $(SIMBOTIC_ROOT). If you wish to use Simbotic (in development) please see the above instructions. (AirSim is default in gpc-unreal as of Monday, Feb 4th, 2019), follow these instructions (from https://microsoft.github.io/AirSim/docs/build_linux/)
+**Important:** If you are using the most recent gpc-unreal branch (as per the clone above), your "using_airlib.mpb" file will be pointing to $(AIRSIM_ROOT) rather than $(SIMBOTIC_ROOT). If you wish to use Simbotic (in development) please see the above instructions. (AirSim is default in gpc-unreal as of Monday, Feb 4th, 2019, but we are pending a change over to use Simbotic when it is more feature complete)
 
 Clone AirSim and build it:  bash
 
@@ -69,7 +57,25 @@ Clone AirSim and build it:  bash
 
 Set your $(AIRSIM_ROOT) to be wherever you installed AirSim.
 
+Once AirSim is set up by following above steps, you can,
 
+1. Go to UnrealEngine folder and start Unreal by running UnrealEngine/Engine/Binaries/Linux/UE4Editor.
+When Unreal Engine prompts for opening or creating project, select Browse and choose 2. AirSim/Unreal/Environments/Blocks (or your custom Unreal project).
+3. If you get prompts to convert project, look for More Options or Convert-In-Place option. If you get prompted to build, chose Yes. If you get prompted to disable AirSim plugin, choose No.
+4. After Unreal Editor loads, press Play button. Tip: go to 'Edit->Editor Preferences', in the 'Search' box type 'CPU' and ensure that the 'Use Less CPU when in Background' is unchecked.
+
+# MADARA and GAMS
+```
+git clone -b gpc-unreal git@github.com:jredmondson/gams.git
+export UNREAL_ROOT=/path/to/unreal
+export SIMBOTIC_ROOT=/path/to/Simbotic
+export SIMBOTIC_UE4=/path/to/unreal
+```
+## Build 
+```
+./scripts/linux/base_build.sh madara gams airlib clang
+```
+**Important:** Add the environment variables which are printed by the base_build script to your .bashrc or activation script.
 
 # Waypoint Demo
 Launch Simbotic and press play inside the Unreal Editor.
