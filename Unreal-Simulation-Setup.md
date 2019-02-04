@@ -86,7 +86,7 @@ $GAMS_ROOT/scripts/simulation/waypoints/waypoints.pl
 
 If you are using Option 1 (AirSim directly) you may wish to try other demos out. These are all experimental at the moment and are currently pending bug fixes and on-going development. However, you may:
 
-###1. Modify your ~/Documents/AirSim/settings.json file to add more or remove agents. The file looks like this:
+### 1. Modify your ~/Documents/AirSim/settings.json file to add more or remove agents. The file looks like this:
 
 ```
 {
@@ -112,9 +112,7 @@ Adding more statements of agents with the vehicle name following the pattern of 
 
 After adding more agents to the above .json, we must now configure the simulation files to reflect that there are more agents. In this example, we will add more agents to the waypoints.pl scripts.
 
-### 2.1 Adding more agents to waypoints.pl
-
-Update this line:
+Update this line inside of $GAMS_ROOT/scripts/simulation/waypoints/waypoints.pl
 
 ```
 $num = 20;
