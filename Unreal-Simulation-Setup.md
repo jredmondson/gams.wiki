@@ -86,7 +86,7 @@ $GAMS_ROOT/scripts/simulation/waypoints/waypoints.pl
 
 If you are using Option 1 (AirSim directly) you may wish to try other demos out. These are all experimental at the moment and are currently pending bug fixes and on-going development. However, you may:
 
-1. Modify your ~/Documents/AirSim/settings.json file to add more or remove agents. The file looks like this:
+###1. Modify your ~/Documents/AirSim/settings.json file to add more or remove agents. The file looks like this:
 
 ```
 {
@@ -108,10 +108,41 @@ If you are using Option 1 (AirSim directly) you may wish to try other demos out.
 
 Adding more statements of agents with the vehicle name following the pattern of agent.XX (agent.1,... agent.2 etc) will tell AirSim to load in more agents with that vehicle name. These vehicle names are important as that is what the AirLib compiled GAMS controller will use to associate what commands to the respective robot over AirLib's RPC API.
 
-2. Modify the MADARA files (*.mf) inside of $GAMS_ROOT/scripts/simulation/
+###2. Modify the MADARA files (*.mf) inside of $GAMS_ROOT/scripts/simulation/
 
 After adding more agents to the above .json, we must now configure the simulation files to reflect that there are more agents. In this example, we will add more agents to the waypoints.pl scripts.
 
-2.1 Adding more agents to waypoints.pl
+###2.1 Adding more agents to waypoints.pl
 
+Update this line:
 
+```
+$num = 20;
+```
+
+To the number of agents matching the number of agents that you have added in your settings.json
+
+For every agent you have, create a "madara_init_X.mf" file where X is the ID of the agent (if you have 20 agents, you'll use the numbers 0-19 to name your files).
+
+Here is an example file contents, which you can see by going to your $GAMS_ROOT/scripts/simulation/waypoints directory:
+
+```
+.vrep_port=19906;
+
+.initial_lat=40.443222;
+.initial_lon=-79.940334;
+.initial_alt=4;
+
+agent.0.algorithm="waypoints";
+
+agent.0.algorithm.args.locations.size=4;
+agent.0.algorithm.args.locations.0=[40.443237,-79.940570,2];
+agent.0.algorithm.args.locations.1=[40.443387,-79.940270,2];
+agent.0.algorithm.args.locations.2=[40.443187,-79.940098,2];
+agent.0.algorithm.args.locations.3=[40.443077,-79.940398,2];
+agent.0.algorithm.args.repeat=3;
+```
+
+By adding locations to your agent.0.algorithm.args.locations.X you may add more spots the bot is to move to during simulation. In addition, repeat is how many times the demo will repeat. Size=4 is the total number of waypoints. If you add more waypoints you will have to increase size as it will only go to that number of waypoints as a maximum.
+
+To run this, simply do the same as above. That is, run Unreal and load in the AirSim Blocks.uproject and then press play, and then call $GAMS_ROOT/scripts/simulation/waypoints/waypoints.pl
