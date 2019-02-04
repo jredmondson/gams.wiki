@@ -7,7 +7,9 @@
 
 While inside your cloned GAMS repo, simply call:
 
+```
 ./scripts/linux/base_build.sh prereqs unreal
+```
 
 Which will pull UnrealEngine to $GAMS_ROOT/UnrealEngine and AirSim to $GAMS_ROOT/AirSim if they are not already there.
 
