@@ -77,7 +77,7 @@ export SIMBOTIC_UE4=/path/to/unreal
 ```
 **Important:** Add the environment variables which are printed by the base_build script to your .bashrc or activation script.
 
-# Waypoint Demo
+# Run a Waypoint Demo
 Launch Simbotic and press play inside the Unreal Editor.
 ```
 $GAMS_ROOT/scripts/simulation/waypoints/waypoints.pl
