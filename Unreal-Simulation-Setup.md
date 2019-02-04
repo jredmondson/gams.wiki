@@ -94,7 +94,7 @@ Launch Simbotic and press play inside the Unreal Editor.
 ```
 $GAMS_ROOT/scripts/simulation/waypoints/waypoints.pl
 ```
-# Configuring The Waypoints Demo
+# Configuring The Waypoints Demo Manually (not recommended)
 
 If you are using Option 1 (AirSim directly) you may wish to try other demos out. These are all experimental at the moment and are currently pending bug fixes and on-going development. However, you may:
 
@@ -156,3 +156,6 @@ agent.0.algorithm.args.repeat=3;
 By adding locations to your agent.0.algorithm.args.locations.X you may add more spots the bot is to move to during simulation. In addition, repeat is how many times the demo will repeat. Size=4 is the total number of waypoints. If you add more waypoints you will have to increase size as it will only go to that number of waypoints as a maximum.
 
 To run this, simply do the same as above. That is, run Unreal and load in the AirSim Blocks.uproject and then press play, and then call $GAMS_ROOT/scripts/simulation/waypoints/waypoints.pl
+
+3. Configuring demos with gpc.pl
+
