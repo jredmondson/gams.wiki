@@ -12,7 +12,8 @@ cd UnrealEngine
 make
 ```
 
-## Simbotic
+## Using Simbotic instead of AirSim (These are alternative/pending instructions, see "Current Instructions" below)
+
 ```
 git clone --recursive git@github.com:VertexStudio/Simbotic.git
 ```
@@ -51,6 +52,23 @@ export SIMBOTIC_UE4=/path/to/unreal
 ./scripts/linux/base_build.sh madara gams airlib clang
 ```
 **Important:** Add the environment variables which are printed by the base_build script to your .bashrc or activation script.
+
+## Current Instructions (Using AirSim directly)
+
+**Important:** If you are using the most recent gpc-unreal branch (as per the clone above), your "using_airlib.mpb" file will be pointing to $(AIRSIM_ROOT) rather than $(SIMBOTIC_ROOT). If you wish to use Simbotic (in development) please see the above instructions. (AirSim is default in gpc-unreal as of Monday, Feb 4th, 2019), follow these instructions (from https://microsoft.github.io/AirSim/docs/build_linux/)
+
+Clone AirSim and build it:  bash
+
+```
+   # go to the folder where you clone GitHub projects
+   git clone https://github.com/Microsoft/AirSim.git
+   cd AirSim
+   ./setup.sh
+   ./build.sh
+```
+
+Set your $(AIRSIM_ROOT) to be wherever you installed AirSim.
+
 
 
 # Waypoint Demo
