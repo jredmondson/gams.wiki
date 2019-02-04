@@ -54,6 +54,7 @@ export SIMBOTIC_UE4=/path/to/unreal
 
 
 # Waypoint Demo
+Launch Simbotic and press play inside the Unreal Editor.
 ```
 $GAMS_ROOT/scripts/simulation/waypoints/waypoints.pl
 ```
