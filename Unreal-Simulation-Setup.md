@@ -12,7 +12,7 @@ cd UnrealEngine
 make
 ```
 
-## (Option 1, in development) Using Simbotic instead of AirSim 
+## (Option 1) Using Simbotic instead of AirSim 
 
 ```
 git clone --recursive git@github.com:VertexStudio/Simbotic.git
