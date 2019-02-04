@@ -82,3 +82,27 @@ Launch Simbotic and press play inside the Unreal Editor.
 ```
 $GAMS_ROOT/scripts/simulation/waypoints/waypoints.pl
 ```
+# Configuring Additional Demos
+
+If you are using Option 1 (AirSim directly) you may wish to try other demos out. These are all experimental at the moment and are currently pending bug fixes and on-going development. However, you may:
+
+1. Modify your ~/Documents/AirSim/settings.json file to add more or remove agents. The file looks like this:
+
+```
+{
+  "SettingsVersion": 1.2,
+  "SimMode": "Multirotor",
+  "Vehicles": 
+  { 
+  "agent.0": 
+        {
+          "VehicleType": "SimpleFlight",
+          "X": 0,
+          "Y": 0,
+          "Z": -2,
+          "Yaw": -180
+        }
+   }
+}
+```
+
