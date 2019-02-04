@@ -157,5 +157,5 @@ By adding locations to your agent.0.algorithm.args.locations.X you may add more 
 
 To run this, simply do the same as above. That is, run Unreal and load in the AirSim Blocks.uproject and then press play, and then call $GAMS_ROOT/scripts/simulation/waypoints/waypoints.pl
 
-3. Configuring demos with gpc.pl
+# Configuring demos with gpc.pl (GAMS Project Creator)
 
