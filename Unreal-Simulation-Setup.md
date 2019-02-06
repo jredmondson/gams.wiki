@@ -172,9 +172,11 @@ cd ~/unreal_demo
 ```
 #### If your unreal + airsim plugin is loaded in and started, and play is pressed, then:
 
+```
 ./action.sh run
+```
 
-You should then see the quadrotor move around
+You should then see the quadrotor move around to waypoints repeatedly. Those waypoints can be changed by editing your ~/some_path/sim/agent_0.mf file. Once in that file it should be quite clear what to change.
 
 #### Increasing the number of agents in simulation via the gpc.pl script:
 
