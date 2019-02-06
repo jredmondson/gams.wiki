@@ -157,5 +157,28 @@ By adding locations to your agent.0.algorithm.args.locations.X you may add more 
 
 To run this, simply do the same as above. That is, run Unreal and load in the AirSim Blocks.uproject and then press play, and then call $GAMS_ROOT/scripts/simulation/waypoints/waypoints.pl
 
-# Configuring demos with gpc.pl (GAMS Project Creator)
+# Configuring demos with gpc.pl (GAMS Project Creator) (Recommended)
+
+#### To create a project, head over to your $GAMS_ROOT and then:
+
+```
+./scripts/projects/gpc.pl --path ~/unreal_demo --platform unreal-quad --algorithm waypoints --agents 1
+```
+
+#### If that command completes successfully, 
+
+```
+cd ~/unreal_demo
+```
+#### If your unreal + airsim plugin is loaded in and started, and play is pressed, then:
+
+./action.sh run
+
+You should then see the quadrotor move around
+
+#### Increasing the number of agents in simulation via the gpc.pl script:
+
+
+
+
 
