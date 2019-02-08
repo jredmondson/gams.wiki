@@ -89,6 +89,16 @@ Specify name of the key, e.g. `p1_base_link:` and under it `reference_frame:` as
 5. You can also leave the content empty and it will be plotted.
 If you don't mentioned the plot axes, all the keys are being plotted against time.
 
+6. You can have several values to be plotted in one graph by specifying the range of indexes for similar KRs, and all the indexes in the range will be plotted. E.g.
+```
+  agent.0-2.location:
+    plot_1: 
+        0: 'x'
+        1: 'y'
+    points_per_plot: 100
+```
+this will plot 0 and 1 indexed values of array for agent.0.location, agent.1.location and agent.2.location
+
 ---
 
 # *Example Config File*
