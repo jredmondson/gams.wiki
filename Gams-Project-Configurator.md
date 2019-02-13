@@ -12,6 +12,9 @@ Table of Contents
    * [The Action Script](#the-action-script)
    * [Generating Sims](#generating-sims)
    * [Generating New Algorithms](#generating-new-algorithms)
+   * [Optimizations](#optimizations)
+      * [Optimizations for Threading](#optimizations-for-threading)
+      * [Optimizations for IO](#optimizations-for-io)
 
 ***
 
