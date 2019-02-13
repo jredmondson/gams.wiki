@@ -15,6 +15,7 @@ Table of Contents
    * [Optimizations](#optimizations)
       * [Optimizations for Threading](#optimizations-for-threading)
       * [Optimizations for IO](#optimizations-for-io)
+      * [Optimizations for Best Performance](#optimizations-for-best-performance)
 
 ***
 
@@ -125,3 +126,13 @@ Logging to files is only done if you configure logging for this. Logging to file
 Checkpointing can be enabled with many options from the custom controller interface. There are options to save on loop and send, and the ControllerSettings class includes distinctions for whether you want to save diffs or full context saves with each context being a separate file or all contained in one file. Checkpointing does affect performance, much less than logging, but disabling checkpointing (the default setting in your custom controller) is the optimal performance setting if you want to scale to hundreds of agents in a simulation.
 
 Most MADARA options for networking are very fast, but there are also lots of qos settings that when enforced, slow down the control loops, especially on send. The absolute, fastest way to network between agents is to disable networking transports with the `-nt` option to the custom controller and then merge controllers of agents into one custom controller by using the `-mc` option with the number of agents you want the single process to control. This will cause a shared memory transport to be created that allows for applying on send and on receive filters, but most other QoS is ignored. The shared memory transport not only creates no threads, but it also does almost no copying between the knowledge bases. This reduces the performance penalty of using MADARA transports significantly.
+
+# Optimizations for Best Performance
+
+If possible, the best performance can be obtained by:
+
+1. No transport. `-nt` option
+1. Merged controllers. `mc num` option
+1. No logging to console or file
+1. No checkpointing of state
+1. As minimal threads as possible
