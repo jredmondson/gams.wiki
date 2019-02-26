@@ -12,7 +12,6 @@ Table of Contents
    * [Introduction](#introduction)
    * [Contents](#contents)
    * [Linux](#linux)
-      * [General Linux Build Notes](#general-linux-build-notes)
       * [Notes on ROS Support](#notes-on-ros-support)
    * [Mac OS X](#mac-os-x)
    * [Windows](#windows)
@@ -31,51 +30,41 @@ To build for Linux, simply download the latest base_build.sh script for Linux bu
 ```bash
 sudo apt-get update
 sudo apt-get install git-core
-export GAMS_ROOT=$HOME/gams
-export CORES=4
-git clone -b master --single-branch --depth 1 https://github.com/jredmondson/gams $GAMS_ROOT
+git clone -b master --single-branch --depth 1 https://github.com/jredmondson/gams
+gams/scripts/linux/base_build.sh prereqs madara gams
+(exit your terminal to reload your environment)
 ```
 
 After you've downloaded GAMS via the above, you have a lot of choices. You can run any of the following scripts at any time. If you have already built GAMS once, calling these again will upgrade from repository to latest version. Note that when upgrading, you can choose which upgrades you want to do. For instance, if you want to only upgrade GAMS, you can call `base_build.sh` with no options. However, tests will be required to build GAMS and MADARA tests.
 
 Build C++ with Tests
 ```bash
-$GAMS_ROOT/scripts/linux/base_build.sh prereqs madara gams vrep tests
+gams/scripts/linux/base_build.sh gams madara prereqs madara gams tests
 ```
 
 Build C++ with Tests and Java support
 ```bash
-$GAMS_ROOT/scripts/linux/base_build.sh prereqs madara gams vrep tests java
+gams/scripts/linux/base_build.sh prereqs madara gams tests java
 ```
 
 Build C++ with Tests and Android support
 ```bash
-$GAMS_ROOT/scripts/linux/base_build.sh prereqs madara gams vrep tests android
+gams/scripts/linux/base_build.sh prereqs madara gams tests android
 ```
 
 Build C++ with ROS support
 ```bash
-$GAMS_ROOT/scripts/linux/base_build.sh prereqs madara gams ros
+gams/scripts/linux/base_build.sh prereqs madara gams ros
 ```
 
-## General Linux Build Notes 
-
-By default, the `base_build.sh` script will download GAMS, MADARA, and VREP to the directory you are calling `base_build.sh` from. If you want it to rebuild pre-existing installations, then you need to set GAMS_ROOT, MADARA_ROOT, and VREP_ROOT to other locations on your harddrive.  Don't forget to include the `prereqs` option on first installation or usage of new features to install feature prerequisites with apt-get install.
-
-To update an existing installation, you can call the above scripts again with the arguments detailing what you would like to update (e.g. madara for updating MADARA), and the script will only update what you ask it to update.
-
-For instance, if you just want to update GAMS and rebuild it with ROS support, simply do the following:
-
+Build C++ with Unreal support
 ```bash
-$GAMS_ROOT/scripts/linux/base_build.sh gams ros
+gams/scripts/linux/base_build.sh prereqs madara gams
 ```
-
-This will not attempt to install prereqs or any of the other software (such as ACE or MADARA), but will do a git pull inside of the `$GAMS_ROOT` directory and then remake GAMS with ROS support.
 
 Help is built-in. To print options, pass in an argument that doesn't exist--such as "help"
 
-```bash
-$GAMS_ROOT/scripts/linux/base_build.sh help
+To update GAMS and MADARA, simply run the base_build.sh script with no arguments and it will also do a "noclean" to build with just `make depend` and not doing a `make clean` (which takes much longer). Updating in this manner should take less than a minute for most build profiles and machines.
 ```
 
 ## Notes on ROS Support
@@ -87,73 +76,20 @@ If you are intending to build GAMS to work with or along side a ROS based system
 
 # Mac OS X
 
-These instructions have been tested with Mac OS X Yosemite, but should work for versions since Mac OS X Lion.
 
-Several environment variables need to be set. `$HOME` is the users home directory. The `$PROJECT_HOME` environment variable is optional and will be used throughout these instructions as the common download directory for each of the repositories. `$MADARA_ROOT` and `$GAMS_ROOT` are the repositories. `$CORES` is optional and used to parallelize the build jobs. `$LD_LIBRARY_PATH` must include `$ACE_ROOT/lib`, `$MADARA_ROOT/lib`, and `$GAMS_ROOT/lib`. Editing `$PATH` allows running the compiled binaries without specifying the full path to the binary. Run these commands to add these line to your `.bashrc` file and have the environment variables set every time you login. 
-```
-echo "export PROJECT_HOME=\$HOME/projects" >> ~/.profile
-echo "export MADARA_ROOT=\$PROJECT_HOME/madara" >> ~/.profile
-echo "export GAMS_ROOT=\$PROJECT_HOME/gams" >> ~/.profile
-echo "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:\$ACE_ROOT/lib:\$MADARA_ROOT/lib:\$GAMS_ROOT/lib" >> ~/.profile
-echo "export PATH=\$ACE_ROOT/bin:\$MADARA_ROOT/bin:\$GAMS_ROOT/bin:\$PATH" >> ~/.profile
-echo "export CORES=4" >> ~/.profile
-```
-
-Download the PRO EDU version of V-REP from [Coppelia Robotics](http://www.coppeliarobotics.com/downloads.html). `VREP_ROOT` is required for compiling VREP simulation support. Adjust the path for your own VREP. Run the following command to add this line to your `.profile` file and have the change applied. 
-```
-echo "export VREP_ROOT=\$HOME/V-REP_PRO_EDU_V3_2_1_Mac" >> ~/.profile
-```
-
-The [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) or [OpenJDK](http://openjdk.java.net/install) is required, preferably 1.8. Follow the instructions from Oracle to install Java. 
-
-JAVA_HOME must be set to JDK install directory. Java and Android builds require `JAVA_HOME`, update for your setup. Add this to your `.profile` file with the following command. 
-```
-echo "export JAVA_HOME=`/usr/libexec/java_home`" >> ~/.profile
-```
-Log out and log back in or run `source ~/.profile` to have all environment variable changes applied.
-
-The ACE, MADARA, and GAMS code bases must be acquired. Each of the repositories are in either Subversion or Git. Subversion and Git are part of the XCode command line tools package and can be downloaded through XCode or through Terminal:
-```
-xcode-select --install
-```
-
-Download the repositories:
-```
-svn checkout svn://svn.dre.vanderbilt.edu/DOC/Middleware/sets-anon/ACE $PROJECT_HOME/ace
-git clone git://git.code.sf.net/p/madara/code $PROJECT_HOME/madara
-git clone https://github.com/jredmondson/gams $PROJECT_HOME/gams
-```
-
-After following these instructions, the following values should be in your `.profile` file, an example is shown below:
 ```bash
-############### ENVIRONMENT VARIABLES. FEEL FREE TO COPY THIS TO YOUR .BASHRC FILE ########################
-# We are installing ACE, MADARA, and GAMS to your $HOME directory in a subdir called projects
-# Feel free to change PROJECTS_ROOT to point wherever you want these installed
-export HOME=/Users/aldukeman   # update this with your actual HOME directory
-export PROJECTS_ROOT=$HOME/projects
-export ACE_ROOT=$PROJECTS_ROOT/ace/ACE_wrappers
-export MADARA_ROOT=$PROJECTS_ROOT/madara
-export GAMS_ROOT=$PROJECTS_ROOT/gams
-
-# JAVA_HOME will change depending on your system, make sure to set the correct value.
-# If you used the copy and paste instructions above, the Oracle VM and JDK should be installed to the following
-export JAVA_HOME=`/usr/libexec/java_home`
-
-export LD_LIBRARY_PATH=$ACE_ROOT/lib:$MADARA_ROOT/lib:$GAMS_ROOT/lib:$LD_LIBRARY_PATH
-export PATH=$ACE_ROOT/bin:$MADARA_ROOT/bin:$GAMS_ROOT/bin:$PATH
-################ END ENVIRONMENT VARIABLES. Log out and back in for this to take effect
-################################################################################################
+git clone -b master --single-branch --depth 1 https://github.com/jredmondson/gams
+gams/scripts/linux/base_build.sh prereqs madara gams
+(exit your terminal to reload your environment)
 ```
 
-The build scripts are located in `$GAMS_ROOT/scripts/mac`. Each of the files `build_*.sh` files calls `base_build.sh` with the arguments expected. `build_c++.sh` builds the C++ version of GAMS with V-REP support. `build_java.sh` builds the Java and C++ version of the GAMS. The C++ version is required due to extensive use of JNI in the Java JAR. `build_android.sh` builds the Java and C++ version of GAMS using a cross-compiler. Each of the `build_*.sh` scripts can take arguments to add to the ones required for C++ or Java. One of the arguments can be the version of Mac to compile for ("lion", "mountainlion", "mavericks", or "yosemite"). If the version is missing, then the script attempts to auto-detect it. The other arguments are identical to the ones available in `base_build.sh` and are explained in the next paragraph. 
-
-`base_build.sh` can be called directly to compile GAMS. The available options are <mac_version>, `tests`, `vrep`, `java`, and `android`. The `tests` option compiles the test executables. The `vrep` option adds support for VREP. The `java` option additionally compiles the JAR for using GAMS in Java. The `android` option uses a cross-compiler to compile GAMS for Android. <mac_version> is the version of Mac to compile for which to compile GAMS ("lion", "mountainlion", "mavericks", or "yosemite"). If it is not included, then the script attempts to auto-detect it. These scripts have only been tested with OS X Yosemite, but should work for versions as old as OS X Lion. 
+Add loading ~/.gams/env.sh to your .profile, .bashrc, or whatever environment loading profile your Mac OS is using. The installation process should walk you through the rest if your version of Mac is supported.
 
 ***
 
 # Windows
 
-To install on Windows, you should understand that the old build instructions at Sourceforge are slightly wrong. We are moving away from ACE (from the CORBA/ACE+TAO world) and are instead using STL and Boost where possible for threading, OS functionality, etc. The new requirements for installing base MADARA on Windows are the following:
+At this time, Windows is being temporarily deprecated until we update our Windows installation process. Please do not follow these instructions at this time. There are many changes we need to make, especially involving Cereal and Capnproto installation. There is no reason that Windows shouldn't be supported as far as portability is concerned--it's really just a question of time to figure out and test the process. If you get Windows working again and would like to help update this section, please me know (jedmondson@gmail.com).
 
 ***
 
@@ -274,10 +210,24 @@ Using `android-tests` option with `base_build` will generate and run an Android 
 
 # Unreal
 
-## Install Simbotic
-- Follow the install guide for Unreal and setup guide for Simbotic from https://github.com/VertexStudio/Simbotic
-- Install simbotic-gams from https://github.com/VertexStudio/simbotic-gams
+## Unreal on Linux
 
-## Run Simbotic Demo
-- Launch Simbotic by calling `./run.sh` (as described in https://github.com/VertexStudio/Simbotic)
-- Run `./waypoints.sh` inside the Docker container from simbotic-gams
+To install [UnrealGAMS](https://github.com/VertexStudio/UnrealGAMS) on Linux, you can simply install MADARA and GAMS normally (e.g.):
+
+```bash
+sudo apt-get update
+sudo apt-get install git-core
+git clone -b master --single-branch --depth 1 https://github.com/jredmondson/gams
+gams/scripts/linux/base_build.sh prereqs madara gams
+(exit your terminal to reload your environment)
+```
+
+After that, you simply need to download the [latest release of UnrealGAMS](https://github.com/VertexStudio/UnrealGAMS/releases).
+
+Alternatively, you can install the Unreal Dev Engine (assuming you have properly signed up with EpicGames for an Unreal License and added your SSH key to their website). Warning: The Unreal Dev Engine is around 8GBs and then there will be 2GB+ worth of content downloads and updates. This is a heavy duty install. Use the [latest release of UnrealGAMS](https://github.com/VertexStudio/UnrealGAMS/releases) to get everything you need in ~200MB.
+
+```
+$GAMS_ROOT/scripts/linux/base_build.sh prereqs unreal-dev
+```
+
+
