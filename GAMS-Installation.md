@@ -39,7 +39,7 @@ After you've downloaded GAMS via the above, you have a lot of choices. You can r
 
 Build C++ with Tests
 ```bash
-gams/scripts/linux/base_build.sh gams madara prereqs madara gams tests
+gams/scripts/linux/base_build.sh prereqs madara gams tests
 ```
 
 Build C++ with Tests and Java support
@@ -57,7 +57,7 @@ Build C++ with ROS support
 gams/scripts/linux/base_build.sh prereqs madara gams ros
 ```
 
-Build C++ with Unreal support
+Build C++ with Unreal support (default works just fine)
 ```bash
 gams/scripts/linux/base_build.sh prereqs madara gams
 ```
@@ -65,6 +65,11 @@ gams/scripts/linux/base_build.sh prereqs madara gams
 Help is built-in. To print options, pass in an argument that doesn't exist--such as "help"
 
 To update GAMS and MADARA, simply run the base_build.sh script with no arguments and it will also do a "noclean" to build with just `make depend` and not doing a `make clean` (which takes much longer). Updating in this manner should take less than a minute for most build profiles and machines.
+
+Update Linux or Mac installation:
+```
+$GAMS_ROOT/scripts/linux/base_build.sh
+```
 
 ## Notes on ROS Support
 If you are intending to build GAMS to work with or along side a ROS based system, please be aware that GAMS is at the moment targeted to support *ROS Kame Kinetic*. It may work with other versions but support and development is targeted towards ROS Kinetic platforms. The above base_build.sh script handles all dependencies that GAMS requires for ROS if this is the case. Because of such ROS versioning, it is recommended that you stick to Ubuntu 16.04, not 18.
@@ -82,6 +87,11 @@ gams/scripts/linux/base_build.sh prereqs madara gams
 ```
 
 Add loading ~/.gams/env.sh to your .profile, .bashrc, or whatever environment loading profile your Mac OS is using. The installation process should walk you through the rest if your version of Mac is supported.
+
+Update Linux or Mac installation:
+```
+$GAMS_ROOT/scripts/linux/base_build.sh
+```
 
 
 ***
