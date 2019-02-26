@@ -9,8 +9,8 @@ Tutorials: [[Youtube tutorials|https://www.youtube.com/watch?v=Cuaxt0Ow7DI&list=
 
 *More Detailed information*:   
 Installation: [[GAMS Installation|GAMS Installation]] | [Coding Style](https://github.com/jredmondson/madara/wiki/Style-and-Coding-Guide)  
-C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]] | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]] |   
-Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating-Algorithms-(Java)]] | [[Creating Platforms|Creating-Platforms-(Java)]] | [[Debugging|Debugging-(Java)]] |   
+C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]] | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]   
+Java Guides: [[GAMS Primer|GAMS-Primer-(Java)]] | [[Creating Algorithms|Creating-Algorithms-(Java)]] | [[Creating Platforms|Creating-Platforms-(Java)]] | [[Debugging|Debugging-(Java)]]   
 
 Library API Documentation: [[Main Site|http://gams.ai]] | [[C++|http://gams.readthedocs.io]] | [[Java|https://www.javadoc.io/doc/ai.gams/gams]]
 
