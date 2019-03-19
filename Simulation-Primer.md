@@ -6,6 +6,24 @@ So, you've installed GAMS and now you're ready to get started with some simulati
 
 ***
 
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [The Basics of Simulation](#the-basics-of-simulation)
+      * [Starting UnrealGAMS](#starting-unrealgams)
+      * [Starting GAMS Agent Controllers](#starting-gams-agent-controllers)
+   * [Example Simulations](#example-simulations)
+      * [Follow](#follow)
+      * [Formation Sync](#formation-sync)
+      * [Greet](#greet)
+      * [Joystick](#joystick)
+      * [Move](#move)
+      * [Spawn](#spawn)
+      * [Spell](#spell)
+
+***
+
 # The Basics of Simulation
 
 We'll only be covering the setup of Unreal, UnrealGAMS, and GAMS on Ubuntu Linux. Simulating with GAMS involves two basic steps:
