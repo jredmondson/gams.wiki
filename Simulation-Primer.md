@@ -174,7 +174,6 @@ cd $GAMS_ROOT/scripts/simulation/unreal/joystick
 ./run_joystick.sh init.mf 0 2 nt
 ```
 
-
 ***
 
 ## Move
@@ -202,6 +201,43 @@ cd <Your UnrealGAMS client directory>
 
 **Terminal 2 (Launch GAMS Controller)**
 ```bash
-cd $GAMS_ROOT/scripts/simulation/unreal/joystick
+cd $GAMS_ROOT/scripts/simulation/unreal/move
 ./run_line.sh quad 20 nt
+```
+
+***
+
+## Spell
+
+The Spell algorithm creates a synchronous model of computation between a swarm of agents to spell words that humans can read. This algorithm is interesting in that it can be paired with the MADARA plotting capabilities to show visualizations of agent activities. Spell creates a SMoC between 3 agents per letter, who form their own clique to spell arbitrarily long phrases at 3 agents per letter. Each letter is robust to communication outages across the swarm, making it a fun algorithm that can be deployed in sims or real-world robotics.
+
+**Youtube Videos**
+* [18 Quads Galois run_spell.sh](https://youtu.be/deglc8Kl_dc)
+* [24 Quads Alex Raul run_spell.sh](https://youtu.be/an27ESJ0Zco)
+* [9 Boats Real World CMU/SEI](https://www.youtube.com/watch?v=N6PfUubaVMY)
+
+**Arguments**
+```bash
+./run_spell.sh [text='hello'] [no-transport]
+./plot.sh [num letters=6]
+```
+
+text is the phrase you want to spell. letters is the number of letters you need to graph in the plotter (to use plot.sh, you need to compile MADARA with python support--e.g., `$GAMS_ROOT/scripts/linux/base_build.sh madara gams python`. If you specify an argument to the no-transport option, then it will only use a shared memory transport within the GAMS controller (technically within the `gams::controllers::Multicontroller` which can manage many agents in the same GAMS controller).
+
+**Terminal 1 (Launch Unreal)**
+```bash
+cd <Your UnrealGAMS client directory>
+./UnrealGAMS.sh
+```
+
+**Terminal 2 (Launch GAMS Controller)**
+```bash
+cd $GAMS_ROOT/scripts/simulation/unreal/spell
+./spell.sh gamsuser nt
+```
+
+**Terminal 3 (Launch MADARA plotter)**
+```bash
+cd $GAMS_ROOT/scripts/simulation/unreal/spell
+./plot.sh 8
 ```
