@@ -4,6 +4,7 @@
 
 ## Getting Started
 
+Overview: [[GAMS Primer|GAMS-Primer-(C)]] | [[Simulation Primer|Simulation-Primer]]
 Tutorials: [[Youtube tutorials|https://www.youtube.com/watch?v=Cuaxt0Ow7DI&list=PL2htjCHh_RcyqGXpHY6fSt3skqxJRiBH3]] | 
 [MADARA Getting Started Guide](https://github.com/jredmondson/madara/wiki/Getting-Started) | [[Powerpoint tutorials|Tutorial-Series-(C)]]
 
