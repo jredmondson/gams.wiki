@@ -173,3 +173,35 @@ cd <Your UnrealGAMS client directory>
 cd $GAMS_ROOT/scripts/simulation/unreal/joystick
 ./run_joystick.sh init.mf 0 2 nt
 ```
+
+
+***
+
+## Move
+
+The Move algorithm is a typical Waypoints algorithm. The scripts in the simulation directory do not really use collaborative AI but are instead greedy, self-interested agents (if they even have any concept of self) that move wherever they please.
+
+**Youtube Videos**
+* [10 Quads run_line.sh](https://youtu.be/75sxYl40z-U)
+
+**Arguments**
+```bash
+./run_20m_square.sh [type] [num agents] [no-transport]
+./run_return.sh [type] [num agents] [no-transport]
+./run_line.sh [type] [num agents] [no-transport]
+./run_stop.sh [type] [num agents] [no-transport]
+```
+
+type is the spawnable type of the agent. num agents is the number of agents to spawn. If you specify an argument to the no-transport option, then it will only use a shared memory transport within the GAMS controller (technically within the `gams::controllers::Multicontroller` which can manage many agents in the same GAMS controller).
+
+**Terminal 1 (Launch Unreal)**
+```bash
+cd <Your UnrealGAMS client directory>
+./UnrealGAMS.sh
+```
+
+**Terminal 2 (Launch GAMS Controller)**
+```bash
+cd $GAMS_ROOT/scripts/simulation/unreal/joystick
+./run_line.sh quad 20 nt
+```
