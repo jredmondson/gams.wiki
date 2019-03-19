@@ -10,8 +10,8 @@ So, you've installed GAMS and now you're ready to get started with some simulati
 
 We'll only be covering the setup of Unreal, UnrealGAMS, and GAMS on Ubuntu Linux. Simulating with GAMS involves two basic steps:
 
-1.) Start the UnrealGAMS instance (essentially, launch the Unreal Engine)
-2.) Launch at least one GAMS agent controller (e.g., `$GAMS_ROOT/bin/gams_controller`)
+1. Start the UnrealGAMS instance (essentially, launch the Unreal Engine)
+1. Launch at least one GAMS agent controller (e.g., `$GAMS_ROOT/bin/gams_controller`)
 
 ***
 
