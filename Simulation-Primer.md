@@ -54,6 +54,11 @@ In this section, we'll get you started with some example simulation scripts that
 
 ## Follow
 
+The Follow algorithm instructs an agent or swarm of agents to follow a target at a specific offset. You can find Youtube videos of the Follow Algorithm in action below:
+
+[30 Quads - run_follow_line.sh](https://youtu.be/PKk45gr0wlQ)
+[21 Quads - run_follow.sh]https://youtu.be/0kx0nRgrX68
+
 **Arguments**
 ```bash
 ./run_follow_agent.sh [leader=agent.0] [id start=1] [type=quad] [num agents=10] [no-transport]
