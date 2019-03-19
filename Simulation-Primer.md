@@ -79,7 +79,7 @@ cd <Your UnrealGAMS client directory>
 
 **Terminal 2 (Launch GAMS Controller)**
 ```bash
-cd $GAMS_ROOT/scripts/simulation/unreal/formation_sync
+cd $GAMS_ROOT/scripts/simulation/unreal/follow
 ./run_follow_line.sh quad 30 nt
 ```
 
@@ -113,4 +113,34 @@ cd <Your UnrealGAMS client directory>
 ```bash
 cd $GAMS_ROOT/scripts/simulation/unreal/formation_sync
 ./run_rectangle.sh quad 30 nt
+```
+
+***
+
+## Greet
+
+Greet is a reconnaissance algorithm that creates a scalable team of greeters that watch their own areas for one of a list of targets. If the targets come within their guard/greeting area, the greeters will move to a position above the target. The algorithm is primarily meant for quadcopters but could also be fun to play with for biological agents such as puppies, deer, etc. (the animals would move atop the trigger targets).
+
+**Youtube Videos**
+* [20 Quads run_greet.sh](https://youtu.be/Rci4aQW7vCQ)
+
+**Arguments**
+```bash
+./run_greet.sh [type=quad] [targets=1] [num agents=10] [no-transport]
+./run_greet_and_follow.sh [type=quad] [targets=1] [followers=2] [num agents=10] [no-transport]
+
+```
+
+type is the spawnable type of the agent. targets is the number of agents to spawn within the targets group that may prompt a greeting. num agents is the number of agents to spawn. If you specify an argument to the no-transport option, then it will only use a shared memory transport within the GAMS controller (technically within the `gams::controllers::Multicontroller` which can manage many agents in the same GAMS controller). followers is the maximum number of followers that will leave their greeting area and move with the target.
+
+**Terminal 1 (Launch Unreal)**
+```bash
+cd <Your UnrealGAMS client directory>
+./UnrealGAMS.sh
+```
+
+**Terminal 2 (Launch GAMS Controller)**
+```bash
+cd $GAMS_ROOT/scripts/simulation/unreal/greet
+./run_rectangle.sh quad 1 30 nt
 ```
