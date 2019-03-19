@@ -57,8 +57,8 @@ In this section, we'll get you started with some example simulation scripts that
 The Follow algorithm instructs an agent or swarm of agents to follow a target at a specific offset.
 
 **Youtube Videos**
-[30 Quads - run_follow_line.sh](https://youtu.be/PKk45gr0wlQ)   
-[21 Quads - run_follow.sh](https://youtu.be/0kx0nRgrX68)
+* [30 Quads - run_follow_line.sh](https://youtu.be/PKk45gr0wlQ)
+* [21 Quads - run_follow.sh](https://youtu.be/0kx0nRgrX68)
 
 **Arguments**
 ```bash
@@ -90,9 +90,9 @@ cd $GAMS_ROOT/scripts/simulation/unreal/formation_sync
 Formation Sync shows an example of team/group formation in swarms with collision avoidance and a synchronous model of computation executed within the collection of agents. 
 
 **Youtube Videos**
-[40 Quads run_rectangle.sh](https://youtu.be/EuEYhSsALhQ)   
-[45 Quads run_triangle.sh](https://youtu.be/_xhF00IE0ig)   
-[35 Quads run_wing.sh](https://youtu.be/O2dYU7w_F3Y)
+* [40 Quads run_rectangle.sh](https://youtu.be/EuEYhSsALhQ)
+* [45 Quads run_triangle.sh](https://youtu.be/_xhF00IE0ig)
+* [35 Quads run_wing.sh](https://youtu.be/O2dYU7w_F3Y)
 
 **Arguments**
 ```bash
