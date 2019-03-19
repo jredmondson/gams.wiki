@@ -207,6 +207,37 @@ cd $GAMS_ROOT/scripts/simulation/unreal/move
 
 ***
 
+## Spawn
+
+The spawn scripts will create an arbitrary number of agents within the Unreal environment. This is a useful starter script if you just want to spawn a certain number of agents and then run other scripts.
+
+**Youtube Videos**
+* [250 Quads spawn.sh](https://youtu.be/koFLcIO_uDM)
+* [750 Quads spawn.sh](https://youtu.be/su10BxdC9Cc)
+
+**Arguments**
+```bash
+./spawn.sh [type=quad] [num agents=1] [starting id=0] [no-transport]
+```
+
+type is the spawnable type of the agent. num agents is the number of agents to spawn. id is the starting agent id. If you specify an argument to the no-transport option, then it will only use a shared memory transport within the GAMS controller (technically within the `gams::controllers::Multicontroller` which can manage many agents in the same GAMS controller).
+
+**Terminal 1 (Launch Unreal)**
+```bash
+cd <Your UnrealGAMS client directory>
+./UnrealGAMS.sh
+```
+
+**Terminal 2 (Launch GAMS Controller)**
+```bash
+cd $GAMS_ROOT/scripts/simulation/unreal/spawn
+./run_line.sh quad 250 0 nt
+./run_line.sh quad 250 250 nt
+./run_line.sh quad 250 500 nt
+```
+
+***
+
 ## Spell
 
 The Spell algorithm creates a synchronous model of computation between a swarm of agents to spell words that humans can read. This algorithm is interesting in that it can be paired with the MADARA plotting capabilities to show visualizations of agent activities. Spell creates a SMoC between 3 agents per letter, who form their own clique to spell arbitrarily long phrases at 3 agents per letter. Each letter is robust to communication outages across the swarm, making it a fun algorithm that can be deployed in sims or real-world robotics.
