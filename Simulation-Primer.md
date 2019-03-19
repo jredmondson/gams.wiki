@@ -51,7 +51,7 @@ $GAMS_ROOT/scripts/linux/base_build.sh unreal-gams gams madara
 cd $UNREAL_GAMS_ROOT
 ./cook.sh
 cd out/LinuxNoEditor
-UnrealGAMS.sh
+./UnrealGAMS.sh
 ```
 
 Either of the above will acquire the UnrealGAMS simulation environment and start an instance of it
