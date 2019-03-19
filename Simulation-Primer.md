@@ -144,3 +144,32 @@ cd <Your UnrealGAMS client directory>
 cd $GAMS_ROOT/scripts/simulation/unreal/greet
 ./run_rectangle.sh quad 1 30 nt
 ```
+
+***
+
+## Joystick
+
+Joystick creates a GAMS-enabled agent that interacts with an XBox controller (primarily) or some other agent that registers with the Linux joystick interface (/event/js*). Using the axis or buttons will trigger the agent to move or interact in an intuitive way while also updating GAMS variables such as location and orientation for the agent, so other agents can interact with a human-controlled agent.
+
+**Youtube Videos**
+* [4 Quads run_joystick.sh](https://youtu.be/YkBUG9kc6N0)
+
+**Arguments**
+```bash
+./run_joystick.sh [scriptfile=init.mf] [agent id=0] [num agent controllers=1]
+
+```
+
+scriptfile is the name of the script to use one startup. It is recommended that you use the default `init.mf` in the script directory. agent id is the identifier of the first agent you spawn (i.e., 1 for `agent.1`). num agent controllers is the number of agents to spawn.
+
+**Terminal 1 (Launch Unreal)**
+```bash
+cd <Your UnrealGAMS client directory>
+./UnrealGAMS.sh
+```
+
+**Terminal 2 (Launch GAMS Controller)**
+```bash
+cd $GAMS_ROOT/scripts/simulation/unreal/joystick
+./run_joystick.sh init.mf 0 2 nt
+```
