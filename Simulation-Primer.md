@@ -77,6 +77,8 @@ cd $GAMS_ROOT/scripts/simulation/unreal/formation_sync
 ./run_follow_line.sh quad 30 nt
 ```
 
+***
+
 ## Formation Sync
 
 **Arguments**
