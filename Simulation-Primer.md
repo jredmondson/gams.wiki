@@ -90,8 +90,8 @@ cd $GAMS_ROOT/scripts/simulation/unreal/formation_sync
 Formation Sync shows an example of team/group formation in swarms with collision avoidance and a synchronous model of computation executed within the collection of agents. 
 
 **Youtube Videos**
-[40 Quads run_rectangle.sh](https://youtu.be/EuEYhSsALhQ)
-[45 Quads run_triangle.sh](https://youtu.be/_xhF00IE0ig)
+[40 Quads run_rectangle.sh](https://youtu.be/EuEYhSsALhQ)   
+[45 Quads run_triangle.sh](https://youtu.be/_xhF00IE0ig)   
 [35 Quads run_wing.sh](https://youtu.be/O2dYU7w_F3Y)
 
 **Arguments**
