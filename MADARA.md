@@ -49,4 +49,4 @@ local (e.g., `.id`).
 
 # See Also
 
-[MADARA Wiki on SourceForge](http://sourceforge.net/p/madara/wiki/Home/)
+[MADARA Wiki on Github](https://github.com/jredmondson/madara/wiki)
