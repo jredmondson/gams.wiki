@@ -1,3 +1,5 @@
+C++ Guides: [[GAMS Primer|GAMS-Primer]] | **Simulation Primer** | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]]  | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]  
+
 ***
 
 # Introduction
@@ -290,3 +292,7 @@ cd $GAMS_ROOT/scripts/simulation/unreal/spell
 cd $GAMS_ROOT/scripts/simulation/unreal/spell
 ./plot.sh 8
 ```
+
+***
+
+C++ Guides: [[GAMS Primer|GAMS-Primer]] | **Simulation Primer** | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]]  | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]  
