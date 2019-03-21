@@ -1,4 +1,4 @@
-C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]] | **Creating Threads** | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]   
+C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Simulation Primer|Simulation-Primer]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]] | **Creating Threads** | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]]   
 
 ***
 
@@ -76,4 +76,4 @@ You can speed up compilation by call make with -j <NUMCORES>, where NUMCORES is 
 Believe it or not, you have already just generated and compiled a custom thread with a custom controller!
 ***
 
-C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]] | **Creating Threads** | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]] 
+C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Simulation Primer|Simulation-Primer]] | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]] | **Creating Threads** | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]] 
