@@ -84,7 +84,7 @@ The algorithm you generated with `--new-algorithm` will be located in `src/algor
 
 # More Information
 
-* [[Generating, Scaling, and Visualizing Autonomy|https://docs.google.com/presentation/d/1-JWtQsvoWkHGfKs8IdwnyHedlzE_OVgz4kujmpMjRN0/edit?usp=sharing]]
+* [[Generating, Scaling, and Visualizing Autonomy|https://docs.google.com/presentation/d/1-JWtQsvoWkHGfKs8IdwnyHedlzE_OVgz4kujmpMjRN0/edit?usp=sharing]] (Presentation)
 * [[Creating Algorithms|Creating-Algorithms-(C)]]
 * [[Creating Platforms|Creating-Platforms-(C)]]
 * [[Creating Threads|Creating-Threads-(C)]]
