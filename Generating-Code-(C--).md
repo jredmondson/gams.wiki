@@ -53,7 +53,7 @@ The custom controller gives you access to any GAMS algorithm that exists and als
 
 ***
 
-# Generation Examples
+# Generating Code and Artifacts
 
 As mentioned in earlier sections, you can generate most of the extensible artifacts provided by the MADARA and GAMS APIs. Some examples of these useful C++ processes are below:
 
