@@ -26,6 +26,7 @@ What is generated in the directory? In addition to a MakefileProjectCreator proj
 
 ![gpc.pl generated controller](https://imgur.com/RSmslgM.png)
 
+After you've generated your directory, you can then change into that directory with `cd` and use `gpc.pl` without requiring the `-p` parameter to specify the project location. `gpc.pl` by default uses the current directory (where you're currently at in the filesystem).
 
 ***
 
