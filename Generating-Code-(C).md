@@ -82,4 +82,13 @@ The algorithm you generated with `--new-algorithm` will be located in `src/algor
 
 ***
 
+# More Information
+
+* [[Generating, Scaling, and Visualizing Autonomy|https://docs.google.com/presentation/d/1-JWtQsvoWkHGfKs8IdwnyHedlzE_OVgz4kujmpMjRN0/edit?usp=sharing]]
+* [[Creating Algorithms|Creating-Algorithms-(C)]]
+* [[Creating Platforms|Creating-Platforms-(C)]]
+* [[Creating Threads|Creating-Threads-(C)]]
+
+***
+
 C++ Guides: [[GAMS Primer|GAMS-Primer-(C)]] | [[Simulation Primer|Simulation-Primer]] | **Generating Code** | [[Creating Algorithms|Creating-Algorithms-(C)]] | [[Creating Platforms|Creating-Platforms-(C)]]  | [[Creating Threads|Creating-Threads-(C)]] | [[Creating Transports|Creating-Network-Transports-(C)]] | [[Debugging|Debugging-(C)]] 
