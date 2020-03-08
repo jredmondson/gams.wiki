@@ -17,7 +17,6 @@ Table of Contents
    * [Windows](#windows)
       * [Windows Prerequisites](#windows-prerequisites)
       * [Windows Build](#windows-build)
-      * [Set Environment Variables](#set-environment-variables)
    * [Android Build](#android-build)
    * [Unreal](#unreal)
 
@@ -108,92 +107,52 @@ At this time, Windows is being temporarily deprecated until we update our Window
 * Install Git ([TortoiseGit](http://download.tortoisegit.org/tgit/)), which requires [Git for Windows](https://git-scm.com/download/win). It is highly recommended that when prompted to install command line tools, do so. The Windows Builds instructions below expect you to have command line git available. If you don't, download the MADARA repo as you would do normally with how you are comfortable on Windows.
 * Download Boost ([Boost](https://www.boost.org/users/download/))
 * Install Oracle JDK (if you want Java) ([preferably 1.8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html))
-* Install Visual Studio (recommend 2017 but 2015 also works)
-* Install Copellia Robotics VREP (if you want its simulation environment) (http://www.coppeliarobotics.com/downloads.html)
+* Install Visual Studio (recommend 2017 but 2019 also works)
 
 ***
 
 ## Windows Build
 
+We first open a Visual Studio command prompt and set environment variables that will help us install quickly
+
 ```bash
-:: Open up the Visual Studio Command Line for building. For VS 2017, it can be invoked with the following:
+:: open a VS command prompt
 "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"
-
-:: Build the system module for Boost. The following will build debug and release versions of 32 bit and 64 bit Boost
-cd %BOOST_ROOT%
-.\bootstrap.bat
-.\b2 --with-system
-
-:: set environment variables for BOOST locally but these should really be set in your computer's user or system
-:: environment variables
-set BOOST_ROOT=c:\code\boost\boost_1_67_0
-set BOOST_STATIC_LIB_PREFIX=lib
-set PROJECTS_ROOT=C:\code
-set MADARA_ROOT=%PROJECTS_ROOT%\madara
-set GAMS_ROOT=%PROJECTS_ROOT%\gams
-set MPC_ROOT=%PROJECTS_ROOT%\MPC
-set EIGEN_ROOT=%PROJECTS_ROOT%\eigen
-set PATH=%PATH%:%BOOST_ROOT%/stage/lib:%MADARA_ROOT%/lib:%GAMS_ROOT%/lib
-
-:: if building for VS 2015, also set the following:
-set BOOST_TOOLSET=vc140
-
-:: Download MPC (the build system we're currently using for MADARA)
-git clone https://github.com/DOCGroup/MPC.git %MPC_ROOT%
-git clone https://github.com/eigenteam/eigen-git-mirror.git %EIGEN_ROOT%
-
-:: Do a git clone of MADARA into a directory you want MADARA installed into
-git clone -b master https://github.com/jredmondson/madara %MADARA_ROOT%
-git clone -b master https://github.com/jredmondson/gams %GAMS_ROOT%
-
-:: Generate MADARA build files with whatever features you want for the toolset you want to build with
-:: toolset recommendations: vs2017 or vc14 (VS 2015)
-:: See the default features file at %MADARA_ROOT%\default.features for all supported features
-cd %MADARA_ROOT%
-%MPC_ROOT%\mwc.pl -type vs2017 -features tests=1 MADARA.mwc
-MADARA.sln
-
-:: The above should open MADARA.sln. It is recommended that you build the main MADARA project in Debug and Release
-:: and that you build all tests for Release. All projects should likely be 64 bit on the target. Building for 32 bit
-:: will require setting %BOOST_ARCH% to x32 on the command line BEFORE you call mwc.pl above. Also, definitely
-:: enable Multi-processor Compilation. This will use all of your processor cores to compile.
-
-:: Generate GAMS build files with whatever features you want for the toolset you want to build with
-:: toolset recommendations: vs2017 or vc14 (VS 2015)
-:: See the default features file at %GAMS_ROOT%\default.features for all supported features
-cd %GAMS_ROOT%
-%MPC_ROOT%\mwc.pl -type vs2017 -features tests=1,vrep=0 gams.mwc
-gams.sln
-
-:: The above should open gams.sln. It is recommended that you build the main MADARA project in Debug and Release
-:: and that you build all tests for Release. All projects should likely be 64 bit on the target. Building for 32 bit
-:: will require setting %BOOST_ARCH% to x32 on the command line BEFORE you call mwc.pl above. Also, definitely
-:: enable Multi-processor Compilation. This will use all of your processor cores to compile.
+git clone -b windows_fixes https://github.com/jredmondson/gams.git
+gams/scripts/windows/base_build.bat setpath vs2017
+<close your terminal/command prompt>
 ```
 
-## Set Environment Variables
+Next, we reopen the VS command prompt and configure MADARA and GAMS installations
 
-You're going to want to set a few environment variables in order to refer to MADARA and GAMS in your installation. Most of them are required for your installation and programs to function correctly.
+```bash
+:: open a VS command prompt
+"C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"
+git clone -b windows_fixes https://github.com/jredmondson/gams.git
+%GAMS_ROOT%/scripts/windows/base_build.bat forceboost forceosc madara gams vs2017
+```
 
-On Windows, to change environment variables, you need to do the following. First, click your Start Menu, right click on "Computer", and then right click "Properties". This is shown in the image below.
+Now, we open the MADARA solution and build it.
 
-![Click Properties from your Computer](http://i.imgur.com/fXDJVpP.png)
+```bash
+:: open your MADARA visual studio solution
+cd %MADARA_ROOT%
+MADARA.sln
+```
 
-Click the "Environment Variables" button, and then set your environment variables in the User section. You can set them in the System section if you want other users to be able to develop GAMS applications. Here are the variables you need to setup.
+Set your target architecture to x64 and select the Release build. Right click on the MADARA project and set `C/C++->General->Multi-Processor Compilation` to `Yes (/MP)`. This will enable all of your cores to compile the main MADARA project to make things go faster. Build the MADARA solution. On Windows, you will likely see 2 errors and MFS and MABUNDLE but you should see a MADARA.dll created in 
 
-* MADARA_ROOT needs to be set to the directory MADARA is downloaded to (e.g., %PROJECTS_DIR%\madara)
-* GAMS_ROOT needs to be set to the directory GAMS is downloaded to (e.g., %PROJECTS_DIR%\gams)
-* PATH will need to have %ACE_ROOT%\lib;%ACE_ROOT%\bin;%MADARA_ROOT%\lib;%GAMS_ROOT%\lib added to it either in User or System
-* VREP_ROOT needs to be set to the directory where you can see the vrep executable
+Now, we open the GAMS solution and build it.
 
-And this is what the resulting Environment Variables dialog might look like:
+```bash
+:: open your GAMS visual studio solution
+cd %GAMS_ROOT%
+gams.sln
+```
 
-![Example Environment Variables setup](http://i.imgur.com/574VCbg.png)
+Set your target architecture to x64 and select the Release build. Right click on the GAMS project and set `C/C++->General->Multi-Processor Compilation` to `Yes (/MP)`. This will enable all of your cores to compile the main GAMS project to make things go faster. Build the GAMS solution.
 
-**IMPORTANT**: the MADARA_ROOT and GAMS_ROOT should point to locations that have "lib" directories inside of them. If you do not see a "lib" directory inside of %MADARA_ROOT% or %GAMS_ROOT%, adjust your environment variables to the locations that do have that directory inside of them.
-
-Do remember that if you are including VREP support, then VREP_ROOT will also need to be set appropriately.
-
+If all is installed correctly, you should see GAMS libraries in %GAMS_ROOT%/lib.
 
 # Android Build
 
