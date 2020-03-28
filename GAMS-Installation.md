@@ -17,6 +17,7 @@ Table of Contents
    * [Windows](#windows)
       * [Windows Prerequisites](#windows-prerequisites)
       * [Windows Build](#windows-build)
+      * [Notes on Windows Build](#notes-on-windows-build)
    * [Android Build](#android-build)
    * [Unreal](#unreal)
 
@@ -105,54 +106,41 @@ At this time, Windows is being temporarily deprecated until we update our Window
 
 * Install Perl ([ActiveState](https://www.perl.org/get.html#win32))
 * Install Git ([TortoiseGit](http://download.tortoisegit.org/tgit/)), which requires [Git for Windows](https://git-scm.com/download/win). It is highly recommended that when prompted to install command line tools, do so. The Windows Builds instructions below expect you to have command line git available. If you don't, download the MADARA repo as you would do normally with how you are comfortable on Windows.
-* Download Boost ([Boost](https://www.boost.org/users/download/))
-* Install Oracle JDK (if you want Java) ([preferably 1.8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html))
 * Install Visual Studio (recommend 2017 but 2019 also works)
+* (Optional but HIGHLY RECOMMENDED) Download [Pathed Tools](http://www.p-nand-q.com/download/gtools/gtools-current.exe) (allows us to automate adding MADARA and GAMS libraries to your PATH). If you don't do this, you will need to go to Start->Edit Environment Variables and add `%MADARA_ROOT%\install\lib`, `%MADARA_ROOT%\install\bin`, `%GAMS_ROOT%\install\lib`, `%GAMS_ROOT%\install\bin` if you would like to use GAMS and MADARA libraries in your own applications. Install the Pathed tools to `C:\tools\gtools` and set %PATHED_ROOT% to the install location of `C:\tools\gtools` to automate the process of updating your PATH.
 
 ***
 
 ## Windows Build
 
-We first open a Visual Studio command prompt and set environment variables that will help us install quickly
-
 ```bash
-:: open a VS command prompt
-"C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"
+# this will set a variable that will help automate updating Windows PATH for MADARA/GAMS
+set PATHED_ROOT=C:\tools\gtools
+cd <whatever directory you want GAMS/MADARA and all prerequisites installed to>
+
+# this is all that is needed to install GAMS/MADARA on your system
 git clone -b windows_fixes https://github.com/jredmondson/gams.git
-gams/scripts/windows/base_build.bat setpath vs2017
-<close your terminal/command prompt>
+gams\scripts\windows\base_build.bat prereqs madara gams setenv
 ```
 
-Next, we reopen the VS command prompt and configure MADARA and GAMS installations
+***
+
+## Notes on Windows Build
+
+That was too easy for a Windows build and install from source, right? Well, there's a lot going on under the hood. So, let's explain some of it to put any worries to bed.
+
+We have added Cmake support to help with crossplatform builds, especially streamlining Windows installations. Our installation process now installs MADARA and GAMS libraries with Debug and Release modes for libs, and with the `setenv` parameter, we add several environment variables you may need and update the `PATH` variable using PATHED, if you installed it in the optional prerequisites. If you didn't do the PATHED route, make sure you go to Start->Edit Environment Variables and add the following to your User `PATH` variable:
 
 ```bash
-:: open a VS command prompt
-"C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"
-git clone -b windows_fixes https://github.com/jredmondson/gams.git
-%GAMS_ROOT%/scripts/windows/base_build.bat forceboost forceosc madara gams vs2017
+%MADARA_ROOT%\install\lib
+%MADARA_ROOT%\install\bin
+%GAMS_ROOT%\install\lib
+%GAMS_ROOT%\install\bin
 ```
 
-Now, we open the MADARA solution and build it.
+Again, the above is ONLY NECESSARY if you did not download the PATHED tool in the prerequisites section and set the `PATHED_ROOT` variable to the directory where the pathed tool is. We recommend installing the tool to `C:\tools\gtools` rather than `Program Files` because of 1) spaces in the name (which confuses many installation tools) and 2) you don't have to run the exe as an Admin to successfully install the PATHED tool.
 
-```bash
-:: open your MADARA visual studio solution
-cd %MADARA_ROOT%
-MADARA.sln
-```
-
-Set your target architecture to x64 and select the Release build. Right click on the MADARA project and set `C/C++->General->Multi-Processor Compilation` to `Yes (/MP)`. This will enable all of your cores to compile the main MADARA project to make things go faster. Build the MADARA solution. On Windows, you will likely see 2 errors and MFS and MABUNDLE but you should see a MADARA.dll created in 
-
-Now, we open the GAMS solution and build it.
-
-```bash
-:: open your GAMS visual studio solution
-cd %GAMS_ROOT%
-gams.sln
-```
-
-Set your target architecture to x64 and select the Release build. Right click on the GAMS project and set `C/C++->General->Multi-Processor Compilation` to `Yes (/MP)`. This will enable all of your cores to compile the main GAMS project to make things go faster. Build the GAMS solution.
-
-If all is installed correctly, you should see GAMS libraries in %GAMS_ROOT%/lib.
+***
 
 # Android Build
 
