@@ -140,6 +140,15 @@ We have added Cmake support to help with crossplatform builds, especially stream
 
 Again, the above is ONLY NECESSARY if you did not download the PATHED tool in the prerequisites section and set the `PATHED_ROOT` variable to the directory where the pathed tool is. We recommend installing the tool to `C:\tools\gtools` rather than `Program Files` because of 1) spaces in the name (which confuses many installation tools) and 2) you don't have to run the exe as an Admin to successfully install the PATHED tool.
 
+If you didn't set that and want to update your PATH at any time, download the PATHED tool and run the following (and accept the prompt to run as administrator when it comes up):
+
+```bash
+set PATHED_ROOT=C:\tools\gtools
+%GAMS_ROOT%\scripts\windows\base_build.bat setenv
+```
+
+And you should be all set to start developing.
+
 ***
 
 # Android Build
