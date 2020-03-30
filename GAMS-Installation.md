@@ -12,8 +12,10 @@ Table of Contents
    * [Introduction](#introduction)
    * [Contents](#contents)
    * [Linux](#linux)
+      * [Notes on Linux Cmake](#notes-on-linux-cmake)
       * [Notes on ROS Support](#notes-on-ros-support)
    * [Mac OS X](#mac-os-x)
+      * [Notes on Mac Cmake](#notes-on-mac-cmake)
    * [Windows](#windows)
       * [Windows Prerequisites](#windows-prerequisites)
       * [Windows Build](#windows-build)
@@ -71,8 +73,24 @@ Update Linux or Mac installation:
 $GAMS_ROOT/scripts/linux/base_build.sh
 ```
 
+***
+
+## Notes on Linux Cmake
+
+In release 1.2.3 of GAMS, we are adding basic Cmake support for most common types of builds. This includes `tests`, `tutorials`, `simtime`, `osc`, and other features. We do not currently support Cmake for `java`, `python`, `android`, and other language-related builds yet and are still fine-tuning the features as we learn more about Cmake and especially the `find_package` system which is not really as intuitive as we had hoped with Boost and other packages. If you have suggestions for how our Cmake system is setup, please let us know. Unlike the Windows build, which forces Cmake builds, the Linux and Mac builds allow for an optional Cmake feature. To invoke cmake, which creates a separate lib and binary set that does not interfere with the regular build system, please add `cmake` to your options like so:
+
+```bash
+$GAMS_ROOT/scripts/linux/base_build.sh gams madara simtime cmake
+``` 
+
+GAMS 1.2.3 is currently in beta within the `windows_fixes` branch. The `cmake` option is not yet in master but is expected to be soon.
+
+***
+
 ## Notes on ROS Support
-If you are intending to build GAMS to work with or along side a ROS based system, please be aware that GAMS is at the moment targeted to support *ROS Kame Kinetic*. It may work with other versions but support and development is targeted towards ROS Kinetic platforms. The above base_build.sh script handles all dependencies that GAMS requires for ROS if this is the case. Because of such ROS versioning, it is recommended that you stick to Ubuntu 16.04, not 18.
+
+If you are intending to build GAMS to work with or along side a ROS based system, please be aware that GAMS is at the 
+moment targeted to support *ROS Kame Kinetic*. It may work with other versions but support and development is targeted towards ROS Kinetic platforms. The above base_build.sh script handles all dependencies that GAMS requires for ROS if this is the case. Because of such ROS versioning, it is recommended that you stick to Ubuntu 16.04, not 18.
 
 
 ***
@@ -93,6 +111,17 @@ Update Linux or Mac installation:
 $GAMS_ROOT/scripts/linux/base_build.sh
 ```
 
+***
+
+## Notes on Mac Cmake
+
+In release 1.2.3 of GAMS, we are adding basic Cmake support for most common types of builds. This includes `tests`, `tutorials`, `simtime`, `osc`, and other features. We do not currently support Cmake for `java`, `python`, `android`, and other language-related builds yet and are still fine-tuning the features as we learn more about Cmake and especially the `find_package` system which is not really as intuitive as we had hoped with Boost and other packages. If you have suggestions for how our Cmake system is setup, please let us know. Unlike the Windows build, which forces Cmake builds, the Linux and Mac builds allow for an optional Cmake feature. To invoke cmake, which creates a separate lib and binary set that does not interfere with the regular build system, please add `cmake` to your options like so:
+
+```bash
+$GAMS_ROOT/scripts/mac/base_build.sh gams madara simtime cmake
+``` 
+
+GAMS 1.2.3 is currently in beta within the `windows_fixes` branch. The `cmake` option is not yet in master but is expected to be soon.
 
 ***
 
