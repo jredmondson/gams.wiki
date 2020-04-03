@@ -1,3 +1,12 @@
+### TOOL AND FEATURE TEMPORARILY UNAVAILABLE
+
+As of 1.3.0 of the GAMS middleware, ROS support is temporarily removed. With the removal of the Any type and capnproto, especially, in order to support Windows and UE4 builds, we have removed direct ROS support. You can still technically bridge GAMS and MADARA by creating new platforms that manipulate ROS directly, but there is no longer a functional rosbridge or ros2gams tool that translates between the standards implicitly. We do plan to readd this feature as soon as we have the time and manpower. It will just no longer use the Any type.
+
+You can access these features in the [final version of 1.2.2](https://github.com/jredmondson/gams/tree/v1.2.2-final).
+
+---
+
+
 # Rosbridge
 
 The rosbridge transport allows the connection of a madara/gams system to a running ROS master.
