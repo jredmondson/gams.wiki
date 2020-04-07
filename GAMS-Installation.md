@@ -21,8 +21,9 @@ Table of Contents
       * [Windows Build](#windows-build)
       * [Notes on Windows Build](#notes-on-windows-build)
    * [Android Build](#android-build)
-   * [Unreal](#gamsplugins)
-   * [UnrealGams](#unrealgams-on-linux)
+   * [Unreal](#unreal)
+      * [GamsPlugins (official)](#gamsplugins)
+      * [UnrealGams (unofficial)](#unrealgams-on-linux)
 
 ***
 
