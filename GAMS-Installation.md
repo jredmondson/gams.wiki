@@ -220,7 +220,9 @@ Official support for Gams is coming through the GamsPlugins project. This projec
 
 [GamsPlugins Installation](https://github.com/jredmondson/GamsPlugins/wiki/Installation)
 
-It's worth noting that GamsPlugins installation process includes a stable version of both GAMS and MADARA, so you do not have to install anything on this page to work with it.
+It's worth noting that GamsPlugins installation process includes a stable version of both GAMS and MADARA, so you do not have to install anything on this page to work with it. If you only want to run simulations with different parameters in GamsPlugins and you have no interest in developing new distributed algorithms or platforms, you can just download the latest release here:
+
+[GamsPlugins Official Releases](https://github.com/jredmondson/GamsPlugins/releases)
 
 ***
 
