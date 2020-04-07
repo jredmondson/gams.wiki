@@ -21,7 +21,8 @@ Table of Contents
       * [Windows Build](#windows-build)
       * [Notes on Windows Build](#notes-on-windows-build)
    * [Android Build](#android-build)
-   * [Unreal](#unreal)
+   * [Unreal](#gamsplugins)
+   * [UnrealGams](#unrealgams-on-linux)
 
 ***
 
@@ -209,9 +210,21 @@ By default the build cross-compiles GAMS & MADARA libraries for `armeabi-v7a` ar
 ##### Android Tests
 Using `android-tests` option with `base_build` will generate and run an Android app on a real android device or an emulator. Connect the device via USB or start an emulator before executing this command. The command will execute instrumentation tests on device/emulator, show the results on command line and remove the instrumentation apps from device/emulator after tests are executed. This command expects `adb` is pre-installed in the system.
 
+***
+
 # Unreal
 
-## Unreal on Linux
+## GamsPlugins
+
+Official support for Gams is coming through the GamsPlugins project. This project specializes in high-performance, high-fidelity sims that can scale to thousands of collaborating agents. Please check out the installation page at GamsPlugins.
+
+[GamsPlugins Installation](https://github.com/jredmondson/GamsPlugins/wiki/Installation)
+
+It's worth noting that GamsPlugins installation process includes a stable version of both GAMS and MADARA, so you do not have to install anything on this page to work with it.
+
+***
+
+## UnrealGams on Linux
 
 To install [UnrealGAMS](https://github.com/VertexStudio/UnrealGAMS) on Linux, you can simply install MADARA and GAMS normally (e.g.):
 
@@ -219,7 +232,7 @@ To install [UnrealGAMS](https://github.com/VertexStudio/UnrealGAMS) on Linux, yo
 sudo apt-get update
 sudo apt-get install git-core
 git clone -b master --single-branch --depth 1 https://github.com/jredmondson/gams
-gams/scripts/linux/base_build.sh prereqs madara gams
+gams/scripts/linux/base_build.sh prereqs madara gams osc cmake
 (exit your terminal to reload your environment)
 ```
 
