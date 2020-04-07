@@ -216,7 +216,7 @@ Using `android-tests` option with `base_build` will generate and run an Android 
 
 ## GamsPlugins
 
-Official support for Gams is coming through the GamsPlugins project. This project specializes in high-performance, high-fidelity sims that can scale to thousands of collaborating agents. Please check out the installation page at GamsPlugins.
+The official support for using GAMS and MADARA in Unreal Engine is through the [GamsPlugins project](https://github.com/jredmondson/GamsPlugins). This project specializes in high-performance, high-fidelity sims that can scale to thousands of collaborating agents. Please check out the installation page at GamsPlugins.
 
 [GamsPlugins Installation](https://github.com/jredmondson/GamsPlugins/wiki/Installation)
 
