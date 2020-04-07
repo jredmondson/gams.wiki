@@ -77,13 +77,13 @@ $GAMS_ROOT/scripts/linux/base_build.sh
 
 ## Notes on Linux Cmake
 
-In release 1.2.3 of GAMS, we are adding basic Cmake support for most common types of builds. This includes `tests`, `tutorials`, `simtime`, `osc`, and other features. We do not currently support Cmake for `java`, `python`, `android`, and other language-related builds yet and are still fine-tuning the features as we learn more about Cmake and especially the `find_package` system which is not really as intuitive as we had hoped with Boost and other packages. If you have suggestions for how our Cmake system is setup, please let us know. Unlike the Windows build, which forces Cmake builds, the Linux and Mac builds allow for an optional Cmake feature. To invoke cmake, which creates a separate lib and binary set that does not interfere with the regular build system, please add `cmake` to your options like so:
+In release 1.3.0 of GAMS, we are adding basic Cmake support for most common types of builds. This includes `tests`, `tutorials`, `simtime`, `osc`, and other features. We do not currently support Cmake for `java`, `python`, `android`, and other language-related builds yet and are still fine-tuning the features as we learn more about Cmake and especially the `find_package` system which is not really as intuitive as we had hoped with Boost and other packages. If you have suggestions for how our Cmake system is setup, please let us know. Unlike the Windows build, which forces Cmake builds, the Linux and Mac builds allow for an optional Cmake feature. To invoke cmake, which creates a separate lib and binary set that does not interfere with the regular build system, please add `cmake` to your options like so:
 
 ```bash
 $GAMS_ROOT/scripts/linux/base_build.sh gams madara simtime cmake
 ``` 
 
-GAMS 1.2.3 is currently in beta within the `windows_fixes` branch. The `cmake` option is not yet in master but is expected to be soon.
+GAMS 1.3.0 is currently deployed in master.
 
 ***
 
@@ -91,6 +91,15 @@ GAMS 1.2.3 is currently in beta within the `windows_fixes` branch. The `cmake` o
 
 If you are intending to build GAMS to work with or along side a ROS based system, please be aware that GAMS is at the 
 moment targeted to support *ROS Kame Kinetic*. It may work with other versions but support and development is targeted towards ROS Kinetic platforms. The above base_build.sh script handles all dependencies that GAMS requires for ROS if this is the case. Because of such ROS versioning, it is recommended that you stick to Ubuntu 16.04, not 18.
+
+GAMS 1.2.2 is the last stable support of ROS. You can checkout this support via:
+
+```
+export CORES=4
+git clone -b v3.2.3-final --single-branch --depth 1 https://github.com/jredmondson/madara
+git clone -b v1.2.2-final --single-branch --depth 1 https://github.com/jredmondson/gams
+gams/scripts/linux/base_build.sh prereqs madara gams ros
+```
 
 
 ***
@@ -100,7 +109,7 @@ moment targeted to support *ROS Kame Kinetic*. It may work with other versions b
 
 ```bash
 git clone -b master --single-branch --depth 1 https://github.com/jredmondson/gams
-gams/scripts/linux/base_build.sh prereqs madara gams
+gams/scripts/mac/base_build.sh prereqs madara gams
 (exit your terminal to reload your environment)
 ```
 
@@ -120,8 +129,6 @@ In release 1.2.3 of GAMS, we are adding basic Cmake support for most common type
 ```bash
 $GAMS_ROOT/scripts/mac/base_build.sh gams madara simtime cmake
 ``` 
-
-GAMS 1.2.3 is currently in beta within the `windows_fixes` branch. The `cmake` option is not yet in master but is expected to be soon.
 
 ***
 
@@ -148,7 +155,7 @@ set PATHED_ROOT=C:\tools\gtools
 cd <whatever directory you want GAMS/MADARA and all prerequisites installed to>
 
 # this is all that is needed to install GAMS/MADARA on your system
-git clone -b windows_fixes https://github.com/jredmondson/gams.git
+git clone https://github.com/jredmondson/gams.git
 gams\scripts\windows\base_build.bat prereqs madara gams setenv
 ```
 
