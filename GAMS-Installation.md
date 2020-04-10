@@ -102,18 +102,18 @@ moment targeted to support *ROS Kame Kinetic*. It may work with other versions b
 
 GAMS 1.2.2 is the last stable support of ROS. You can checkout this support via:
 
-***
-
-## Notes on Scrimmage Support
-
-We have only tested Scrimmage installation on Ubuntu 18.04. We are not sure if the scrimmage simulation extensions will work on other distributions or Mac.
-
 ```
 export CORES=4
 git clone -b v3.2.3-final --single-branch --depth 1 https://github.com/jredmondson/madara
 git clone -b v1.2.2-final --single-branch --depth 1 https://github.com/jredmondson/gams
 gams/scripts/linux/base_build.sh prereqs madara gams ros
 ```
+
+***
+
+## Notes on Scrimmage Support
+
+We have only tested Scrimmage installation on Ubuntu 18.04. We are not sure if the scrimmage simulation extensions will work on other distributions or Mac.
 
 
 ***
