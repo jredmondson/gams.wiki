@@ -14,6 +14,7 @@ Table of Contents
    * [Linux](#linux)
       * [Notes on Linux Cmake](#notes-on-linux-cmake)
       * [Notes on ROS Support](#notes-on-ros-support)
+      * [Notes on Scrimmage Support](#notes-on-scrimmage-support)
    * [Mac OS X](#mac-os-x)
       * [Notes on Mac Cmake](#notes-on-mac-cmake)
    * [Windows](#windows)
@@ -61,6 +62,11 @@ Build C++ with ROS support
 gams/scripts/linux/base_build.sh prereqs madara gams ros
 ```
 
+Build C++ with SCRIMMAGE support
+```bash
+gams/scripts/linux/base_build.sh prereqs madara gams scrimmage
+```
+
 Build C++ with Unreal support (default works just fine)
 ```bash
 gams/scripts/linux/base_build.sh prereqs madara gams
@@ -95,6 +101,12 @@ If you are intending to build GAMS to work with or along side a ROS based system
 moment targeted to support *ROS Kame Kinetic*. It may work with other versions but support and development is targeted towards ROS Kinetic platforms. The above base_build.sh script handles all dependencies that GAMS requires for ROS if this is the case. Because of such ROS versioning, it is recommended that you stick to Ubuntu 16.04, not 18.
 
 GAMS 1.2.2 is the last stable support of ROS. You can checkout this support via:
+
+***
+
+## Notes on Scrimmage Support
+
+We have only tested Scrimmage installation on Ubuntu 18.04. We are not sure if the scrimmage simulation extensions will work on other distributions or Mac.
 
 ```
 export CORES=4
