@@ -115,6 +115,7 @@ gams/scripts/linux/base_build.sh prereqs madara gams ros
 
 We have only tested Scrimmage installation on Ubuntu 18.04. We are not sure if the scrimmage simulation extensions will work on other distributions or Mac.
 
+Please see our [Using SCRIMMAGE with GAMS page](https://github.com/jredmondson/gams/wiki/Using-SCRIMMAGE-with-GAMS) for more information.
 
 ***
 
