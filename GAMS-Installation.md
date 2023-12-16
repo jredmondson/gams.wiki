@@ -88,7 +88,14 @@ $GAMS_ROOT/scripts/linux/base_build.sh
 
 ## Notes on Linux Cmake
 
-In release 1.3.0 of GAMS, we are adding basic Cmake support for most common types of builds. This includes `tests`, `tutorials`, `simtime`, `osc`, and other features. We do not currently support Cmake for `java`, `python`, `android`, and other language-related builds yet and are still fine-tuning the features as we learn more about Cmake and especially the `find_package` system which is not really as intuitive as we had hoped with Boost and other packages. If you have suggestions for how our Cmake system is setup, please let us know. Unlike the Windows build, which forces Cmake builds, the Linux and Mac builds allow for an optional Cmake feature. To invoke cmake, which creates a separate lib and binary set that does not interfere with the regular build system, please add `cmake` to your options like so:
+We have two different ways to build with cmake. A more standardized cmake installation script for default installs is available via the following:
+
+```
+git clone https://github.com/jredmondson/gams.git
+gams/scripts/linux/cmake.sh
+```
+
+Or you can use the base build script which provides more feature selection. For instance:
 
 ```bash
 $GAMS_ROOT/scripts/linux/base_build.sh gams madara simtime cmake
