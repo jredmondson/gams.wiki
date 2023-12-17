@@ -92,7 +92,10 @@ We have two different ways to build with cmake. A more standardized cmake instal
 
 ```
 sudo apt install libboost-all-dev git libeigen3-dev
+
 git clone https://github.com/jredmondson/madara.git
+madara/scripts/linux/cmake.sh
+
 git clone https://github.com/jredmondson/gams.git
 gams/scripts/linux/cmake.sh
 ```
