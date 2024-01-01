@@ -91,13 +91,8 @@ $GAMS_ROOT/scripts/linux/base_build.sh
 We have two different ways to build with cmake. A more standardized cmake installation script for default installs is available via the following:
 
 ```
-sudo apt install libboost-all-dev git libeigen3-dev
-
-git clone https://github.com/jredmondson/madara.git
-madara/scripts/linux/cmake.sh
-
 git clone https://github.com/jredmondson/gams.git
-gams/scripts/linux/cmake.sh
+gams/scripts/cmake.sh prereqs
 ```
 
 Or you can use the base build script which provides more feature selection. For instance:
