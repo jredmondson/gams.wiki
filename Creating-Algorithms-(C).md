@@ -54,8 +54,7 @@ The `controller.cpp` file contains a custom GAMS controller that initializes you
 Generating/compiling project in Windows command shell (`cmd` in Start->Run)
 ```bash
 cd %PROGRAM_LOCATION%
-mwc.pl -type vc12 workspace.mwc
-workspace.sln
+./build.bat
 ```
 After opening the Visual Studio project, compile the project with the settings used during compilation of MADARA and GAMS (e.g. 64 bit, Release mode).
 
@@ -63,8 +62,7 @@ After opening the Visual Studio project, compile the project with the settings u
 Generating/compiling project in Linux terminal
 ```bash
 cd $PROGRAM_LOCATION
-mwc.pl -type gnuace workspace.mwc
-make
+./build.sh
 ```
 You can speed up compilation by call make with -j <NUMCORES>, where NUMCORES is the number of cores on your build machine. This essentially will parallelize the build process, but with a project this small, the build process is very quick (should take a few seconds).
 
