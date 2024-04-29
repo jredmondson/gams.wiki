@@ -34,7 +34,7 @@ After you've generated your directory, you can then change into that directory w
 
 ```bash
 cd $HOME/projects/generated
-./action.sh compile
+./build.sh
 ```
 
 By default, compilation on Linux will be with g++ or whatever compiler you chose during the GAMS build process (what you did during installation). Other options that are available for compilation can be found via `./action.sh help`, but the most common one tends to be `clang` if you want to compile with `clang`.
