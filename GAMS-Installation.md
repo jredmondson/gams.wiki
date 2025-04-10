@@ -30,64 +30,6 @@ Table of Contents
 
 # Linux
 
-To build for Linux, simply download the latest base_build.sh script for Linux builds. One way to do this is with the following:
-
-```bash
-sudo apt-get update
-sudo apt-get install git-core
-export CORES=4
-git clone -b master --single-branch --depth 1 https://github.com/jredmondson/gams
-gams/scripts/linux/base_build.sh prereqs madara gams
-(exit your terminal to reload your environment)
-```
-
-Note that the `export CORES=4` assumes you have 4 cores available to run installation tasks. If you do not have that many cores available, adjust this to what you do have to speed up the installation/compilation processes.
-
-After you've downloaded GAMS via the above, you have a lot of choices. You can run any of the following scripts at any time. If you have already built GAMS once, calling these again will upgrade from repository to latest version. Note that when upgrading, you can choose which upgrades you want to do. For instance, if you want to only upgrade GAMS, you can call `base_build.sh` with no options. However, tests will be required to build GAMS and MADARA tests.
-
-Build C++ with Tests
-```bash
-gams/scripts/linux/base_build.sh prereqs madara gams tests
-```
-
-Build C++ with Tests and Java support
-```bash
-gams/scripts/linux/base_build.sh prereqs madara gams tests java
-```
-
-Build C++ with Tests and Android support
-```bash
-gams/scripts/linux/base_build.sh prereqs madara gams tests android
-```
-
-Build C++ with ROS support
-```bash
-gams/scripts/linux/base_build.sh prereqs madara gams ros
-```
-
-Build C++ with SCRIMMAGE support
-```bash
-gams/scripts/linux/base_build.sh prereqs madara gams scrimmage
-```
-
-Build C++ with Unreal support (default works just fine)
-```bash
-gams/scripts/linux/base_build.sh prereqs madara gams
-```
-
-Help is built-in. To print options, pass in an argument that doesn't exist--such as "help"
-
-To update GAMS and MADARA, simply run the base_build.sh script with no arguments and it will also do a "noclean" to build with just `make depend` and not doing a `make clean` (which takes much longer). Updating in this manner should take less than a minute for most build profiles and machines.
-
-Update Linux or Mac installation:
-```
-$GAMS_ROOT/scripts/linux/base_build.sh
-```
-
-***
-
-## Notes on Linux Cmake
-
 We have two different ways to build with cmake. A more standardized cmake installation script for default installs is available via the following:
 
 ```
