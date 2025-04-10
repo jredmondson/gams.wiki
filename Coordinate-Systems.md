@@ -101,7 +101,7 @@ positions belonging to it.
 There are additional reference frame related types, including `ReferenceFrameVersion`,
 `ReferenceFrameIdentity`, and `ReferenceFrameType`. These are implementation details,
 hidden behind the `ReferenceFrame` facade. Users should not reference these directly,
-except to compare the return value of `ReferenceFrame::type()` to either `pose::Cartesian`
+except to compare the return value of `ReferenceFrame::type()` to either `pose::Position`
 or `pose::GPS`.
 
 # Coordinate Types
